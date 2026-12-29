@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "title": "Community — {{name}}",
+    "description": "Join the community around {{name}} — discussions, Discord and more."
+  },
+  "defaultTitle": "Community",
+  "days": {
+    "0": "Sunday",
+    "1": "Monday",
+    "2": "Tuesday",
+    "3": "Wednesday",
+    "4": "Thursday",
+    "5": "Friday",
+    "6": "Saturday"
+  },
+  "rule": {
+    "weekly": "Every",
+    "biweekly": "Every other",
+    "monthly": "Once a month"
+  },
+  "event": {
+    "next": "Next:",
+    "until": "until",
+    "minutes": "min",
+    "free": "Free",
+    "donation": "Free · donation welcome",
+    "donate": "→ Donate voluntarily",
+    "signedUp": "signed up",
+    "online": "Online",
+    "hybrid": "Hybrid",
+    "physical": "In person",
+    "logIn": "Log in",
+    "cancel": "Cancel",
+    "loading": "Loading…",
+    "full": "Full",
+    "buyTicket": "Buy ticket · {{price}} kr",
+    "signUp": "Sign up",
+    "purchased": "You have a paid sign-up, which can't be cancelled here.",
+    "signedUpPaid": "You are signed up. It can't be cancelled here.",
+    "contactToCancel": "Contact us if you can't come"
+  },
+  "errors": {
+    "generic": "Something went wrong.",
+    "amountTooSmall": "The amount is too low for card payment. Please contact us.",
+    "full": "This event is fully booked.",
+    "ended": "This event series has ended.",
+    "signupFailed": "Sign-up failed. Please try again.",
+    "cancelPurchased": "Your sign-up is paid for and can't be cancelled here. Please contact us.",
+    "cancelOpenPayment": "A payment for your sign-up is not finished, so it can't be cancelled now. Try again later or contact us.",
+    "earlierPurchase": "You already have a sign-up for this date, for example one that was refunded or never paid, so you can't sign up again here.",
+    "cancelFailed": "The sign-up could not be cancelled. Please try again or contact us."
+  },
+  "payment": {
+    "confirming": "Confirming your payment",
+    "delayed": "Confirmation is taking a while – reload the page in a moment",
+    "success": "Thank you! Your payment has been received.",
+    "cancelled": "Payment cancelled. Your spot is not reserved."
+  },
+  "upcoming": "Upcoming events",
+  "contentSoon": "Content coming soon."
+}

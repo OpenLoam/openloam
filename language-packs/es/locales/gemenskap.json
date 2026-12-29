@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "title": "Comunidad — {{name}}",
+    "description": "Únete a la comunidad de {{name}}: conversaciones, Discord y mucho más."
+  },
+  "defaultTitle": "Comunidad",
+  "days": {
+    "0": "domingo",
+    "1": "lunes",
+    "2": "martes",
+    "3": "miércoles",
+    "4": "jueves",
+    "5": "viernes",
+    "6": "sábado"
+  },
+  "rule": {
+    "weekly": "Cada",
+    "biweekly": "Cada dos semanas, el",
+    "monthly": "Una vez al mes, el"
+  },
+  "event": {
+    "next": "Próximo:",
+    "until": "hasta el",
+    "minutes": "min",
+    "free": "Gratis",
+    "donation": "Gratis · se aceptan donativos",
+    "donate": "→ Hacer un donativo voluntario",
+    "signedUp": "inscritos",
+    "online": "En línea",
+    "hybrid": "Híbrido",
+    "physical": "Presencial",
+    "logIn": "Iniciar sesión",
+    "cancel": "Cancelar",
+    "loading": "Cargando…",
+    "full": "Completo",
+    "buyTicket": "Comprar entrada · {{price}} kr",
+    "signUp": "Inscribirme",
+    "purchased": "Tienes una inscripción pagada, que no se puede cancelar aquí.",
+    "signedUpPaid": "Ya tienes tu inscripción. No se puede cancelar aquí.",
+    "contactToCancel": "Contacta con nosotros si no puedes venir"
+  },
+  "errors": {
+    "generic": "Algo ha ido mal.",
+    "amountTooSmall": "El importe es demasiado bajo para pagar con tarjeta. Ponte en contacto con nosotros.",
+    "full": "Este evento está completo.",
+    "ended": "Esta serie de eventos ha terminado.",
+    "signupFailed": "No se ha podido completar la inscripción. Inténtalo de nuevo.",
+    "cancelPurchased": "Tu inscripción está pagada y no se puede cancelar aquí. Contacta con nosotros.",
+    "cancelOpenPayment": "Hay un pago sin terminar para tu inscripción, así que ahora no se puede cancelar. Inténtalo de nuevo más tarde o contacta con nosotros.",
+    "earlierPurchase": "Ya tienes una inscripción para esta fecha, por ejemplo una reembolsada o que nunca se pagó, así que no puedes volver a inscribirte aquí.",
+    "cancelFailed": "No se ha podido cancelar la inscripción. Inténtalo de nuevo o contacta con nosotros."
+  },
+  "payment": {
+    "confirming": "Confirmando tu pago",
+    "delayed": "La confirmación está tardando un poco. Vuelve a cargar la página en un momento.",
+    "success": "¡Gracias! Hemos recibido tu pago.",
+    "cancelled": "Pago cancelado. Tu plaza no está reservada."
+  },
+  "upcoming": "Próximos eventos",
+  "contentSoon": "Pronto habrá contenido."
+}

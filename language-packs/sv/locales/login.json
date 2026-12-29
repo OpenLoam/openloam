@@ -1,0 +1,12 @@
+{
+  "title": "Välkommen tillbaka",
+  "subtitle": "Logga in på ditt konto",
+  "errorMsg": "Fel e-post eller lösenord.",
+  "email": "E-postadress",
+  "emailPlaceholder": "du@example.com",
+  "password": "Lösenord",
+  "forgotPassword": "Glömt lösenord?",
+  "logIn": "Logga in",
+  "noAccount": "Inget konto?",
+  "createFreeAccount": "Skapa ett gratis konto"
+}

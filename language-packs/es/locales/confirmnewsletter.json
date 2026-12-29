@@ -1,0 +1,18 @@
+{
+  "readyTitle": "Confirma tu suscripción",
+  "readyDesc": "Haz clic en el botón para confirmar que quieres recibir nuestros boletines y ofertas. Solo empezaremos a enviártelos después.",
+  "confirmButton": "Sí, quiero boletines y ofertas",
+  "confirming": "Confirmando…",
+  "successTitle": "Gracias, tu suscripción está confirmada",
+  "successDesc": "A partir de ahora recibirás nuestros boletines y ofertas. Puedes darte de baja cuando quieras con el enlace que incluye cada correo.",
+  "alreadyTitle": "Ya está confirmada",
+  "alreadyDesc": "Tu suscripción ya está confirmada, no tienes que hacer nada más.",
+  "expiredTitle": "El enlace ha caducado",
+  "expiredDesc": "El enlace de confirmación es válido durante 14 días. Vuelve a suscribirte y te enviaremos uno nuevo.",
+  "invalidTitle": "Enlace no válido",
+  "invalidDesc": "Parece que el enlace es incorrecto o se ha sustituido por otro. Vuelve a suscribirte y te enviaremos uno nuevo.",
+  "errorTitle": "Algo ha ido mal",
+  "errorDesc": "Ahora mismo no hemos podido confirmar tu suscripción. Inténtalo de nuevo en un momento.",
+  "toHome": "Ir a la página de inicio",
+  "pageTitle": "Boletín"
+}

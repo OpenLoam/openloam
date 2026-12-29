@@ -1,0 +1,43 @@
+{
+  "title": "Blog",
+  "metaDescription": "Posts and articles by {{owner}}.",
+  "discordCta": "Comment and discuss posts in our <channel>Discord channel</channel>.",
+  "discordJoin": "Not a member yet? Join here.",
+  "all": "All",
+  "noPosts": "No published posts yet.",
+  "commentOnDiscord": "Comment on Discord",
+  "watchVideo": "Watch video",
+  "readMore": "Read more",
+  "edit": "Edit",
+  "allPosts": "All posts",
+  "commentCount_one": "{{count}} comment",
+  "commentCount_other": "{{count}} comments",
+  "commentAndDiscuss": "Comment and discuss on Discord",
+  "joinConversation": "Join the conversation",
+  "openInDiscord": "Open in Discord",
+  "openInBrowser": "Open in browser",
+  "previous": "Previous",
+  "next": "Next",
+  "draftPreview": "Preview – this post is not published and is only visible to you as an admin.",
+  "commentArchive": {
+    "title": "Comments from the previous blog",
+    "intro": "They came along when the blog moved here. New comments cannot be written.",
+    "show_one": "Show {{count}} comment",
+    "show_other": "Show {{count}} comments",
+    "hide": "Hide the comments",
+    "loading": "Loading the comments…",
+    "loadFailed": "The comments could not be loaded.",
+    "retry": "Try again",
+    "role": {
+      "reader": "Reader",
+      "author": "The author"
+    }
+  },
+  "discordMessage": {
+    "post": "Read the post",
+    "comment": "Comment on Discord",
+    "discuss": "Read and discuss on Discord",
+    "site": "Go to the site",
+    "thread": "New blog post: {{title}}"
+  }
+}

@@ -1,0 +1,69 @@
+11 profiles writable column	company_name	UPDATE
+11 profiles writable column	company_org_nr	UPDATE
+11 profiles writable column	invoice_address	UPDATE
+11 profiles writable column	invoice_email	UPDATE
+11 profiles writable column	invoice_reference	UPDATE
+11 profiles writable column	name	UPDATE
+11 profiles writable column	preferred_currency	UPDATE
+11 profiles writable column	preferred_language	UPDATE
+11 profiles writable column	show_vat	UPDATE
+13 SECDEF with an id parameter	delete_user(uuid)	parameter: target_user_id
+13 SECDEF with an id parameter	get_all_reflections_for_admin(uuid)	parameter: p_admin_id
+13 SECDEF with an id parameter	get_reflections_for_lesson(uuid,uuid)	parameter: p_user_id
+2 anon runs SECURITY DEFINER	get_cohort_seats(uuid)	has an auth check
+2 anon runs SECURITY DEFINER	get_course_instructor_pages(uuid)	NO auth check in the code
+2 anon runs SECURITY DEFINER	get_course_outline(uuid)	NO auth check in the code
+2 anon runs SECURITY DEFINER	get_event_signup_count(uuid,date)	NO auth check in the code
+2 anon runs SECURITY DEFINER	get_instructor_page(text)	NO auth check in the code
+2 anon runs SECURITY DEFINER	get_instructor_pages()	NO auth check in the code
+2 anon runs SECURITY DEFINER	get_meeting_links(text,uuid[])	has an auth check
+2 anon runs SECURITY DEFINER	is_admin()	has an auth check
+2 anon runs SECURITY DEFINER	validate_coupon(text,uuid,text,integer,uuid,text)	NO auth check in the code
+2 anon runs SECURITY DEFINER	verify_certificate(uuid)	NO auth check in the code
+3 authenticated runs SECDEF without a check	get_course_instructor_pages(uuid)	
+3 authenticated runs SECDEF without a check	get_course_outline(uuid)	
+3 authenticated runs SECDEF without a check	get_event_signup_count(uuid,date)	
+3 authenticated runs SECDEF without a check	get_instructor_page(text)	
+3 authenticated runs SECDEF without a check	get_instructor_pages()	
+3 authenticated runs SECDEF without a check	validate_coupon(text,uuid,text,integer,uuid,text)	
+3 authenticated runs SECDEF without a check	verify_certificate(uuid)	
+8 review write policy	cohorts / Utbildare raderar i egna kurser	DELETE | (( SELECT is_instructor() AS is_instructor) AND (course_id = ANY (( SELECT my_course_ids() AS my_course_ids)::uuid[])))
+8 review write policy	cohorts / Utbildare skapar i egna kurser	INSERT | (( SELECT is_instructor() AS is_instructor) AND (course_id = ANY (( SELECT my_course_ids() AS my_course_ids)::uuid[])))
+8 review write policy	cohorts / Utbildare ändrar i egna kurser	UPDATE | (( SELECT is_instructor() AS is_instructor) AND (course_id = ANY (( SELECT my_course_ids() AS my_course_ids)::uuid[])))
+8 review write policy	course_resources / Utbildare raderar i egna kurser	DELETE | (( SELECT is_instructor() AS is_instructor) AND (course_id = ANY (( SELECT my_course_ids() AS my_course_ids)::uuid[])))
+8 review write policy	course_resources / Utbildare skapar i egna kurser	INSERT | (( SELECT is_instructor() AS is_instructor) AND (course_id = ANY (( SELECT my_course_ids() AS my_course_ids)::uuid[])))
+8 review write policy	course_resources / Utbildare ändrar i egna kurser	UPDATE | (( SELECT is_instructor() AS is_instructor) AND (course_id = ANY (( SELECT my_course_ids() AS my_course_ids)::uuid[])))
+8 review write policy	courses / Utbildare skapar egna kurser	INSERT | (( SELECT is_instructor() AS is_instructor) AND (created_by = ( SELECT auth.uid() AS uid)) AND (is_published = false))
+8 review write policy	courses / Utbildare ändrar egna kurser	UPDATE | (( SELECT is_instructor() AS is_instructor) AND (id = ANY (( SELECT my_course_ids() AS my_course_ids)::uuid[])))
+8 review write policy	enrollments / Användare anmäler sig till gratiskurser	INSERT | ((( SELECT auth.uid() AS uid) = user_id) AND (payment_status = 'free'::text) AND (purchase_type = 'course'::text) AND (enrolled_at = now()) AND (amount_paid_cents = 0) AND (paid_at IS NULL) AND (stripe_session_id IS NULL) AND (stripe_payment_intent_id IS NULL) AND (welcome_email_sent_at IS NULL) AND (removed_at IS NULL) AND (removed_by IS NULL) AND (status_before_removal IS NULL) AND (EXISTS ( SELECT 1 FROM courses c WHERE ((c.id = enrollments.course_id) AND (c.is_free = true) AND (c.is_published = true)))) AND (EXISTS ( SELECT 1 FROM cohorts ch WHERE ((ch.id = enrollments.cohort_id) AND (ch.course_id = enrollments.course_id) AND ch.enrollment_open))))
+8 review write policy	event_signups / Användare anmäler sig till gratisträffar	INSERT | ((( SELECT auth.uid() AS uid) = user_id) AND (payment_status = 'paid'::text) AND (amount_paid_cents = 0) AND (stripe_session_id IS NULL) AND (EXISTS ( SELECT 1 FROM events e WHERE ((e.id = event_signups.event_id) AND (e.is_published = true) AND (e.price_type = ANY (ARRAY['free'::text, 'donation'::text]))))))
+8 review write policy	event_signups / Användare avanmäler sig från gratisträffar	DELETE | ((( SELECT auth.uid() AS uid) = user_id) AND (EXISTS ( SELECT 1 FROM events e WHERE ((e.id = event_signups.event_id) AND (e.price_type = ANY (ARRAY['free'::text, 'donation'::text]))))))
+8 review write policy	instructor_pages / instructor_pages_delete_own	DELETE | (user_id = ( SELECT auth.uid() AS uid))
+8 review write policy	instructor_pages / instructor_pages_insert_own	INSERT | ((user_id = ( SELECT auth.uid() AS uid)) AND ( SELECT p.is_instructor FROM profiles p WHERE (p.id = ( SELECT auth.uid() AS uid))))
+8 review write policy	instructor_pages / instructor_pages_update_own	UPDATE | ((user_id = ( SELECT auth.uid() AS uid)) AND ( SELECT p.is_instructor FROM profiles p WHERE (p.id = ( SELECT auth.uid() AS uid))))
+8 review write policy	lessons / Utbildare raderar lektioner i egna kurser	DELETE | (( SELECT is_instructor() AS is_instructor) AND (module_id IN ( SELECT m.id FROM modules m WHERE (m.course_id = ANY (( SELECT my_course_ids() AS my_course_ids)::uuid[])))))
+8 review write policy	lessons / Utbildare skapar lektioner i egna kurser	INSERT | (( SELECT is_instructor() AS is_instructor) AND (module_id IN ( SELECT m.id FROM modules m WHERE (m.course_id = ANY (( SELECT my_course_ids() AS my_course_ids)::uuid[])))))
+8 review write policy	lessons / Utbildare ändrar lektioner i egna kurser	UPDATE | (( SELECT is_instructor() AS is_instructor) AND (module_id IN ( SELECT m.id FROM modules m WHERE (m.course_id = ANY (( SELECT my_course_ids() AS my_course_ids)::uuid[])))))
+8 review write policy	modules / Utbildare raderar i egna kurser	DELETE | (( SELECT is_instructor() AS is_instructor) AND (course_id = ANY (( SELECT my_course_ids() AS my_course_ids)::uuid[])))
+8 review write policy	modules / Utbildare skapar i egna kurser	INSERT | (( SELECT is_instructor() AS is_instructor) AND (course_id = ANY (( SELECT my_course_ids() AS my_course_ids)::uuid[])))
+8 review write policy	modules / Utbildare ändrar i egna kurser	UPDATE | (( SELECT is_instructor() AS is_instructor) AND (course_id = ANY (( SELECT my_course_ids() AS my_course_ids)::uuid[])))
+8 review write policy	profiles / Användare uppdaterar sin profil	UPDATE | (auth.uid() = id)
+8 review write policy	reflection_comments / Användare kan radera egna kommentarer	DELETE | (auth.uid() = user_id)
+8 review write policy	reflection_comments / Kommentarer: utbildare skriver	INSERT | ((user_id = ( SELECT auth.uid() AS uid)) AND ( SELECT can_moderate_reflection(reflection_comments.reflection_id) AS can_moderate_reflection))
+8 review write policy	reflections / Own reflections deletable	DELETE | (user_id = auth.uid())
+8 review write policy	reflections / Own reflections updatable	UPDATE | ((user_id = ( SELECT auth.uid() AS uid)) AND ( SELECT can_write_lesson_data(reflections.lesson_id) AS can_write_lesson_data))
+8 review write policy	reflections / Own reflections writable	INSERT | ((user_id = ( SELECT auth.uid() AS uid)) AND ( SELECT can_write_lesson_data(reflections.lesson_id) AS can_write_lesson_data))
+8 review write policy	reviews / reviews_insert	INSERT | ((user_id = ( SELECT auth.uid() AS uid)) AND (status = ANY (ARRAY['draft'::review_status, 'pending'::review_status])) AND (approved_at IS NULL))
+8 review write policy	reviews / reviews_update_own	UPDATE | ((user_id = ( SELECT auth.uid() AS uid)) AND (status = ANY (ARRAY['draft'::review_status, 'pending'::review_status])) AND (approved_at IS NULL))
+8 review write policy	service_bookings / Users can create bookings	INSERT | ((( SELECT auth.uid() AS uid) = user_id) AND (status = 'pending'::text) AND (booked_at IS NULL))
+9 bucket	media	PUBLIC
+9 storage policy	Admin kan ladda upp	INSERT roles=authenticated | ((bucket_id = 'media'::text) AND (EXISTS ( SELECT 1 FROM profiles WHERE ((profiles.id = auth.uid()) AND (profiles.is_admin = true)))))
+9 storage policy	Admin kan radera	DELETE roles=authenticated | ((bucket_id = 'media'::text) AND (EXISTS ( SELECT 1 FROM profiles WHERE ((profiles.id = auth.uid()) AND (profiles.is_admin = true)))))
+9 storage policy	Admin listar media	SELECT roles=authenticated | ((bucket_id = 'media'::text) AND is_admin())
+9 storage policy	Own instructor page photos: delete	DELETE roles=authenticated | ((bucket_id = 'media'::text) AND (name ~ (('^instructors/'::text || (( SELECT auth.uid() AS uid))::text) || '/profile/photo-[0-9]+\.[a-z]+$'::text)))
+9 storage policy	Own instructor page photos: list	SELECT roles=authenticated | ((bucket_id = 'media'::text) AND (name ~ (('^instructors/'::text || (( SELECT auth.uid() AS uid))::text) || '/profile/photo-[0-9]+\.[a-z]+$'::text)))
+9 storage policy	Utbildare kan radera egna filer	DELETE roles=authenticated | ((bucket_id = 'media'::text) AND ( SELECT is_instructor() AS is_instructor) AND (owner_id = (( SELECT auth.uid() AS uid))::text))
+9 storage policy	Utbildare laddar upp i egen folder	INSERT roles=authenticated | ((bucket_id = 'media'::text) AND ( SELECT is_instructor() AS is_instructor) AND ((storage.foldername(name))[1] = 'instructors'::text) AND ((storage.foldername(name))[2] = (( SELECT auth.uid() AS uid))::text) AND (POSITION(('..'::text) IN (name)) = 0) AND (POSITION(('//'::text) IN (name)) = 0) AND (((lower(name) ~ '\.(jpe?g|png|gif|webp|avif|pdf|mp3|m4a|wav|ogg|txt|csv|docx?|xlsx?|pptx?|od[tsp])$'::text) AND ((lower(TRIM(BOTH FROM split_part((metadata ->> 'mimetype'::text), ';'::text, 1))) = ANY (ARRAY['image/jpeg'::text, 'image/png'::text, 'image/gif'::text, 'image/webp'::text, 'image/avif'::text, 'application/pdf'::text, 'text/plain'::text, 'text/csv'::text, 'application/msword'::text, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'::text, 'application/vnd.ms-excel'::text, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'::text, 'application/vnd.ms-powerpoint'::text, 'application/vnd.openxmlformats-officedocument.presentationml.presentation'::text, 'application/vnd.oasis.opendocument.text'::text, 'application/vnd.oasis.opendocument.spreadsheet'::text, 'application/vnd.oasis.opendocument.presentation'::text])) OR (lower(TRIM(BOTH FROM split_part((metadata ->> 'mimetype'::text), ';'::text, 1))) ~ '^audio/[a-z0-9.+-]+$'::text))) OR ((name ~ '/\.emptyFolderPlaceholder$'::text) AND (lower(TRIM(BOTH FROM split_part((metadata ->> 'mimetype'::text), ';'::text, 1))) = 'text/plain'::text))))
+9 storage policy	Utbildare listar egen folder	SELECT roles=authenticated | ((bucket_id = 'media'::text) AND ( SELECT is_instructor() AS is_instructor) AND ((storage.foldername(name))[1] = 'instructors'::text) AND ((storage.foldername(name))[2] = (( SELECT auth.uid() AS uid))::text))
+9 storage policy	Utbildare raderar i egen folder	DELETE roles=authenticated | ((bucket_id = 'media'::text) AND ( SELECT is_instructor() AS is_instructor) AND ((storage.foldername(name))[1] = 'instructors'::text) AND ((storage.foldername(name))[2] = (( SELECT auth.uid() AS uid))::text))
+9 storage policy	Utbildare uppdaterar i egen folder	UPDATE roles=authenticated | ((bucket_id = 'media'::text) AND ( SELECT is_instructor() AS is_instructor) AND ((storage.foldername(name))[1] = 'instructors'::text) AND ((storage.foldername(name))[2] = (( SELECT auth.uid() AS uid))::text))

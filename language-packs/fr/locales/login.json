@@ -1,0 +1,12 @@
+{
+  "title": "Heureux de vous revoir",
+  "subtitle": "Connectez-vous à votre compte",
+  "errorMsg": "Adresse e-mail ou mot de passe incorrect.",
+  "email": "Adresse e-mail",
+  "emailPlaceholder": "vous@example.com",
+  "password": "Mot de passe",
+  "forgotPassword": "Mot de passe oublié ?",
+  "logIn": "Se connecter",
+  "noAccount": "Pas de compte ?",
+  "createFreeAccount": "Créer un compte gratuit"
+}

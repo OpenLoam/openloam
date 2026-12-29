@@ -1,0 +1,51 @@
+name: Edge functions – Deno tests
+
+# Runs the Deno tests in supabase/functions (e.g. _shared/mail.test.ts) on PRs,
+# so that errors show before the merge. The same tests also run in the deploy workflow
+# and stop the deploy if they fail.
+
+on:
+  pull_request:
+    paths:
+      - 'supabase/functions/**'
+      - 'language-packs/**'
+      - 'languages.json'
+      - 'scripts/lang/**'
+      - '.github/workflows/edge-functions-test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deno-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: v2.x
+
+      # The tests assume that all language packs are present. Then without packs, then the site's own choice.
+      - name: All language packs (for the tests)
+        run: node scripts/lang/lang.mjs generate --all
+
+      # The tests mock fetch – no network calls to real services.
+      # Without the root package.json (the frontend's): otherwise the supabase-js types require
+      # @types/node in node_modules, which is not installed here. The edge runtime does not read it either.
+      - name: Deno tests
+        env:
+          DENO_NO_PACKAGE_JSON: '1'
+        run: deno test --allow-env supabase/functions/
+
+      - name: Deno tests without language packs (English only)
+        env:
+          DENO_NO_PACKAGE_JSON: '1'
+        run: |
+          node scripts/lang/lang.mjs generate --none
+          deno test --allow-env supabase/functions/_shared/emailNoPacks.test.ts
+
+      # languages.json decides what is published
+      - name: The site's installed languages
+        run: node scripts/lang/lang.mjs generate

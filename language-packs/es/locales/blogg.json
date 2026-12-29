@@ -1,0 +1,43 @@
+{
+  "title": "Blog",
+  "metaDescription": "Entradas y artículos de {{owner}}.",
+  "discordCta": "Comenta y debate las entradas en nuestro <channel>canal de Discord</channel>.",
+  "discordJoin": "¿Aún no formas parte? Únete aquí.",
+  "all": "Todas",
+  "noPosts": "Todavía no hay entradas publicadas.",
+  "commentOnDiscord": "Comentar en Discord",
+  "watchVideo": "Ver vídeo",
+  "readMore": "Leer más",
+  "edit": "Editar",
+  "allPosts": "Todas las entradas",
+  "commentCount_one": "{{count}} comentario",
+  "commentCount_other": "{{count}} comentarios",
+  "commentAndDiscuss": "Comenta y debate en Discord",
+  "joinConversation": "Únete a la conversación",
+  "openInDiscord": "Abrir en Discord",
+  "openInBrowser": "Abrir en el navegador",
+  "previous": "Anterior",
+  "next": "Siguiente",
+  "draftPreview": "Vista previa: esta entrada no está publicada y solo tú la ves como administrador.",
+  "commentArchive": {
+    "title": "Comentarios del blog anterior",
+    "intro": "Vinieron cuando el blog se trasladó aquí. No se pueden escribir comentarios nuevos.",
+    "show_one": "Mostrar {{count}} comentario",
+    "show_other": "Mostrar {{count}} comentarios",
+    "hide": "Ocultar los comentarios",
+    "loading": "Cargando los comentarios…",
+    "loadFailed": "No se han podido cargar los comentarios.",
+    "retry": "Intentar de nuevo",
+    "role": {
+      "reader": "Lector",
+      "author": "El autor"
+    }
+  },
+  "discordMessage": {
+    "post": "Leer la entrada",
+    "comment": "Comentar en Discord",
+    "discuss": "Leer y comentar en Discord",
+    "site": "Ir al sitio",
+    "thread": "Nueva entrada del blog: {{title}}"
+  }
+}

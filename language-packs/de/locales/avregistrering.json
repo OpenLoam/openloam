@@ -1,0 +1,20 @@
+{
+  "processing": "Deine Abmeldung wird bearbeitet …",
+  "successTitle": "Abgemeldet",
+  "successDesc": "Du erhältst keine E-Mails der Kategorie {{category}} mehr.",
+  "manageAll": "Alle E-Mail-Einstellungen verwalten",
+  "toHome": "Zur Startseite",
+  "errorTitle": "Etwas ist schiefgelaufen",
+  "invalidTitle": "Ungültiger Link",
+  "invalidDesc": "Der Abmeldelink ist offenbar falsch oder abgelaufen. Du kannst deine Einstellungen in deinem Profil verwalten.",
+  "myEmailSettings": "Meine E-Mail-Einstellungen",
+  "cat_kursinfo": "Kursinformationen",
+  "cat_kursaktiviteter": "Kursaktivitäten",
+  "cat_nykurser": "Neue Kurse",
+  "cat_marknadsforing": "Angebote & Aktionen",
+  "cat_nyheter": "Newsletter",
+  "deleteMyData": "Meine Daten löschen",
+  "deletedTitle": "Daten gelöscht",
+  "deletedDesc": "Deine Daten wurden gelöscht. Du erhältst keine E-Mails mehr von uns.",
+  "pageTitle": "E-Mail-Einstellungen"
+}

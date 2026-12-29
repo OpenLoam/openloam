@@ -1,0 +1,12 @@
+{
+  "title": "Hola de nuevo",
+  "subtitle": "Inicia sesión en tu cuenta",
+  "errorMsg": "El correo electrónico o la contraseña no son correctos.",
+  "email": "Correo electrónico",
+  "emailPlaceholder": "nombre@example.com",
+  "password": "Contraseña",
+  "forgotPassword": "¿Has olvidado la contraseña?",
+  "logIn": "Iniciar sesión",
+  "noAccount": "¿No tienes cuenta?",
+  "createFreeAccount": "Crea una cuenta gratis"
+}

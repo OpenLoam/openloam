@@ -1,0 +1,13 @@
+{
+  "title": "Mina kurser",
+  "welcome": "Välkommen tillbaka! Fortsätt där du slutade.",
+  "noCoursesTitle": "Inga kurser ännu",
+  "noCoursesDesc": "Du har inte anmält dig till några kurser än.",
+  "exploreCourses": "Utforska kurser",
+  "completed": "Klar ✓",
+  "lessonsProgress": "{{done}}/{{total}} lektioner",
+  "start": "Börja",
+  "continue": "Fortsätt",
+  "percentDone": "{{pct}}% klar",
+  "exploreMore": "Utforska fler kurser"
+}

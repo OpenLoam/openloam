@@ -1,0 +1,33 @@
+# Tables that anon (the public key) MAY read rows from.
+# The leak test in checks.mjs fails if any other table or view returns data.
+#
+# Format: table [filter …]
+# Each filter is a PostgREST query that anon must NEVER hit (should give []),
+# e.g. unpublished rows. New public table ⇒ add it here, with a filter
+# if only some rows should be visible. A filter starting with select= chooses
+# its own columns (required for tables with column privileges, e.g. campaigns).
+
+admin_settings      key=eq._srk
+# comments on posts anon cannot see, or whose archive is switched off; only admin writes
+blog_comment_archive  select=id,blog_posts(id)&blog_posts=is.null  select=id,blog_posts!inner(id)&blog_posts.show_comment_archive=eq.false
+blog_post_tags
+blog_tags
+blog_posts          is_published=eq.false
+blog_redirects      # old ⇒ new public addresses, only admin writes
+campaign_items      # only which items an active campaign contains (RLS: the campaign is active)
+campaigns           select=id&status=neq.active
+cohorts
+course_instructors  user_id=not.is.null   # anon should get [] (or 42501): instructor links are not public
+course_resources
+courses             is_published=eq.false
+event_exceptions
+events              is_published=eq.false
+lessons             is_free_preview=eq.false
+modules
+pages               status=neq.published
+reviews             status=neq.approved
+service_categories
+services            is_published=eq.false
+site_content
+stripe_connection   id=not.is.null   # only admin reads: anon should get [] (or 42501)
+stripe_events       event_id=not.is.null   # only admin reads: anon should get [] (or 42501)

@@ -1,0 +1,18 @@
+{
+  "readyTitle": "Bekräfta din anmälan",
+  "readyDesc": "Klicka på knappen för att bekräfta att du vill få nyhetsbrev och erbjudanden från oss. Först då börjar vi skicka dem.",
+  "confirmButton": "Ja, jag vill ha nyhetsbrev och erbjudanden",
+  "confirming": "Bekräftar…",
+  "successTitle": "Tack, din anmälan är bekräftad",
+  "successDesc": "Du får nu nyhetsbrev och erbjudanden från oss. Du kan avregistrera dig när som helst via länken i varje mejl.",
+  "alreadyTitle": "Redan bekräftad",
+  "alreadyDesc": "Din anmälan är redan bekräftad, du behöver inte göra något mer.",
+  "expiredTitle": "Länken har gått ut",
+  "expiredDesc": "Bekräftelselänken gäller i 14 dagar. Anmäl dig gärna igen så skickar vi en ny.",
+  "invalidTitle": "Ogiltig länk",
+  "invalidDesc": "Länken verkar vara felaktig eller redan ersatt. Anmäl dig gärna igen så skickar vi en ny.",
+  "errorTitle": "Något gick fel",
+  "errorDesc": "Det gick inte att bekräfta just nu. Försök igen om en stund.",
+  "toHome": "Till startsidan",
+  "pageTitle": "Nyhetsbrev"
+}

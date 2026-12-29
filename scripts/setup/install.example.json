@@ -1,0 +1,27 @@
+{
+  "ref": "v1.0.0",
+  "site": {
+    "url": "https://kurser.example.com",
+    "name": "Min kursplattform",
+    "ownerName": "Your Name",
+    "contactEmail": "hello@example.com"
+  },
+  "admin": { "email": "du@example.com" },
+  "languages": [],
+  "supabase": {
+    "organization": "organisationens-slug",
+    "projectName": "min-kursplattform",
+    "region": "eu-north-1",
+    "seed": false,
+    "assumePaidPlan": false
+  },
+  "vercel": {
+    "projectName": "min-kursplattform",
+    "domain": "kurser.example.com",
+    "deploy": true
+  },
+  "modules": { "payments": false },
+  "tax": { "country": "SE", "rate": 25, "pricesIncludeTax": true, "registered": true },
+  "integrations": { "stripeWebhook": false },
+  "payments": { "mode": "keys" }
+}

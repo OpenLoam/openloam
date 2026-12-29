@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Learning platform – base theme (can be overridden from Admin → Design) */
+
+@layer base {
+  :root {
+    /* Background – mint green (#E8F5EF) */
+    --background: 152 39% 94%;
+    --foreground: 140 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 140 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 140 20% 10%;
+
+    /* Primary – dark green (#3D664B) */
+    --primary: 140 25% 32%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary – light mint */
+    --secondary: 152 25% 88%;
+    --secondary-foreground: 140 25% 32%;
+
+    /* Muted */
+    --muted: 152 20% 90%;
+    --muted-foreground: 140 10% 34%;
+
+    /* Accent – darkened from #558264 so it reaches 4.5:1 as text */
+    --accent: 140 21% 34%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Dark enough to be read as text, also on a tint of itself (bg-destructive/10) */
+    --destructive: 0 72% 42%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 152 20% 84%;
+    /* The border of fields, and switches that are off: 3:1 on the surfaces (fieldBorder in theme.ts) */
+    --input: 152 20% 47%;
+    --ring: 140 21% 34%;
+
+    /* 12px default radius */
+    --radius: 0.75rem;
+
+    /* Extra tokens */
+    --hero-gradient: linear-gradient(135deg, hsl(140 30% 22%), hsl(140 25% 38%));
+    /* The hero's text colour (complete CSS values). Light default text; the theme overrides it for a light solid hero. */
+    --hero-fg: hsl(var(--primary-foreground));
+    --hero-fg-muted: hsl(var(--primary-foreground) / 0.9);
+    --hero-fg-inverse: hsl(var(--primary));
+    --card-shadow: 0 1px 3px hsl(140 20% 10% / 0.07), 0 4px 16px hsl(140 20% 10% / 0.05);
+    --card-shadow-hover: 0 4px 8px hsl(140 20% 10% / 0.09), 0 12px 32px hsl(140 20% 10% / 0.09);
+    --section-bg: 152 30% 91%;
+    /* Dark shade of the primary colour for areas with white text on a dark surface. */
+    --deep: 140 30% 22%;
+
+    /* Success – button green (#8CD781) */
+    --success: 112 52% 67%;
+    --success-foreground: 140 30% 12%;
+    /* The same as text, dark enough to read. The theme calculates it (successText in contrast.ts). */
+    --success-text: 112 52% 29%;
+
+    /* Sidebar – dark green */
+    --sidebar-background: 140 30% 20%;
+    --sidebar-foreground: 152 30% 90%;
+    --sidebar-primary: 112 40% 58%;
+    --sidebar-primary-foreground: 140 30% 12%;
+    --sidebar-accent: 140 28% 26%;
+    --sidebar-accent-foreground: 152 30% 90%;
+    --sidebar-border: 140 25% 28%;
+    --sidebar-ring: 112 40% 58%;
+  }
+}
+
+@layer base {
+  /* Scrollbars, date pickers and autofill follow a dark theme. */
+  [data-surface="dark"] {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  /* Embedded services must never become wider than the content, e.g. on mobile. */
+  iframe {
+    max-width: 100%;
+  }
+
+  /* Space for images in saved text before they have loaded. `auto` means that the
+     image's own proportions take over as soon as they are known, so nothing is cropped or
+     distorted. Images with both width and height already have the right proportions.
+     Not SVG: one without proportions of its own would keep 3:2. */
+  .prose img:not([width][height]):not([src$=".svg" i]) {
+    aspect-ratio: auto 3 / 2;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body, Avenir, 'Istok Web', system-ui, sans-serif);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-heading, Avenir, 'Istok Web', system-ui, sans-serif);
+    font-weight: var(--heading-weight, 700);
+    letter-spacing: var(--heading-tracking, -0.01em);
+  }
+}
+
+@layer components {
+  /* Design → content width is a ceiling at every window size. It is a `width`, never a `max-width`:
+     a page's own `max-w-*` then applies on top, and the smaller of the two always wins. */
+  .container {
+    width: min(100%, var(--content-max-w, 1400px));
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-heading, Avenir, 'Istok Web', system-ui, sans-serif);
+    font-weight: var(--heading-weight, 700);
+  }
+  .card-shadow {
+    box-shadow: var(--card-shadow);
+  }
+  .card-shadow-hover {
+    box-shadow: var(--card-shadow-hover);
+  }
+  .hero-gradient {
+    background: var(--hero-bg, var(--hero-gradient));
+    color: var(--hero-fg);
+  }
+  .section-y {
+    padding-top: var(--section-py, 4rem);
+    padding-bottom: var(--section-py, 4rem);
+  }
+  .text-success {
+    color: hsl(var(--success-text));
+  }
+  .bg-success {
+    background-color: hsl(var(--success));
+  }
+  .bg-section {
+    background-color: hsl(var(--section-bg));
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "title": "Community — {{name}}",
+    "description": "Werde Teil der Community rund um {{name}} – Diskussionen, Discord und mehr."
+  },
+  "defaultTitle": "Community",
+  "days": {
+    "0": "Sonntag",
+    "1": "Montag",
+    "2": "Dienstag",
+    "3": "Mittwoch",
+    "4": "Donnerstag",
+    "5": "Freitag",
+    "6": "Samstag"
+  },
+  "rule": {
+    "weekly": "Jeden",
+    "biweekly": "Alle zwei Wochen am",
+    "monthly": "Einmal im Monat am"
+  },
+  "event": {
+    "next": "Nächster Termin:",
+    "until": "bis",
+    "minutes": "Min.",
+    "free": "Kostenlos",
+    "donation": "Kostenlos · Spende willkommen",
+    "donate": "→ Freiwillig spenden",
+    "signedUp": "angemeldet",
+    "online": "Online",
+    "hybrid": "Hybrid",
+    "physical": "Vor Ort",
+    "logIn": "Einloggen",
+    "cancel": "Abmelden",
+    "loading": "Wird geladen …",
+    "full": "Voll",
+    "buyTicket": "Ticket kaufen · {{price}} kr",
+    "signUp": "Anmelden",
+    "purchased": "Du hast eine bezahlte Anmeldung. Sie kann hier nicht storniert werden.",
+    "signedUpPaid": "Du bist angemeldet. Die Anmeldung kann hier nicht storniert werden.",
+    "contactToCancel": "Melde dich bei uns, wenn du nicht kommen kannst"
+  },
+  "errors": {
+    "generic": "Etwas ist schiefgelaufen.",
+    "amountTooSmall": "Der Betrag ist für eine Kartenzahlung zu niedrig. Bitte kontaktiere uns.",
+    "full": "Dieses Event ist ausgebucht.",
+    "ended": "Diese Event-Reihe ist beendet.",
+    "signupFailed": "Die Anmeldung ist fehlgeschlagen. Versuch es bitte noch einmal.",
+    "cancelPurchased": "Deine Anmeldung ist bezahlt und kann hier nicht storniert werden. Bitte melde dich bei uns.",
+    "cancelOpenPayment": "Eine Zahlung für deine Anmeldung ist nicht abgeschlossen, daher kann sie jetzt nicht storniert werden. Versuch es später noch einmal oder melde dich bei uns.",
+    "earlierPurchase": "Du hast für dieses Datum bereits eine Anmeldung, zum Beispiel eine erstattete oder nie bezahlte. Deshalb kannst du dich hier nicht noch einmal anmelden.",
+    "cancelFailed": "Die Anmeldung konnte nicht storniert werden. Versuch es noch einmal oder melde dich bei uns."
+  },
+  "payment": {
+    "confirming": "Deine Zahlung wird bestätigt",
+    "delayed": "Die Bestätigung dauert etwas – lade die Seite gleich noch einmal neu",
+    "success": "Vielen Dank! Deine Zahlung ist eingegangen.",
+    "cancelled": "Zahlung abgebrochen. Dein Platz ist nicht reserviert."
+  },
+  "upcoming": "Kommende Events",
+  "contentSoon": "Inhalte folgen in Kürze."
+}

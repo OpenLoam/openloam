@@ -1,0 +1,20 @@
+{
+  "processing": "Traitement de votre demande de désabonnement…",
+  "successTitle": "Désabonnement effectué",
+  "successDesc": "Vous ne recevrez plus d’e-mails de la catégorie {{category}}.",
+  "manageAll": "Gérer tous les paramètres e-mail",
+  "toHome": "Aller à la page d’accueil",
+  "errorTitle": "Une erreur s’est produite",
+  "invalidTitle": "Lien non valide",
+  "invalidDesc": "Le lien de désabonnement semble incorrect ou expiré. Vous pouvez gérer vos paramètres depuis votre profil.",
+  "myEmailSettings": "Mes paramètres e-mail",
+  "cat_kursinfo": "Informations sur les cours",
+  "cat_kursaktiviteter": "Activités des cours",
+  "cat_nykurser": "Nouveaux cours",
+  "cat_marknadsforing": "Offres et promotions",
+  "cat_nyheter": "Newsletter",
+  "deleteMyData": "Supprimer mes données",
+  "deletedTitle": "Données supprimées",
+  "deletedDesc": "Vos données ont été supprimées. Vous ne recevrez plus d’e-mails de notre part.",
+  "pageTitle": "Paramètres d’e-mail"
+}

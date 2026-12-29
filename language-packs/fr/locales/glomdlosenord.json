@@ -1,0 +1,11 @@
+{
+  "title": "Mot de passe oublié ?",
+  "desc": "Saisissez votre adresse e-mail et nous vous enverrons un lien de réinitialisation.",
+  "email": "Adresse e-mail",
+  "emailPlaceholder": "vous@example.com",
+  "submit": "Envoyer le lien",
+  "backToLogin": "Retour à la connexion",
+  "successTitle": "Consultez vos e-mails",
+  "successDesc": "Si un compte est associé à {{email}}, nous avons envoyé un lien de réinitialisation. Il est valable 1 heure.",
+  "error": "Une erreur s’est produite. Veuillez réessayer plus tard."
+}

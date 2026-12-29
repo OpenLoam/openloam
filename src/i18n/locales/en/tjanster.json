@@ -1,0 +1,12 @@
+{
+  "title": "Services",
+  "subtitle": "Sessions, workshops and packages.",
+  "metaDescription": "Services from {{owner}}: sessions, workshops and packages.",
+  "other": "Other",
+  "comingSoon": "Services coming soon.",
+  "contactDirectly": "Feel free to get in touch directly at",
+  "durationMinutes": "{{count}} min",
+  "maxParticipants": "Max {{count}} participants",
+  "priceOnRequest": "Price on request",
+  "readMore": "Read more"
+}

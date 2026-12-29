@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "title": "Communauté — {{name}}",
+    "description": "Rejoignez la communauté autour de {{name}} — discussions, Discord et plus encore."
+  },
+  "defaultTitle": "Communauté",
+  "days": {
+    "0": "dimanche",
+    "1": "lundi",
+    "2": "mardi",
+    "3": "mercredi",
+    "4": "jeudi",
+    "5": "vendredi",
+    "6": "samedi"
+  },
+  "rule": {
+    "weekly": "Chaque",
+    "biweekly": "Une semaine sur deux, le",
+    "monthly": "Une fois par mois, le"
+  },
+  "event": {
+    "next": "Prochain :",
+    "until": "jusqu’au",
+    "minutes": "min",
+    "free": "Gratuit",
+    "donation": "Gratuit · don bienvenu",
+    "donate": "→ Faire un don libre",
+    "signedUp": "inscrits",
+    "online": "En ligne",
+    "hybrid": "Hybride",
+    "physical": "En présentiel",
+    "logIn": "Se connecter",
+    "cancel": "Se désinscrire",
+    "loading": "Chargement…",
+    "full": "Complet",
+    "buyTicket": "Acheter un billet · {{price}} kr",
+    "signUp": "S’inscrire",
+    "purchased": "Vous avez une inscription payée, qui ne peut pas être annulée ici.",
+    "signedUpPaid": "Vous êtes inscrit. L’inscription ne peut pas être annulée ici.",
+    "contactToCancel": "Contactez-nous si vous ne pouvez pas venir"
+  },
+  "errors": {
+    "generic": "Une erreur s’est produite.",
+    "amountTooSmall": "Le montant est trop faible pour un paiement par carte. Veuillez nous contacter.",
+    "full": "Cet événement est complet.",
+    "ended": "Cette série d’événements est terminée.",
+    "signupFailed": "L’inscription a échoué. Veuillez réessayer.",
+    "cancelPurchased": "Votre inscription est payée et ne peut pas être annulée ici. Contactez-nous.",
+    "cancelOpenPayment": "Un paiement pour votre inscription n’est pas terminé, elle ne peut donc pas être annulée maintenant. Réessayez plus tard ou contactez-nous.",
+    "earlierPurchase": "Vous avez déjà une inscription pour cette date, par exemple une inscription remboursée ou jamais payée, vous ne pouvez donc pas vous réinscrire ici.",
+    "cancelFailed": "L’inscription n’a pas pu être annulée. Réessayez ou contactez-nous."
+  },
+  "payment": {
+    "confirming": "Confirmation de votre paiement",
+    "delayed": "La confirmation prend un peu de temps – rechargez la page dans un instant",
+    "success": "Merci ! Votre paiement a bien été reçu.",
+    "cancelled": "Paiement annulé. Votre place n’est pas réservée."
+  },
+  "upcoming": "Événements à venir",
+  "contentSoon": "Contenu à venir."
+}

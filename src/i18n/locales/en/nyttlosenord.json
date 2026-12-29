@@ -1,0 +1,18 @@
+{
+  "errorTooShort": "The password must be at least 8 characters and contain both letters (a–z) and digits.",
+  "errorMismatch": "The passwords don't match.",
+  "errorExpired": "The session has expired. Request a new reset link.",
+  "title": "Choose new password",
+  "passwordHint": "At least 8 characters, both letters and digits.",
+  "newPassword": "New password",
+  "newPasswordPlaceholder": "At least 8 characters, letters and digits",
+  "confirmPassword": "Confirm password",
+  "confirmPasswordPlaceholder": "Repeat the password",
+  "submit": "Save new password",
+  "invalidTitle": "Invalid link",
+  "invalidDesc": "The reset link is invalid or has expired.",
+  "requestNewLink": "Request new link",
+  "successTitle": "Password changed!",
+  "successDesc": "You will be redirected to the login page in a moment...",
+  "goToLogin": "Go to login"
+}

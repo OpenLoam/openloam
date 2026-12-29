@@ -1,0 +1,24 @@
+{{- /* Language: Swedish when user_metadata.preferred_language is "sv" or missing, English for every other language. */ -}}
+{{- $en := false -}}{{- with .Data -}}{{- with .preferred_language -}}{{- if ne (printf "%v" .) "sv" -}}{{- $en = true -}}{{- end -}}{{- end -}}{{- end -}}
+<!DOCTYPE html>
+<html lang="{{ if $en }}en{{ else }}sv{{ end }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ if $en }}Reset your password{{ else }}Återställ ditt lösenord{{ end }}</title></head>
+<body style="margin:0;padding:0;background:#f4f4f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f5;padding:32px 16px;">
+    <tr><td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:8px;padding:32px;">
+        <tr><td>
+          <h1 style="margin:0 0 16px;font-size:24px;color:#111111;">{{ if $en }}Reset your password{{ else }}Återställ ditt lösenord{{ end }}</h1>
+          <p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#333333;">{{ if $en }}Click the button to choose a new password for your account.{{ else }}Klicka på knappen för att välja ett nytt lösenord till ditt konto.{{ end }}</p>
+          <p style="margin:0 0 24px;">
+            <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=recovery&amp;next=/nytt-losenord" style="display:inline-block;background:#000000;color:#ffffff;text-decoration:none;font-weight:600;font-size:16px;padding:12px 24px;border-radius:6px;">{{ if $en }}Choose a new password{{ else }}Välj nytt lösenord{{ end }}</a>
+          </p>
+          <p style="margin:0 0 24px;font-size:14px;line-height:1.5;color:#666666;">{{ if $en }}The link is valid for 1 hour. If you did not request this, you can ignore this email.{{ else }}Länken gäller i 1 timme. Om du inte har begärt det här kan du bortse från mejlet.{{ end }}</p>
+          <hr style="border:none;border-top:1px solid #e5e5e5;margin:0 0 16px;">
+          <p style="margin:0;font-size:12px;color:#888888;"><a href="{{ .SiteURL }}" style="color:#888888;">{{ .SiteURL }}</a></p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>

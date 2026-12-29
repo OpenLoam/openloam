@@ -1,0 +1,21 @@
+{
+  "redirects": [
+    { "source": "/index.html",        "destination": "/",          "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/favicon.ico", "destination": "/favicon.svg" },
+    { "source": "/badges/(.*)", "destination": "/api/badges?path=$1" },
+    { "source": "/((?!assets/).*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Frame-Options",           "value": "SAMEORIGIN" },
+        { "key": "X-Content-Type-Options",     "value": "nosniff" },
+        { "key": "Referrer-Policy",            "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Servicios",
+  "subtitle": "Sesiones, talleres y paquetes.",
+  "metaDescription": "Servicios de {{owner}}: sesiones, talleres y paquetes.",
+  "other": "Otros",
+  "comingSoon": "Pronto habrá servicios.",
+  "contactDirectly": "Si lo prefieres, escribe directamente a",
+  "durationMinutes": "{{count}} min",
+  "maxParticipants": "Máx. {{count}} participantes",
+  "priceOnRequest": "Precio a consultar",
+  "readMore": "Leer más"
+}

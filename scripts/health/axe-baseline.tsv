@@ -1,0 +1,5 @@
+# axe baseline (WCAG 2.1 A/AA) for the health check. Only new page+rule pairs warn.
+# Update: see scripts/health/README.md. The columns impact/nodes/help are information only.
+page	rule	impact	nodes	help
+/	aria-allowed-attr	critical	1	Elements must only use supported ARIA attributes
+/	label-content-name-mismatch	serious	1	Elements must have their visible text as part of their accessible name

@@ -1,0 +1,159 @@
+name: Release deploy (from tag)
+
+# Optional flow for deploying a tagged version (docs/releasing.md, "Deploying a release").
+# Runs only manually. Does not touch the ordinary deploy from main (deploy-edge-functions.yml).
+#   1. checks the tag (format, exists, is on main),
+#   2. runs the Deno tests on the tag's code,
+#   3. deploys the edge functions from the tag's commit,
+#   4. moves the branch `release` to the tag's commit (Vercel Production Branch = release).
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to deploy, e.g. v1.2.3'
+        required: true
+        type: string
+      allow_rollback:
+        description: 'Allow the release branch to move backwards (rollback to an older tag)'
+        required: false
+        type: boolean
+        default: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+# One release at a time; a running deploy is never cancelled halfway.
+concurrency:
+  group: release-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # needed only to move the branch `release`
+    steps:
+      # The whole history is needed to check that the tag is on main.
+      # RELEASE_PUSH_TOKEN is required when moving the release changes files under .github/workflows
+      # (GITHUB_TOKEN may not write such changes); the step below then stops in time.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.RELEASE_PUSH_TOKEN || github.token }}
+
+      - name: Check the tag
+        id: tag
+        env:
+          TAG: ${{ inputs.tag }}
+          ALLOW_ROLLBACK: ${{ inputs.allow_rollback }}
+          HAS_PUSH_TOKEN: ${{ secrets.RELEASE_PUSH_TOKEN != '' }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
+            echo "::error::Invalid tag format. Expected vX.Y.Z (or vX.Y.Z-rc.1)."
+            exit 1
+          fi
+          git fetch --force --tags origin
+          git fetch origin main
+          if ! git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            echo "::error::The tag $TAG does not exist in the repo."
+            exit 1
+          fi
+          SHA=$(git rev-parse "refs/tags/$TAG^{commit}")
+          if ! git merge-base --is-ancestor "$SHA" origin/main; then
+            echo "::error::The tag $TAG ($SHA) is not on main. Only tags on main may be deployed."
+            exit 1
+          fi
+          # GITHUB_TOKEN may not move a ref if the change touches .github/workflows. The check is
+          # made here, before tests and deploy, so that the functions never get ahead of the branch.
+          NEEDS_TOKEN_MSG="::error::Moving the release branch touches .github/workflows, which GITHUB_TOKEN may not do. Add the secret RELEASE_PUSH_TOKEN (see docs/releasing.md) and run again. Nothing has been deployed."
+          CURRENT=""
+          if git rev-parse -q --verify refs/remotes/origin/release >/dev/null; then
+            CURRENT=$(git rev-parse refs/remotes/origin/release)
+            if [ "$HAS_PUSH_TOKEN" = "false" ] && [ -n "$(git diff --name-only "$CURRENT" "$SHA" -- .github/workflows)" ]; then
+              echo "$NEEDS_TOKEN_MSG"
+              exit 1
+            fi
+          elif [ "$HAS_PUSH_TOKEN" = "false" ] && [ -n "$(git ls-tree -r --name-only "$SHA" -- .github/workflows)" ]; then
+            # First creation of release: all of the tag's workflow files count as changed.
+            echo "$NEEDS_TOKEN_MSG"
+            exit 1
+          fi
+          echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
+          # Forward (fast-forward) always works. Anything else is a rollback and requires allow_rollback.
+          if [ -n "$CURRENT" ]; then
+            if ! git merge-base --is-ancestor "$CURRENT" "$SHA"; then
+              if [ "$ALLOW_ROLLBACK" != "true" ]; then
+                echo "::error::$TAG is not newer than the release branch ($CURRENT). Run again with allow_rollback for a deliberate rollback."
+                exit 1
+              fi
+              echo "rollback=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "Deploying $TAG ($SHA)"
+
+      - name: Check out the tag's commit
+        env:
+          SHA: ${{ steps.tag.outputs.sha }}
+        run: git checkout --detach "$SHA"
+
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: v2.x
+
+      # The same as in deploy-edge-functions.yml – red tests stop the deploy.
+      # The tests assume that all language packs are present. Then the site's own choice, which is what is deployed.
+      - name: All language packs (for the tests)
+        run: node scripts/lang/lang.mjs generate --all
+
+      - name: Deno tests
+        env:
+          DENO_NO_PACKAGE_JSON: '1'
+        run: deno test --allow-env supabase/functions/
+
+      - name: The site's installed languages
+        run: node scripts/lang/lang.mjs generate
+
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        with:
+          version: 2.122.0
+
+      # A manual run must fail loudly if secrets are missing (the values are never printed).
+      - name: Check secrets
+        env:
+          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          missing=0
+          for v in SUPABASE_PROJECT_ID SUPABASE_ACCESS_TOKEN; do
+            if [ -z "${!v}" ]; then echo "::error::Secret $v is missing."; missing=1; fi
+          done
+          exit $missing
+
+      # --yes: see the comment in deploy-edge-functions.yml.
+      - name: Deploy all edge functions
+        run: supabase functions deploy --project-ref "$SUPABASE_PROJECT_ID" --yes
+        env:
+          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+
+      # Last: the branch moves only once the functions are up, so that Vercel does not build a
+      # version whose functions are missing. Vercel then builds the branch `release`.
+      # A rollback (backwards) requires a forced update of the branch; that was checked above.
+      - name: Move the release branch
+        env:
+          SHA: ${{ steps.tag.outputs.sha }}
+          ROLLBACK: ${{ steps.tag.outputs.rollback }}
+          CURRENT: ${{ steps.tag.outputs.current }}
+        run: |
+          set -euo pipefail
+          if [ "$ROLLBACK" = "true" ]; then
+            git push --force-with-lease="refs/heads/release:$CURRENT" origin "$SHA:refs/heads/release"
+          else
+            git push origin "$SHA:refs/heads/release"
+          fi

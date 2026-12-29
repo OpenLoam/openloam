@@ -1,0 +1,14 @@
+{
+  "pageTitle": "Contacto — {{name}}",
+  "metaDescription": "Contacta con {{name}}. Reserva una cita en línea o escribe un correo.",
+  "ogDescription": "Reserva una llamada o contacta con {{name}} por correo y redes sociales.",
+  "title": "Contacto",
+  "subtitle": "¿Tienes alguna pregunta o quieres saber más? Elige la opción que prefieras.",
+  "bookTitle": "Reserva una llamada",
+  "bookText": "Puedes reservar sesiones o reuniones en línea más cortas directamente en el calendario. Elige la hora que mejor te venga.",
+  "bookButton": "Abrir la página de reservas",
+  "emailTitle": "Correo y teléfono",
+  "emailText": "Por si tienes preguntas o no te viene bien ninguna de las horas anteriores.",
+  "socialTitle": "Redes sociales",
+  "socialText": "Síguenos o escríbenos en las redes sociales."
+}

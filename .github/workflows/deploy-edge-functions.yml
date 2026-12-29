@@ -1,0 +1,67 @@
+name: Deploy Supabase Edge Functions
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'supabase/functions/**'
+      - 'language-packs/**'
+      - 'languages.json'
+      - 'scripts/lang/**'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    # Not in the project's own public repository: no site belongs to it. Forks and private copies run it.
+    if: github.repository != 'openloam/openloam'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The Deno tests (the same as in edge-functions-test.yml): red tests stop the deploy.
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: v2.x
+
+      # The tests assume that all language packs are present. Then without packs, then the site's own choice.
+      - name: All language packs (for the tests)
+        run: node scripts/lang/lang.mjs generate --all
+
+      # Without the root package.json (the frontend's): otherwise the supabase-js types require
+      # @types/node in node_modules, which is not installed here. The edge runtime does not read it either.
+      - name: Deno tests
+        env:
+          DENO_NO_PACKAGE_JSON: '1'
+        run: deno test --allow-env supabase/functions/
+
+      - name: Deno tests without language packs (English only)
+        env:
+          DENO_NO_PACKAGE_JSON: '1'
+        run: |
+          node scripts/lang/lang.mjs generate --none
+          deno test --allow-env supabase/functions/_shared/emailNoPacks.test.ts
+
+      # languages.json decides what is published
+      - name: The site's installed languages
+        run: node scripts/lang/lang.mjs generate
+
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        with:
+          # Pinned version: "latest" is looked up via the GitHub API without a token and fails on rate limits
+          version: 2.122.0
+
+      # --yes: newer Supabase CLI versions ask for confirmation before deploying several functions and
+      # abort without changing anything when there is no terminal (this is how the deploy failed 4–7 Nov 2026).
+      # verify_jwt per function is read from supabase/config.toml ([functions.<name>]).
+      - name: Deploy all edge functions
+        run: supabase functions deploy --project-ref ${{ secrets.SUPABASE_PROJECT_ID }} --yes
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}

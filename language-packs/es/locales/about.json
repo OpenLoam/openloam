@@ -1,0 +1,13 @@
+{
+  "title": "Sobre {{name}}",
+  "metaDescription": "Sobre {{name}}.",
+  "sections": {
+    "vision": "Visión",
+    "mission": "Misión",
+    "background": "Trayectoria y experiencia",
+    "training": "Formación y métodos"
+  },
+  "ctaTitle": "¿Quieres saber más?",
+  "ctaText": "Ponte en contacto si tienes preguntas o quieres saber más.",
+  "ctaLabel": "Contactar"
+}

@@ -1,0 +1,14 @@
+{
+  "pageTitle": "Kontakt — {{name}}",
+  "metaDescription": "Kontakta {{name}}. Boka en tid online eller hör av dig via e-post.",
+  "ogDescription": "Boka ett samtal eller kontakta {{name}} via e-post och sociala medier.",
+  "title": "Hör av dig",
+  "subtitle": "Har du en fråga eller vill veta mer? Välj det sätt som passar dig bäst.",
+  "bookTitle": "Boka ett samtal",
+  "bookText": "Du kan boka sessioner eller kortare onlinemöten direkt i kalendern — välj en tid som passar dig.",
+  "bookButton": "Öppna bokningssida",
+  "emailTitle": "E-post och telefon",
+  "emailText": "Om du har frågor, eller om ingen av tiderna ovan passar dig.",
+  "socialTitle": "Sociala medier",
+  "socialText": "Följ med eller ta kontakt via sociala medier."
+}

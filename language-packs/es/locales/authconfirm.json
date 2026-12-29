@@ -1,0 +1,36 @@
+{
+  "signup": {
+    "title": "Confirma tu cuenta",
+    "desc": "Solo falta un clic: confirma tu correo electrónico para activar la cuenta.",
+    "button": "Confirmar mi cuenta"
+  },
+  "recovery": {
+    "title": "Elige una contraseña nueva",
+    "desc": "Continúa para elegir una contraseña nueva para tu cuenta.",
+    "button": "Continuar"
+  },
+  "email_change": {
+    "title": "Confirma el nuevo correo electrónico",
+    "desc": "Confirma que quieres cambiar el correo electrónico de tu cuenta.",
+    "button": "Confirmar el correo"
+  },
+  "magiclink": {
+    "title": "Iniciar sesión",
+    "desc": "Haz clic para iniciar sesión en tu cuenta.",
+    "button": "Iniciar sesión"
+  },
+  "invite": {
+    "title": "Tienes una invitación",
+    "desc": "Acepta la invitación para activar tu cuenta y elegir una contraseña.",
+    "button": "Aceptar la invitación"
+  },
+  "error": {
+    "title": "El enlace no funciona",
+    "desc": "El enlace no es válido, ya se ha usado o ha caducado.",
+    "hint": "Si tu cuenta ya está confirmada, puedes iniciar sesión. Si no, vuelve a registrarte y te enviaremos otro correo.",
+    "hintRecovery": "Solicita un enlace nuevo para restablecer tu contraseña.",
+    "newReset": "Enviar otro enlace",
+    "login": "Ir a iniciar sesión",
+    "signupAgain": "Enviar otro correo de confirmación"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Catálogo de cursos",
+  "subtitle": "Explora todos los cursos disponibles",
+  "searchPlaceholder": "Buscar cursos...",
+  "fetchError": "No se han podido cargar los cursos.",
+  "noCoursesFound": "No se han encontrado cursos",
+  "noCoursesForLanguage": "Todavía no hay cursos en español",
+  "clearSearch": "Borrar la búsqueda",
+  "moreComingSoon": "Pronto habrá más cursos",
+  "open": "Abrir",
+  "myCourses": "Mis cursos",
+  "groupCurrent": "En marcha y próximos",
+  "groupSelfPaced": "A tu ritmo",
+  "groupFinished": "Finalizados",
+  "otherLanguagesTitle": "Cursos en otros idiomas",
+  "otherLanguagesHint": "El contenido del curso está en el idioma que se indica en la tarjeta.",
+  "instructors": {
+    "title": "Instructores",
+    "subtitle": "Conoce a las personas que hay detrás de los cursos.",
+    "all": "Todos los instructores",
+    "courses": "Cursos",
+    "links": "Enlaces",
+    "onCourse_one": "Instructor:",
+    "onCourse_other": "Instructores:",
+    "adminEmpty": "Ningún instructor ha activado su página todavía. Hasta entonces, las visitas ven «Página no encontrada» aquí. Solo los administradores ven esta página.",
+    "loadError": "No se ha podido cargar la página. Inténtalo de nuevo dentro de un momento."
+  }
+}

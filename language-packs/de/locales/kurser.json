@@ -1,0 +1,28 @@
+{
+  "title": "Kurskatalog",
+  "subtitle": "Entdecke alle verfügbaren Kurse",
+  "searchPlaceholder": "Kurse suchen …",
+  "fetchError": "Kurse konnten nicht geladen werden.",
+  "noCoursesFound": "Keine Kurse gefunden",
+  "noCoursesForLanguage": "Noch keine Kurse auf Deutsch verfügbar",
+  "clearSearch": "Suche löschen",
+  "moreComingSoon": "Weitere Kurse folgen in Kürze",
+  "open": "Öffnen",
+  "myCourses": "Meine Kurse",
+  "groupCurrent": "Laufend und bevorstehend",
+  "groupSelfPaced": "Im eigenen Tempo",
+  "groupFinished": "Beendet",
+  "otherLanguagesTitle": "Kurse in anderen Sprachen",
+  "otherLanguagesHint": "Die Kursinhalte sind in der Sprache, die auf der Karte steht.",
+  "instructors": {
+    "title": "Kursleitungen",
+    "subtitle": "Lerne die Menschen hinter den Kursen kennen.",
+    "all": "Alle Kursleitungen",
+    "courses": "Kurse",
+    "links": "Links",
+    "onCourse_one": "Kursleitung:",
+    "onCourse_other": "Kursleitungen:",
+    "adminEmpty": "Noch keine Kursleitung hat ihre Seite eingeschaltet. Bis dahin sehen Besucher hier „Seite nicht gefunden“. Nur Admins sehen diese Seite.",
+    "loadError": "Die Seite konnte nicht geladen werden. Versuch es gleich noch einmal."
+  }
+}

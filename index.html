@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="{{HTML_LANG}}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{SITE_NAME}}</title>
+    <meta name="description" content="{{SITE_DESCRIPTION}}">
+    <meta name="author" content="{{OWNER_NAME}}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{SITE_NAME}}">
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{SITE_NAME}}">
+    <meta property="og:description" content="{{SITE_DESCRIPTION}}">
+    <meta name="twitter:description" content="{{SITE_DESCRIPTION}}">
+    <meta property="og:image" content="{{OG_IMAGE_URL}}" />
+    <meta name="twitter:image" content="{{OG_IMAGE_URL}}" />
+    <meta property="og:url" content="{{SITE_URL}}" />
+    <meta property="og:site_name" content="{{SITE_NAME}}" />
+    <link rel="icon" href="{{FAVICON_URL}}" />
+    <link rel="alternate" type="application/rss+xml" title="{{SITE_NAME}} — Blogg" href="/api/rss" />
+</head>
+
+  <body>
+    <div id="root"></div>
+    <!-- FOUC protection: apply the cached theme synchronously before React mounts.
+         ThemeInjector clears these inline variables once fresh data has arrived. -->
+    <script>
+      try {
+        var c = JSON.parse(localStorage.getItem('design_tokens_cache') || 'null');
+        var de = document.documentElement;
+        if (c) for (var k in c) if (typeof c[k] === 'string') de.style.setProperty(k, c[k]);
+        // Dark surface: not in admin or the participant's part. The same list as src/lib/surface.ts.
+        if (c && c.__dark && !/^\/(admin|app)(\/|$)/.test(location.pathname)) {
+          for (var d in c.__dark) de.style.setProperty(d, c.__dark[d]);
+          de.setAttribute('data-surface', 'dark');
+        }
+      } catch (e) {}
+      // <html lang> in the same order as src/lib/defaultLanguage.ts: the address or the language remembered in
+      // this tab, the cookie "lang", the browser (only languages that are on), cached
+      // default_language, the build's VITE_DEFAULT_LANGUAGE (static lang above), otherwise en.
+      // languages_cache = languages that are on (src/lib/languages.ts). Kept in step, tested in
+      // src/test/foucLanguage.test.ts.
+      try {
+        var ck = document.cookie.match(/(?:^|; )lang=([^;]*)/);
+        var on = null;
+        try { on = JSON.parse(localStorage.getItem('languages_cache') || 'null'); } catch (e) {}
+        // Only installed languages (language-packs/, languages.json); none left ⇒ all installed.
+        var inst = '{{INSTALLED_LANGUAGES}}'.split(',');
+        on = Array.isArray(on) ? on.filter(function (c) { return inst.indexOf(c) >= 0; }) : [];
+        if (!on.length) on = inst;
+        var pick = function (v) {
+          v = String(v || '').toLowerCase().split(/[-_]/)[0];
+          return on.indexOf(v) >= 0 ? v : null;
+        };
+        var part = (location.pathname.split('/')[1] || '').toLowerCase();
+        var addr = inst.indexOf(part) >= 0 ? part
+          : '{{SWEDISH_ADDRESSES}}'.split(',').indexOf(part) >= 0 ? (inst.indexOf('sv') >= 0 ? 'sv' : 'en')
+          : '{{ENGLISH_ADDRESSES}}'.split(',').indexOf(part) >= 0 ? 'en' : null;
+        try { addr = addr || sessionStorage.getItem('address_language'); } catch (e) {}
+        var lg = pick(addr) || pick(ck && ck[1]);
+        var cand = [].concat(navigator.languages || [], [navigator.language]);
+        for (var i = 0; i < cand.length && !lg; i++) lg = pick(cand[i]);
+        if (!lg) lg = pick(localStorage.getItem('default_language_cache')) || pick(document.documentElement.lang) || pick('en') || on[0];
+        document.documentElement.lang = lg;
+      } catch (e) {}
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

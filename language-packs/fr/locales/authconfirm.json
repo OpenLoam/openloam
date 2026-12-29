@@ -1,0 +1,36 @@
+{
+  "signup": {
+    "title": "Confirmez votre compte",
+    "desc": "Plus qu’un clic : confirmez votre adresse e-mail pour activer votre compte.",
+    "button": "Confirmer mon compte"
+  },
+  "recovery": {
+    "title": "Choisissez un nouveau mot de passe",
+    "desc": "Continuez pour choisir un nouveau mot de passe pour votre compte.",
+    "button": "Continuer"
+  },
+  "email_change": {
+    "title": "Confirmez la nouvelle adresse e-mail",
+    "desc": "Confirmez que vous souhaitez changer l’adresse e-mail de votre compte.",
+    "button": "Confirmer l’adresse e-mail"
+  },
+  "magiclink": {
+    "title": "Se connecter",
+    "desc": "Cliquez pour vous connecter à votre compte.",
+    "button": "Se connecter"
+  },
+  "invite": {
+    "title": "Vous avez reçu une invitation",
+    "desc": "Acceptez l’invitation pour activer votre compte et choisir un mot de passe.",
+    "button": "Accepter l’invitation"
+  },
+  "error": {
+    "title": "Le lien ne fonctionne pas",
+    "desc": "Le lien n’est pas valide, a déjà été utilisé ou a expiré.",
+    "hint": "Si votre compte est déjà confirmé, vous pouvez vous connecter. Sinon, inscrivez-vous à nouveau et nous vous enverrons un nouvel e-mail.",
+    "hintRecovery": "Demandez un nouveau lien pour réinitialiser votre mot de passe.",
+    "newReset": "Envoyer un nouveau lien de réinitialisation",
+    "login": "Aller à la connexion",
+    "signupAgain": "Envoyer un nouvel e-mail de confirmation"
+  }
+}

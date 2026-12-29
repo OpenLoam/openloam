@@ -1,0 +1,18 @@
+{
+  "readyTitle": "Confirm your subscription",
+  "readyDesc": "Click the button to confirm that you want newsletters and offers from us. We only start sending them after that.",
+  "confirmButton": "Yes, I want newsletters and offers",
+  "confirming": "Confirming…",
+  "successTitle": "Thank you, your subscription is confirmed",
+  "successDesc": "You will now receive newsletters and offers from us. You can unsubscribe at any time using the link in every email.",
+  "alreadyTitle": "Already confirmed",
+  "alreadyDesc": "Your subscription is already confirmed, there is nothing more to do.",
+  "expiredTitle": "The link has expired",
+  "expiredDesc": "The confirmation link is valid for 14 days. Please sign up again and we will send a new one.",
+  "invalidTitle": "Invalid link",
+  "invalidDesc": "The link seems to be wrong or has been replaced. Please sign up again and we will send a new one.",
+  "errorTitle": "Something went wrong",
+  "errorDesc": "We could not confirm right now. Please try again in a moment.",
+  "toHome": "Go to the home page",
+  "pageTitle": "Newsletter"
+}

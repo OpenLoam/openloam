@@ -1,0 +1,14 @@
+{
+  "pageTitle": "Contact — {{name}}",
+  "metaDescription": "Contactez {{name}}. Réservez un créneau en ligne ou écrivez un e-mail.",
+  "ogDescription": "Réservez un appel ou contactez {{name}} par e-mail et sur les réseaux sociaux.",
+  "title": "Contactez-nous",
+  "subtitle": "Une question, ou envie d’en savoir plus ? Choisissez ce qui vous convient le mieux.",
+  "bookTitle": "Réserver un appel",
+  "bookText": "Vous pouvez réserver une séance ou une courte réunion en ligne directement dans le calendrier — choisissez le créneau qui vous convient.",
+  "bookButton": "Ouvrir la page de réservation",
+  "emailTitle": "E-mail et téléphone",
+  "emailText": "Si vous avez des questions, ou si aucun des créneaux ci-dessus ne vous convient.",
+  "socialTitle": "Réseaux sociaux",
+  "socialText": "Suivez-nous ou contactez-nous sur les réseaux sociaux."
+}

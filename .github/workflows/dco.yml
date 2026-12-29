@@ -1,0 +1,32 @@
+name: DCO
+
+# Requires Signed-off-by (Developer Certificate of Origin) on every commit in PRs from forks.
+# PRs from this repo are not affected. Runs on `pull_request` (never
+# `pull_request_target`), without secrets and with read access only.
+# NOTE: with `pull_request` the workflow file comes from the PR's merge commit, so a PR can change
+# this file too. The script is taken from the base branch, but the protection against tampering
+# is the review of changes in .github/ and branch protection.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  dco:
+    if: github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check Signed-off-by
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git show "origin/$BASE_REF:scripts/ci/check-dco.sh" > "$RUNNER_TEMP/check-dco.sh"
+          bash "$RUNNER_TEMP/check-dco.sh" "origin/$BASE_REF" "$HEAD_SHA"

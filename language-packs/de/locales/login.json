@@ -1,0 +1,12 @@
+{
+  "title": "Willkommen zurück",
+  "subtitle": "Logg dich in dein Konto ein",
+  "errorMsg": "E-Mail-Adresse oder Passwort falsch.",
+  "email": "E-Mail-Adresse",
+  "emailPlaceholder": "du@example.com",
+  "password": "Passwort",
+  "forgotPassword": "Passwort vergessen?",
+  "logIn": "Einloggen",
+  "noAccount": "Noch kein Konto?",
+  "createFreeAccount": "Kostenloses Konto erstellen"
+}

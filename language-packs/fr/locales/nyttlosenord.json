@@ -1,0 +1,18 @@
+{
+  "errorTooShort": "Le mot de passe doit comporter au moins 8 caractères et contenir à la fois des lettres (a–z) et des chiffres.",
+  "errorMismatch": "Les mots de passe ne correspondent pas.",
+  "errorExpired": "La session a expiré. Demandez un nouveau lien de réinitialisation.",
+  "title": "Choisir un nouveau mot de passe",
+  "passwordHint": "Au moins 8 caractères, avec des lettres et des chiffres.",
+  "newPassword": "Nouveau mot de passe",
+  "newPasswordPlaceholder": "Au moins 8 caractères, lettres et chiffres",
+  "confirmPassword": "Confirmer le mot de passe",
+  "confirmPasswordPlaceholder": "Répétez le mot de passe",
+  "submit": "Enregistrer le nouveau mot de passe",
+  "invalidTitle": "Lien non valide",
+  "invalidDesc": "Le lien de réinitialisation n’est pas valide ou a expiré.",
+  "requestNewLink": "Demander un nouveau lien",
+  "successTitle": "Mot de passe modifié !",
+  "successDesc": "Redirection vers la page de connexion dans un instant…",
+  "goToLogin": "Aller à la connexion"
+}

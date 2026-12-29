@@ -1,0 +1,40 @@
+# Configuration for gitleaks (see .github/workflows/secret-scan.yml).
+# Builds on the default rules; the exceptions below are known harmless hits.
+# Never put a real value here – only paths, rules or commits.
+
+title = "OpenLoam gitleaks"
+
+[extend]
+useDefault = true
+
+# Test fixtures with made-up keys.
+[[allowlists]]
+description = "Test fixtures with made-up values"
+targetRules = ["generic-api-key", "stripe-access-token", "discord-client-secret"]
+paths = [
+  '''src/test/installRun\.test\.ts''',
+  '''src/test/installLib\.test\.ts''',
+  '''supabase/functions/_shared/platformSignature\.vectors\.json''',
+]
+
+# Made-up signing keys in the test of the badges (Open Badges). Only this file and this rule.
+[[allowlists]]
+description = "Made-up values in the test of the badges"
+targetRules = ["generic-api-key"]
+paths = ['''supabase/functions/open-badges/handler\.test\.ts''']
+
+# False alarm: a list of setting keys (discord_admin_channel_id etc.), no value.
+[[allowlists]]
+description = "Key names in an admin_settings query, not a secret"
+targetRules = ["discord-client-secret"]
+paths = ['''supabase/functions/send-event-confirmation/(index|handler)\.ts''']
+
+# The anon key (a JWT with role=anon) is public by design (the protection is RLS + GRANTs).
+# The two historical commits where it was checked in; .env.example has only placeholders.
+[[allowlists]]
+description = "Public anon key in older commits"
+targetRules = ["jwt"]
+commits = [
+  "7201b9546c67cc36931d50488c5e703e42e653be",
+  "fb81b0a819be308b37b748d03e36ea20d07cf3fb",
+]

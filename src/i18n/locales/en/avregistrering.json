@@ -1,0 +1,20 @@
+{
+  "processing": "Processing your unsubscribe request…",
+  "successTitle": "Unsubscribed",
+  "successDesc": "You will no longer receive emails in the category {{category}}.",
+  "manageAll": "Manage all email settings",
+  "toHome": "To the homepage",
+  "errorTitle": "Something went wrong",
+  "invalidTitle": "Invalid link",
+  "invalidDesc": "The unsubscribe link appears to be incorrect or expired. You can manage your settings via your profile.",
+  "myEmailSettings": "My email settings",
+  "cat_kursinfo": "Course information",
+  "cat_kursaktiviteter": "Course activities",
+  "cat_nykurser": "New courses",
+  "cat_marknadsforing": "Offers & promotions",
+  "cat_nyheter": "Newsletter",
+  "deleteMyData": "Delete my data",
+  "deletedTitle": "Data deleted",
+  "deletedDesc": "Your data has been deleted. You will no longer receive emails from us.",
+  "pageTitle": "Email settings"
+}
