@@ -1,0 +1,33 @@
+{
+  "text": {
+    "heading": "Certificado de finalización",
+    "intro": "Se certifica que",
+    "outro": "ha completado el curso"
+  },
+  "ready": "Tu certificado del curso está listo",
+  "nameMissing": "Tu certificado del curso está a la espera de tu nombre. Complétalo y vuelve aquí.",
+  "toProfile": "Ir a tu perfil",
+  "mine": "Mis certificados",
+  "show": "Mostrar",
+  "download": "Descargar PDF",
+  "downloadFailed": "No se ha podido crear el PDF. Inténtalo de nuevo.",
+  "pageTitle": "Comprobar un certificado",
+  "checking": "Comprobando el certificado",
+  "validTitle": "El certificado es válido",
+  "name": "Nombre",
+  "course": "Curso completado",
+  "date": "Fecha",
+  "issuedBy": "Emitido por {{site}}",
+  "invalidTitle": "No hay ningún certificado válido",
+  "invalidDesc": "No hay ningún certificado válido en esta dirección. Comprueba que la dirección esté completa. También puede que el certificado se haya retirado.",
+  "errorTitle": "No se ha podido comprobar el certificado",
+  "retry": "Volver a intentarlo",
+  "badgeDownload": "Descargar insignia",
+  "badgeFailed": "No se ha podido descargar la insignia. Inténtalo de nuevo.",
+  "badgeLinkedIn": "Añadir a LinkedIn",
+  "badgeNewTab": "se abre en una pestaña nueva",
+  "badgeCopy": "Copiar la dirección de la insignia",
+  "badgeCopied": "La dirección se ha copiado",
+  "badgeCopyFailed": "No se ha podido copiar la dirección",
+  "badgeInfo": "El certificado es también una insignia digital (Open Badges 3.0) que otros servicios pueden comprobar."
+}

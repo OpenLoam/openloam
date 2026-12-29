@@ -1,0 +1,43 @@
+{
+  "title": "Blog",
+  "metaDescription": "Articles et textes de {{owner}}.",
+  "discordCta": "Commentez les articles et discutez-en sur notre <channel>salon Discord</channel>.",
+  "discordJoin": "Pas encore membre ? Rejoignez-nous ici.",
+  "all": "Tous",
+  "noPosts": "Aucun article publié pour le moment.",
+  "commentOnDiscord": "Commenter sur Discord",
+  "watchVideo": "Voir la vidéo",
+  "readMore": "Lire la suite",
+  "edit": "Modifier",
+  "allPosts": "Tous les articles",
+  "commentCount_one": "{{count}} commentaire",
+  "commentCount_other": "{{count}} commentaires",
+  "commentAndDiscuss": "Commenter et discuter sur Discord",
+  "joinConversation": "Participer à la conversation",
+  "openInDiscord": "Ouvrir dans Discord",
+  "openInBrowser": "Ouvrir dans le navigateur",
+  "previous": "Précédent",
+  "next": "Suivant",
+  "draftPreview": "Aperçu – cet article n’est pas publié et n’est visible que par vous en tant qu’administrateur.",
+  "commentArchive": {
+    "title": "Commentaires de l’ancien blog",
+    "intro": "Ils ont été repris lorsque le blog a déménagé ici. Il n’est pas possible d’écrire de nouveaux commentaires.",
+    "show_one": "Afficher {{count}} commentaire",
+    "show_other": "Afficher {{count}} commentaires",
+    "hide": "Masquer les commentaires",
+    "loading": "Chargement des commentaires…",
+    "loadFailed": "Les commentaires n’ont pas pu être chargés.",
+    "retry": "Réessayer",
+    "role": {
+      "reader": "Lecteur",
+      "author": "L’auteur"
+    }
+  },
+  "discordMessage": {
+    "post": "Lire l’article",
+    "comment": "Commenter sur Discord",
+    "discuss": "Lire et discuter sur Discord",
+    "site": "Aller sur le site",
+    "thread": "Nouvel article : {{title}}"
+  }
+}

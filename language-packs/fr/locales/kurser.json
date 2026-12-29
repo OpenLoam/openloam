@@ -1,0 +1,28 @@
+{
+  "title": "Catalogue de cours",
+  "subtitle": "Découvrez tous les cours disponibles",
+  "searchPlaceholder": "Rechercher un cours…",
+  "fetchError": "Impossible de charger les cours.",
+  "noCoursesFound": "Aucun cours trouvé",
+  "noCoursesForLanguage": "Aucun cours disponible en français pour le moment",
+  "clearSearch": "Effacer la recherche",
+  "moreComingSoon": "D’autres cours arrivent bientôt",
+  "open": "Ouvrir",
+  "myCourses": "Mes cours",
+  "groupCurrent": "En cours et à venir",
+  "groupSelfPaced": "En autonomie",
+  "groupFinished": "Terminés",
+  "otherLanguagesTitle": "Cours dans d’autres langues",
+  "otherLanguagesHint": "Le contenu du cours est dans la langue indiquée sur la carte.",
+  "instructors": {
+    "title": "Formateurs",
+    "subtitle": "Découvrez les personnes derrière les cours.",
+    "all": "Tous les formateurs",
+    "courses": "Cours",
+    "links": "Liens",
+    "onCourse_one": "Formateur :",
+    "onCourse_other": "Formateurs :",
+    "adminEmpty": "Aucun formateur n’a encore activé sa page. D’ici là, les visiteurs voient « Page introuvable » ici. Seuls les administrateurs voient cette page.",
+    "loadError": "Impossible de charger la page. Réessayez dans un instant."
+  }
+}

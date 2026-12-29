@@ -1,0 +1,43 @@
+{
+  "title": "Blogg",
+  "metaDescription": "Inlägg och artiklar av {{owner}}.",
+  "discordCta": "Kommentera och diskutera inläggen i vår <channel>Discord-kanal</channel>.",
+  "discordJoin": "Inte med? Gå med här.",
+  "all": "Alla",
+  "noPosts": "Inga publicerade inlägg ännu.",
+  "commentOnDiscord": "Kommentera på Discord",
+  "watchVideo": "Se video",
+  "readMore": "Läs mer",
+  "edit": "Redigera",
+  "allPosts": "Alla inlägg",
+  "commentCount_one": "{{count}} kommentar",
+  "commentCount_other": "{{count}} kommentarer",
+  "commentAndDiscuss": "Kommentera och diskutera på Discord",
+  "joinConversation": "Delta i samtalet",
+  "openInDiscord": "Öppna i Discord",
+  "openInBrowser": "Öppna i webbläsaren",
+  "previous": "Föregående",
+  "next": "Nästa",
+  "draftPreview": "Förhandsvisning – inlägget är inte publicerat och syns bara för dig som admin.",
+  "commentArchive": {
+    "title": "Kommentarer från den tidigare bloggen",
+    "intro": "De följde med när bloggen flyttade hit. Det går inte att skriva nya.",
+    "show_one": "Visa {{count}} kommentar",
+    "show_other": "Visa {{count}} kommentarer",
+    "hide": "Dölj kommentarerna",
+    "loading": "Hämtar kommentarerna…",
+    "loadFailed": "Kommentarerna kunde inte hämtas.",
+    "retry": "Försök igen",
+    "role": {
+      "reader": "Läsare",
+      "author": "Författaren"
+    }
+  },
+  "discordMessage": {
+    "post": "Läs inlägget",
+    "comment": "Kommentera på Discord",
+    "discuss": "Läs och diskutera på Discord",
+    "site": "Gå till sajten",
+    "thread": "Nytt blogginlägg: {{title}}"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "processing": "Procesando tu solicitud de baja…",
+  "successTitle": "Te has dado de baja",
+  "successDesc": "Ya no recibirás correos de la categoría {{category}}.",
+  "manageAll": "Gestionar todos los ajustes de correo",
+  "toHome": "Ir a la página de inicio",
+  "errorTitle": "Algo ha ido mal",
+  "invalidTitle": "Enlace no válido",
+  "invalidDesc": "El enlace para darte de baja no es correcto o ha caducado. Puedes gestionar tus ajustes desde tu perfil.",
+  "myEmailSettings": "Mis ajustes de correo",
+  "cat_kursinfo": "Información del curso",
+  "cat_kursaktiviteter": "Actividades del curso",
+  "cat_nykurser": "Cursos nuevos",
+  "cat_marknadsforing": "Ofertas y promociones",
+  "cat_nyheter": "Boletín",
+  "deleteMyData": "Eliminar mis datos",
+  "deletedTitle": "Datos eliminados",
+  "deletedDesc": "Tus datos se han eliminado. Ya no recibirás más correos nuestros.",
+  "pageTitle": "Ajustes de correo"
+}

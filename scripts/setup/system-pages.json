@@ -1,0 +1,902 @@
+{
+  "v": 1,
+  "ownerPlaceholder": "__OWNER_NAME__",
+  "pages": [
+    {
+      "system_key": "start",
+      "lang": "en",
+      "slug": "system-start",
+      "title": "Home",
+      "blocks": {
+        "v": 2,
+        "blocks": [
+          {
+            "id": "istaren01",
+            "type": "hero",
+            "props": {
+              "eyebrow": "Online courses",
+              "title": "Learn at your own pace,",
+              "titleLine2": "whenever it suits you",
+              "subtitle": "Courses and online programs from __OWNER_NAME__. Create a free account and start learning today.",
+              "ctaLabel": "Community",
+              "ctaHref": "/en/community",
+              "cta2Label": "Courses",
+              "cta2Href": "/en/courses",
+              "videoUrl": "",
+              "align": "standard",
+              "size": "large",
+              "background": "standard",
+              "image": "",
+              "overlay": "standard"
+            }
+          },
+          {
+            "id": "istaren02",
+            "type": "features",
+            "props": {
+              "heading": "Why learn here?",
+              "intro": "The courses combine short videos, texts and reflection questions, so you can learn step by step and follow your own progress.",
+              "items": [
+                {
+                  "icon": "BookOpen",
+                  "title": "Step by step",
+                  "text": "Videos, texts and reflection questions – learn at your own pace, on your own terms."
+                },
+                {
+                  "icon": "CheckCircle",
+                  "title": "Set your own goals",
+                  "text": "You get tools and support, but set your own goals."
+                },
+                {
+                  "icon": "Users",
+                  "title": "Get started right away",
+                  "text": "Create an account and start exploring – simple, accessible and hassle-free."
+                }
+              ],
+              "columns": "auto",
+              "style": "standard"
+            },
+            "variant": {
+              "align": "center",
+              "width": "wide"
+            }
+          },
+          {
+            "id": "istaren03",
+            "type": "blogPosts",
+            "props": {
+              "heading": "From the blog",
+              "intro": "",
+              "limit": "3",
+              "linkLabel": "See all posts",
+              "selection": "featured"
+            },
+            "variant": {
+              "background": "muted",
+              "width": "wide",
+              "align": "center"
+            }
+          },
+          {
+            "id": "istaren04",
+            "type": "services",
+            "props": {
+              "heading": "Services",
+              "intro": "Sessions, workshops and packages.",
+              "limit": "6",
+              "linkLabel": "All services",
+              "selection": "featured"
+            },
+            "variant": {
+              "width": "wide",
+              "align": "center"
+            }
+          },
+          {
+            "id": "istaren05",
+            "type": "cta",
+            "props": {
+              "heading": "Ready to start?",
+              "text": "Explore the courses and take the first step. It's free to get started.",
+              "buttonLabel": "See all courses",
+              "buttonHref": "/en/courses",
+              "style": "standard"
+            },
+            "variant": {
+              "background": "muted",
+              "align": "center"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "system_key": "tjanster",
+      "lang": "en",
+      "slug": "system-tjanster",
+      "title": "Services",
+      "blocks": {
+        "v": 2,
+        "blocks": [
+          {
+            "id": "itjanen01",
+            "type": "hero",
+            "props": {
+              "eyebrow": "",
+              "title": "Services",
+              "titleLine2": "",
+              "subtitle": "Sessions, workshops and packages.",
+              "ctaLabel": "",
+              "ctaHref": "",
+              "cta2Label": "",
+              "cta2Href": "",
+              "videoUrl": "",
+              "align": "standard",
+              "size": "standard",
+              "background": "standard",
+              "image": "",
+              "overlay": "standard"
+            }
+          },
+          {
+            "id": "itjanen02",
+            "type": "pageContent",
+            "props": {}
+          }
+        ]
+      }
+    },
+    {
+      "system_key": "kurser",
+      "lang": "en",
+      "slug": "system-kurser",
+      "title": "Courses",
+      "blocks": {
+        "v": 2,
+        "blocks": [
+          {
+            "id": "ikursen01",
+            "type": "hero",
+            "props": {
+              "eyebrow": "",
+              "title": "Course Catalog",
+              "titleLine2": "",
+              "subtitle": "Explore all available courses",
+              "ctaLabel": "",
+              "ctaHref": "",
+              "cta2Label": "",
+              "cta2Href": "",
+              "videoUrl": "",
+              "align": "standard",
+              "size": "standard",
+              "background": "standard",
+              "image": "",
+              "overlay": "standard"
+            }
+          },
+          {
+            "id": "ikursen02",
+            "type": "pageContent",
+            "props": {}
+          }
+        ]
+      }
+    },
+    {
+      "system_key": "instructors",
+      "lang": "en",
+      "slug": "system-instructors",
+      "title": "Instructors",
+      "blocks": {
+        "v": 2,
+        "blocks": [
+          {
+            "id": "iinsten01",
+            "type": "hero",
+            "props": {
+              "eyebrow": "",
+              "title": "Instructors",
+              "titleLine2": "",
+              "subtitle": "Get to know the people behind the courses.",
+              "ctaLabel": "",
+              "ctaHref": "",
+              "cta2Label": "",
+              "cta2Href": "",
+              "videoUrl": "",
+              "align": "standard",
+              "size": "standard",
+              "background": "standard",
+              "image": "",
+              "overlay": "standard"
+            }
+          },
+          {
+            "id": "iinsten02",
+            "type": "pageContent",
+            "props": {}
+          }
+        ]
+      }
+    },
+    {
+      "system_key": "blogg",
+      "lang": "en",
+      "slug": "system-blogg",
+      "title": "Blog",
+      "blocks": {
+        "v": 2,
+        "blocks": [
+          {
+            "id": "iblogen01",
+            "type": "hero",
+            "props": {
+              "eyebrow": "",
+              "title": "Blog",
+              "titleLine2": "",
+              "subtitle": "",
+              "ctaLabel": "",
+              "ctaHref": "",
+              "cta2Label": "",
+              "cta2Href": "",
+              "videoUrl": "",
+              "align": "standard",
+              "size": "standard",
+              "background": "standard",
+              "image": "",
+              "overlay": "standard"
+            }
+          },
+          {
+            "id": "iblogen02",
+            "type": "pageContent",
+            "props": {}
+          }
+        ]
+      }
+    },
+    {
+      "system_key": "gemenskap",
+      "lang": "en",
+      "slug": "system-gemenskap",
+      "title": "Community",
+      "blocks": {
+        "v": 2,
+        "blocks": [
+          {
+            "id": "igemeen01",
+            "type": "hero",
+            "props": {
+              "eyebrow": "",
+              "title": "Community",
+              "titleLine2": "",
+              "subtitle": "",
+              "ctaLabel": "",
+              "ctaHref": "",
+              "cta2Label": "",
+              "cta2Href": "",
+              "videoUrl": "",
+              "align": "standard",
+              "size": "standard",
+              "background": "standard",
+              "image": "",
+              "overlay": "standard"
+            }
+          },
+          {
+            "id": "igemeen02",
+            "type": "pageContent",
+            "props": {}
+          }
+        ]
+      }
+    },
+    {
+      "system_key": "om",
+      "lang": "en",
+      "slug": "system-om",
+      "title": "About",
+      "blocks": {
+        "v": 2,
+        "blocks": [
+          {
+            "id": "iomen01",
+            "type": "hero",
+            "props": {
+              "eyebrow": "",
+              "title": "About __OWNER_NAME__",
+              "titleLine2": "",
+              "subtitle": "",
+              "ctaLabel": "",
+              "ctaHref": "",
+              "cta2Label": "",
+              "cta2Href": "",
+              "videoUrl": "",
+              "align": "standard",
+              "size": "standard",
+              "background": "standard",
+              "image": "",
+              "overlay": "standard"
+            }
+          },
+          {
+            "id": "iomen02",
+            "type": "imageText",
+            "props": {
+              "image": "",
+              "alt": "",
+              "heading": "__OWNER_NAME__",
+              "html": "",
+              "imagePosition": "left",
+              "imageRatio": "portrait"
+            },
+            "variant": {
+              "width": "normal"
+            }
+          },
+          {
+            "id": "iomen03",
+            "type": "cta",
+            "props": {
+              "heading": "Want to know more?",
+              "text": "Get in touch if you have questions or want to know more.",
+              "buttonLabel": "Get in touch",
+              "buttonHref": "/en/contact",
+              "style": "standard"
+            },
+            "variant": {
+              "width": "normal",
+              "align": "center"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "system_key": "kontakt",
+      "lang": "en",
+      "slug": "system-kontakt",
+      "title": "Contact",
+      "blocks": {
+        "v": 2,
+        "blocks": [
+          {
+            "id": "ikonten01",
+            "type": "hero",
+            "props": {
+              "eyebrow": "",
+              "title": "Get in touch",
+              "titleLine2": "",
+              "subtitle": "Have a question or want to know more? Choose whatever suits you best.",
+              "ctaLabel": "",
+              "ctaHref": "",
+              "cta2Label": "",
+              "cta2Href": "",
+              "videoUrl": "",
+              "align": "standard",
+              "size": "standard",
+              "background": "standard",
+              "image": "",
+              "overlay": "standard"
+            }
+          },
+          {
+            "id": "ikonten02",
+            "type": "pageContent",
+            "props": {}
+          }
+        ]
+      }
+    },
+    {
+      "system_key": "integritet",
+      "lang": "en",
+      "slug": "system-integritet",
+      "title": "Privacy Policy",
+      "blocks": {
+        "v": 2,
+        "blocks": [
+          {
+            "id": "iinteen01",
+            "type": "legalText",
+            "props": {
+              "document": "privacy"
+            },
+            "variant": {
+              "width": "narrow"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "system_key": "villkor",
+      "lang": "en",
+      "slug": "system-villkor",
+      "title": "Terms of Use and Terms of Sale",
+      "blocks": {
+        "v": 2,
+        "blocks": [
+          {
+            "id": "ivillen01",
+            "type": "legalText",
+            "props": {
+              "document": "terms"
+            },
+            "variant": {
+              "width": "narrow"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "system_key": "accessibility",
+      "lang": "en",
+      "slug": "system-accessibility",
+      "title": "Accessibility Statement",
+      "blocks": {
+        "v": 2,
+        "blocks": [
+          {
+            "id": "iacceen01",
+            "type": "legalText",
+            "props": {
+              "document": "accessibility"
+            },
+            "variant": {
+              "width": "narrow"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "system_key": "start",
+      "lang": "sv",
+      "slug": "system-start",
+      "title": "Startsida",
+      "blocks": {
+        "v": 2,
+        "blocks": [
+          {
+            "id": "istarsv01",
+            "type": "hero",
+            "props": {
+              "eyebrow": "Onlinekurser",
+              "title": "Lär dig i din egen takt,",
+              "titleLine2": "när det passar dig",
+              "subtitle": "Kurser och onlineprogram från __OWNER_NAME__. Skapa ett gratiskonto och börja lära dig i dag.",
+              "ctaLabel": "Gemenskap",
+              "ctaHref": "/sv/community",
+              "cta2Label": "Kurser",
+              "cta2Href": "/sv/courses",
+              "videoUrl": "",
+              "align": "standard",
+              "size": "large",
+              "background": "standard",
+              "image": "",
+              "overlay": "standard"
+            }
+          },
+          {
+            "id": "istarsv02",
+            "type": "features",
+            "props": {
+              "heading": "Varför lära sig här?",
+              "intro": "Kurserna blandar korta videor, texter och reflektionsfrågor, så att du kan lära dig steg för steg och följa dina egna framsteg.",
+              "items": [
+                {
+                  "icon": "BookOpen",
+                  "title": "Steg för steg",
+                  "text": "Videor, texter och reflektionsfrågor – lär dig i din takt, på dina villkor."
+                },
+                {
+                  "icon": "CheckCircle",
+                  "title": "Sätt dina egna mål",
+                  "text": "Du får verktyg och stöd, men sätter själv dina egna mål."
+                },
+                {
+                  "icon": "Users",
+                  "title": "Kom igång direkt",
+                  "text": "Skapa konto och börja utforska – enkelt, tillgängligt och utan krångel."
+                }
+              ],
+              "columns": "auto",
+              "style": "standard"
+            },
+            "variant": {
+              "align": "center",
+              "width": "wide"
+            }
+          },
+          {
+            "id": "istarsv03",
+            "type": "blogPosts",
+            "props": {
+              "heading": "På gång eller läsvärt i bloggen",
+              "intro": "",
+              "limit": "3",
+              "linkLabel": "Se alla inlägg",
+              "selection": "featured"
+            },
+            "variant": {
+              "background": "muted",
+              "width": "wide",
+              "align": "center"
+            }
+          },
+          {
+            "id": "istarsv04",
+            "type": "services",
+            "props": {
+              "heading": "Tjänster",
+              "intro": "Sessioner, workshops och paket.",
+              "limit": "6",
+              "linkLabel": "Alla tjänster",
+              "selection": "featured"
+            },
+            "variant": {
+              "width": "wide",
+              "align": "center"
+            }
+          },
+          {
+            "id": "istarsv05",
+            "type": "cta",
+            "props": {
+              "heading": "Redo att börja?",
+              "text": "Utforska kurserna och ta första steget. Det är gratis att komma igång.",
+              "buttonLabel": "Se alla kurser",
+              "buttonHref": "/sv/courses",
+              "style": "standard"
+            },
+            "variant": {
+              "background": "muted",
+              "align": "center"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "system_key": "tjanster",
+      "lang": "sv",
+      "slug": "system-tjanster",
+      "title": "Tjänster",
+      "blocks": {
+        "v": 2,
+        "blocks": [
+          {
+            "id": "itjansv01",
+            "type": "hero",
+            "props": {
+              "eyebrow": "",
+              "title": "Tjänster",
+              "titleLine2": "",
+              "subtitle": "Sessioner, workshops och paket.",
+              "ctaLabel": "",
+              "ctaHref": "",
+              "cta2Label": "",
+              "cta2Href": "",
+              "videoUrl": "",
+              "align": "standard",
+              "size": "standard",
+              "background": "standard",
+              "image": "",
+              "overlay": "standard"
+            }
+          },
+          {
+            "id": "itjansv02",
+            "type": "pageContent",
+            "props": {}
+          }
+        ]
+      }
+    },
+    {
+      "system_key": "kurser",
+      "lang": "sv",
+      "slug": "system-kurser",
+      "title": "Kurser",
+      "blocks": {
+        "v": 2,
+        "blocks": [
+          {
+            "id": "ikurssv01",
+            "type": "hero",
+            "props": {
+              "eyebrow": "",
+              "title": "Kurskatalogen",
+              "titleLine2": "",
+              "subtitle": "Utforska alla tillgängliga kurser",
+              "ctaLabel": "",
+              "ctaHref": "",
+              "cta2Label": "",
+              "cta2Href": "",
+              "videoUrl": "",
+              "align": "standard",
+              "size": "standard",
+              "background": "standard",
+              "image": "",
+              "overlay": "standard"
+            }
+          },
+          {
+            "id": "ikurssv02",
+            "type": "pageContent",
+            "props": {}
+          }
+        ]
+      }
+    },
+    {
+      "system_key": "instructors",
+      "lang": "sv",
+      "slug": "system-instructors",
+      "title": "Utbildare",
+      "blocks": {
+        "v": 2,
+        "blocks": [
+          {
+            "id": "iinstsv01",
+            "type": "hero",
+            "props": {
+              "eyebrow": "",
+              "title": "Utbildare",
+              "titleLine2": "",
+              "subtitle": "Lär känna dem som håller i kurserna.",
+              "ctaLabel": "",
+              "ctaHref": "",
+              "cta2Label": "",
+              "cta2Href": "",
+              "videoUrl": "",
+              "align": "standard",
+              "size": "standard",
+              "background": "standard",
+              "image": "",
+              "overlay": "standard"
+            }
+          },
+          {
+            "id": "iinstsv02",
+            "type": "pageContent",
+            "props": {}
+          }
+        ]
+      }
+    },
+    {
+      "system_key": "blogg",
+      "lang": "sv",
+      "slug": "system-blogg",
+      "title": "Blogg",
+      "blocks": {
+        "v": 2,
+        "blocks": [
+          {
+            "id": "iblogsv01",
+            "type": "hero",
+            "props": {
+              "eyebrow": "",
+              "title": "Blogg",
+              "titleLine2": "",
+              "subtitle": "",
+              "ctaLabel": "",
+              "ctaHref": "",
+              "cta2Label": "",
+              "cta2Href": "",
+              "videoUrl": "",
+              "align": "standard",
+              "size": "standard",
+              "background": "standard",
+              "image": "",
+              "overlay": "standard"
+            }
+          },
+          {
+            "id": "iblogsv02",
+            "type": "pageContent",
+            "props": {}
+          }
+        ]
+      }
+    },
+    {
+      "system_key": "gemenskap",
+      "lang": "sv",
+      "slug": "system-gemenskap",
+      "title": "Gemenskap",
+      "blocks": {
+        "v": 2,
+        "blocks": [
+          {
+            "id": "igemesv01",
+            "type": "hero",
+            "props": {
+              "eyebrow": "",
+              "title": "Gemenskap",
+              "titleLine2": "",
+              "subtitle": "",
+              "ctaLabel": "",
+              "ctaHref": "",
+              "cta2Label": "",
+              "cta2Href": "",
+              "videoUrl": "",
+              "align": "standard",
+              "size": "standard",
+              "background": "standard",
+              "image": "",
+              "overlay": "standard"
+            }
+          },
+          {
+            "id": "igemesv02",
+            "type": "pageContent",
+            "props": {}
+          }
+        ]
+      }
+    },
+    {
+      "system_key": "om",
+      "lang": "sv",
+      "slug": "system-om",
+      "title": "Om",
+      "blocks": {
+        "v": 2,
+        "blocks": [
+          {
+            "id": "iomsv01",
+            "type": "hero",
+            "props": {
+              "eyebrow": "",
+              "title": "Om __OWNER_NAME__",
+              "titleLine2": "",
+              "subtitle": "",
+              "ctaLabel": "",
+              "ctaHref": "",
+              "cta2Label": "",
+              "cta2Href": "",
+              "videoUrl": "",
+              "align": "standard",
+              "size": "standard",
+              "background": "standard",
+              "image": "",
+              "overlay": "standard"
+            }
+          },
+          {
+            "id": "iomsv02",
+            "type": "imageText",
+            "props": {
+              "image": "",
+              "alt": "",
+              "heading": "__OWNER_NAME__",
+              "html": "",
+              "imagePosition": "left",
+              "imageRatio": "portrait"
+            },
+            "variant": {
+              "width": "normal"
+            }
+          },
+          {
+            "id": "iomsv03",
+            "type": "cta",
+            "props": {
+              "heading": "Vill du veta mer?",
+              "text": "Hör av dig om du har frågor eller vill veta mer.",
+              "buttonLabel": "Hör av dig",
+              "buttonHref": "/sv/contact",
+              "style": "standard"
+            },
+            "variant": {
+              "width": "normal",
+              "align": "center"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "system_key": "kontakt",
+      "lang": "sv",
+      "slug": "system-kontakt",
+      "title": "Kontakt",
+      "blocks": {
+        "v": 2,
+        "blocks": [
+          {
+            "id": "ikontsv01",
+            "type": "hero",
+            "props": {
+              "eyebrow": "",
+              "title": "Hör av dig",
+              "titleLine2": "",
+              "subtitle": "Har du en fråga eller vill veta mer? Välj det sätt som passar dig bäst.",
+              "ctaLabel": "",
+              "ctaHref": "",
+              "cta2Label": "",
+              "cta2Href": "",
+              "videoUrl": "",
+              "align": "standard",
+              "size": "standard",
+              "background": "standard",
+              "image": "",
+              "overlay": "standard"
+            }
+          },
+          {
+            "id": "ikontsv02",
+            "type": "pageContent",
+            "props": {}
+          }
+        ]
+      }
+    },
+    {
+      "system_key": "integritet",
+      "lang": "sv",
+      "slug": "system-integritet",
+      "title": "Integritetspolicy",
+      "blocks": {
+        "v": 2,
+        "blocks": [
+          {
+            "id": "iintesv01",
+            "type": "legalText",
+            "props": {
+              "document": "privacy"
+            },
+            "variant": {
+              "width": "narrow"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "system_key": "villkor",
+      "lang": "sv",
+      "slug": "system-villkor",
+      "title": "Användarvillkor och köpvillkor",
+      "blocks": {
+        "v": 2,
+        "blocks": [
+          {
+            "id": "ivillsv01",
+            "type": "legalText",
+            "props": {
+              "document": "terms"
+            },
+            "variant": {
+              "width": "narrow"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "system_key": "accessibility",
+      "lang": "sv",
+      "slug": "system-accessibility",
+      "title": "Tillgänglighetsredogörelse",
+      "blocks": {
+        "v": 2,
+        "blocks": [
+          {
+            "id": "iaccesv01",
+            "type": "legalText",
+            "props": {
+              "document": "accessibility"
+            },
+            "variant": {
+              "width": "narrow"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

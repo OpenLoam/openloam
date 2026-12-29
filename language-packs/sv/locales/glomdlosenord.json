@@ -1,0 +1,11 @@
+{
+  "title": "Glömt lösenord?",
+  "desc": "Ange din e-postadress så skickar vi en återställningslänk.",
+  "email": "E-postadress",
+  "emailPlaceholder": "du@example.com",
+  "submit": "Skicka återställningslänk",
+  "backToLogin": "Tillbaka till inloggning",
+  "successTitle": "Kolla din e-post",
+  "successDesc": "Om det finns ett konto kopplat till {{email}} har vi skickat en återställningslänk. Länken gäller i 1 timme.",
+  "error": "Något gick fel. Försök igen senare."
+}

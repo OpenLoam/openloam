@@ -1,0 +1,28 @@
+{
+  "title": "Course Catalog",
+  "subtitle": "Explore all available courses",
+  "searchPlaceholder": "Search courses...",
+  "fetchError": "Could not load courses.",
+  "noCoursesFound": "No courses found",
+  "noCoursesForLanguage": "No English courses available yet",
+  "clearSearch": "Clear search",
+  "moreComingSoon": "More courses coming soon",
+  "open": "Open",
+  "myCourses": "My Courses",
+  "groupCurrent": "Ongoing and upcoming",
+  "groupSelfPaced": "Self-paced",
+  "groupFinished": "Finished",
+  "otherLanguagesTitle": "Courses in other languages",
+  "otherLanguagesHint": "The course content is in the language shown on the card.",
+  "instructors": {
+    "title": "Instructors",
+    "subtitle": "Get to know the people behind the courses.",
+    "all": "All instructors",
+    "courses": "Courses",
+    "links": "Links",
+    "onCourse_one": "Instructor:",
+    "onCourse_other": "Instructors:",
+    "adminEmpty": "No instructor has turned on their page yet. Until someone does, visitors get \"Page not found\" here. Only admins see this page.",
+    "loadError": "Could not load the page. Try again in a moment."
+  }
+}

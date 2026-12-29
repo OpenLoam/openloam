@@ -1,0 +1,36 @@
+{
+  "signup": {
+    "title": "Bekräfta ditt konto",
+    "desc": "Ett klick kvar: bekräfta din e-postadress för att aktivera kontot.",
+    "button": "Bekräfta mitt konto"
+  },
+  "recovery": {
+    "title": "Välj nytt lösenord",
+    "desc": "Fortsätt för att välja ett nytt lösenord till ditt konto.",
+    "button": "Fortsätt"
+  },
+  "email_change": {
+    "title": "Bekräfta ny e-postadress",
+    "desc": "Bekräfta att du vill byta e-postadress för ditt konto.",
+    "button": "Bekräfta e-postadressen"
+  },
+  "magiclink": {
+    "title": "Logga in",
+    "desc": "Klicka för att logga in på ditt konto.",
+    "button": "Logga in"
+  },
+  "invite": {
+    "title": "Du är inbjuden",
+    "desc": "Acceptera inbjudan för att aktivera ditt konto och välja lösenord.",
+    "button": "Acceptera inbjudan"
+  },
+  "error": {
+    "title": "Länken fungerar inte",
+    "desc": "Länken är ogiltig, har redan använts eller har gått ut.",
+    "hint": "Är kontot redan bekräftat kan du logga in. Annars registrerar du dig igen så skickas ett nytt mejl.",
+    "hintRecovery": "Begär en ny länk för att återställa lösenordet.",
+    "newReset": "Skicka ny återställningslänk",
+    "login": "Gå till inloggning",
+    "signupAgain": "Skicka nytt bekräftelsemejl"
+  }
+}

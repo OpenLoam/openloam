@@ -1,0 +1,14 @@
+{
+  "pageTitle": "Kontakt — {{name}}",
+  "metaDescription": "Kontakt zu {{name}}. Buche online einen Termin oder schreib eine E-Mail.",
+  "ogDescription": "Buche ein Gespräch oder kontaktiere {{name}} per E-Mail und über soziale Medien.",
+  "title": "Kontakt",
+  "subtitle": "Hast du eine Frage oder möchtest du mehr wissen? Wähle, was dir am besten passt.",
+  "bookTitle": "Gespräch buchen",
+  "bookText": "Du kannst Sitzungen oder kürzere Online-Treffen direkt im Kalender buchen – wähle einen Termin, der dir passt.",
+  "bookButton": "Buchungsseite öffnen",
+  "emailTitle": "E-Mail und Telefon",
+  "emailText": "Wenn du Fragen hast oder dir keiner der Termine oben passt.",
+  "socialTitle": "Soziale Medien",
+  "socialText": "Folge uns oder nimm über soziale Medien Kontakt auf."
+}

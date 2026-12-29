@@ -1,0 +1,33 @@
+{
+  "text": {
+    "heading": "Teilnahmezertifikat",
+    "intro": "Hiermit wird bestätigt:",
+    "outro": "hat den folgenden Kurs abgeschlossen"
+  },
+  "ready": "Dein Kurszertifikat ist fertig",
+  "nameMissing": "Für dein Kurszertifikat fehlt noch dein Name. Trage ihn ein und komm wieder hierher.",
+  "toProfile": "Zu deinem Profil",
+  "mine": "Meine Zertifikate",
+  "show": "Anzeigen",
+  "download": "PDF herunterladen",
+  "downloadFailed": "Das PDF konnte nicht erstellt werden. Versuch es noch einmal.",
+  "pageTitle": "Zertifikat prüfen",
+  "checking": "Das Zertifikat wird geprüft",
+  "validTitle": "Das Zertifikat ist gültig",
+  "name": "Name",
+  "course": "Abgeschlossener Kurs",
+  "date": "Datum",
+  "issuedBy": "Ausgestellt von {{site}}",
+  "invalidTitle": "Kein gültiges Zertifikat",
+  "invalidDesc": "Unter dieser Adresse gibt es kein gültiges Zertifikat. Prüfe, ob die Adresse vollständig ist. Es kann auch sein, dass das Zertifikat zurückgezogen wurde.",
+  "errorTitle": "Das Zertifikat konnte nicht geprüft werden",
+  "retry": "Erneut versuchen",
+  "badgeDownload": "Badge herunterladen",
+  "badgeFailed": "Der Badge konnte nicht heruntergeladen werden. Versuch es noch einmal.",
+  "badgeLinkedIn": "Zu LinkedIn hinzufügen",
+  "badgeNewTab": "öffnet sich in einem neuen Tab",
+  "badgeCopy": "Badge-Adresse kopieren",
+  "badgeCopied": "Die Adresse wurde kopiert",
+  "badgeCopyFailed": "Die Adresse konnte nicht kopiert werden",
+  "badgeInfo": "Das Zertifikat ist auch ein digitaler Badge (Open Badges 3.0), den andere Dienste prüfen können."
+}

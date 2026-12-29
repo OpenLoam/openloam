@@ -1,0 +1,11 @@
+{
+  "title": "Passwort vergessen?",
+  "desc": "Gib deine E-Mail-Adresse ein, dann schicken wir dir einen Link zum Zurücksetzen.",
+  "email": "E-Mail-Adresse",
+  "emailPlaceholder": "du@example.com",
+  "submit": "Link anfordern",
+  "backToLogin": "Zurück zum Login",
+  "successTitle": "Schau in dein Postfach",
+  "successDesc": "Wenn es ein Konto mit {{email}} gibt, haben wir einen Link zum Zurücksetzen geschickt. Der Link ist 1 Stunde gültig.",
+  "error": "Etwas ist schiefgelaufen. Versuch es bitte später noch einmal."
+}

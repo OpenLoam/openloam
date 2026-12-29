@@ -1,0 +1,13 @@
+{
+  "title": "Meine Kurse",
+  "welcome": "Willkommen zurück! Mach da weiter, wo du aufgehört hast.",
+  "noCoursesTitle": "Noch keine Kurse",
+  "noCoursesDesc": "Du bist noch für keinen Kurs angemeldet.",
+  "exploreCourses": "Kurse entdecken",
+  "completed": "Fertig ✓",
+  "lessonsProgress": "{{done}}/{{total}} Lektionen",
+  "start": "Starten",
+  "continue": "Fortsetzen",
+  "percentDone": "{{pct}} % geschafft",
+  "exploreMore": "Weitere Kurse entdecken"
+}

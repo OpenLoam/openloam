@@ -1,0 +1,33 @@
+{
+  "text": {
+    "heading": "Attestation de suivi",
+    "intro": "Nous attestons que",
+    "outro": "a suivi l’intégralité du cours"
+  },
+  "ready": "Votre attestation de cours est prête",
+  "nameMissing": "Il manque votre nom pour votre attestation de cours. Renseignez-le, puis revenez ici.",
+  "toProfile": "Aller à votre profil",
+  "mine": "Mes attestations",
+  "show": "Afficher",
+  "download": "Télécharger le PDF",
+  "downloadFailed": "Le PDF n’a pas pu être créé. Réessayez.",
+  "pageTitle": "Vérifier une attestation",
+  "checking": "Vérification de l’attestation",
+  "validTitle": "L’attestation est valide",
+  "name": "Nom",
+  "course": "Cours terminé",
+  "date": "Date",
+  "issuedBy": "Délivrée par {{site}}",
+  "invalidTitle": "Aucune attestation valide",
+  "invalidDesc": "Il n’existe aucune attestation valide à cette adresse. Vérifiez que l’adresse est complète. Une attestation peut aussi avoir été retirée.",
+  "errorTitle": "L’attestation n’a pas pu être vérifiée",
+  "retry": "Réessayer",
+  "badgeDownload": "Télécharger le badge",
+  "badgeFailed": "Le badge n’a pas pu être téléchargé. Réessayez.",
+  "badgeLinkedIn": "Ajouter à LinkedIn",
+  "badgeNewTab": "s’ouvre dans un nouvel onglet",
+  "badgeCopy": "Copier l’adresse du badge",
+  "badgeCopied": "L’adresse a été copiée",
+  "badgeCopyFailed": "L’adresse n’a pas pu être copiée",
+  "badgeInfo": "L’attestation est aussi un badge numérique (Open Badges 3.0) que d’autres services peuvent vérifier."
+}

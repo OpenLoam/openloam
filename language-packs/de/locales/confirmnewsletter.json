@@ -1,0 +1,18 @@
+{
+  "readyTitle": "Bestätige dein Abo",
+  "readyDesc": "Klicke auf den Button, um zu bestätigen, dass du Newsletter und Angebote von uns möchtest. Erst danach schicken wir sie dir.",
+  "confirmButton": "Ja, ich möchte Newsletter und Angebote",
+  "confirming": "Wird bestätigt …",
+  "successTitle": "Vielen Dank, dein Abo ist bestätigt",
+  "successDesc": "Du erhältst jetzt Newsletter und Angebote von uns. Du kannst dich jederzeit über den Link in jeder E-Mail abmelden.",
+  "alreadyTitle": "Bereits bestätigt",
+  "alreadyDesc": "Dein Abo ist schon bestätigt, du musst nichts weiter tun.",
+  "expiredTitle": "Der Link ist abgelaufen",
+  "expiredDesc": "Der Bestätigungslink ist 14 Tage gültig. Melde dich bitte noch einmal an, dann schicken wir dir einen neuen.",
+  "invalidTitle": "Ungültiger Link",
+  "invalidDesc": "Der Link ist offenbar falsch oder wurde ersetzt. Melde dich bitte noch einmal an, dann schicken wir dir einen neuen.",
+  "errorTitle": "Etwas ist schiefgelaufen",
+  "errorDesc": "Die Bestätigung ist gerade nicht möglich. Versuch es bitte gleich noch einmal.",
+  "toHome": "Zur Startseite",
+  "pageTitle": "Newsletter"
+}

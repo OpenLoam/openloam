@@ -1,0 +1,33 @@
+{
+  "text": {
+    "heading": "Kursintyg",
+    "intro": "Härmed intygas att",
+    "outro": "har genomfört kursen"
+  },
+  "ready": "Ditt kursintyg är klart",
+  "nameMissing": "Ditt kursintyg väntar på ditt namn. Fyll i det och kom tillbaka hit.",
+  "toProfile": "Till din profil",
+  "mine": "Mina kursintyg",
+  "show": "Visa",
+  "download": "Ladda ner PDF",
+  "downloadFailed": "Det gick inte att skapa PDF:en. Försök igen.",
+  "pageTitle": "Kontrollera kursintyg",
+  "checking": "Kontrollerar intyget",
+  "validTitle": "Intyget är giltigt",
+  "name": "Namn",
+  "course": "Genomförd kurs",
+  "date": "Datum",
+  "issuedBy": "Utfärdat av {{site}}",
+  "invalidTitle": "Inget giltigt intyg",
+  "invalidDesc": "Det finns inget giltigt intyg med den här adressen. Kontrollera att hela adressen är med. Ett intyg kan också ha dragits tillbaka.",
+  "errorTitle": "Intyget kunde inte kontrolleras",
+  "retry": "Försök igen",
+  "badgeDownload": "Ladda ner märke",
+  "badgeFailed": "Det gick inte att ladda ner märket. Försök igen.",
+  "badgeLinkedIn": "Lägg till på LinkedIn",
+  "badgeNewTab": "öppnas i ny flik",
+  "badgeCopy": "Kopiera märkets adress",
+  "badgeCopied": "Adressen är kopierad",
+  "badgeCopyFailed": "Det gick inte att kopiera adressen",
+  "badgeInfo": "Intyget finns också som ett digitalt märke (Open Badges 3.0) som andra tjänster kan kontrollera."
+}

@@ -1,0 +1,11 @@
+{
+  "title": "¿Has olvidado la contraseña?",
+  "desc": "Escribe tu correo electrónico y te enviaremos un enlace para restablecerla.",
+  "email": "Correo electrónico",
+  "emailPlaceholder": "nombre@example.com",
+  "submit": "Enviar enlace",
+  "backToLogin": "Volver a iniciar sesión",
+  "successTitle": "Revisa tu correo",
+  "successDesc": "Si hay una cuenta vinculada a {{email}}, hemos enviado un enlace para restablecer la contraseña. El enlace es válido durante 1 hora.",
+  "error": "Algo ha ido mal. Inténtalo de nuevo más tarde."
+}

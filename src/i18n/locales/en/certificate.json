@@ -1,0 +1,33 @@
+{
+  "text": {
+    "heading": "Certificate of completion",
+    "intro": "This is to certify that",
+    "outro": "has completed the course"
+  },
+  "ready": "Your course certificate is ready",
+  "nameMissing": "Your course certificate is waiting for your name. Fill it in and come back here.",
+  "toProfile": "Go to your profile",
+  "mine": "My certificates",
+  "show": "Show",
+  "download": "Download PDF",
+  "downloadFailed": "The PDF could not be created. Try again.",
+  "pageTitle": "Check a certificate",
+  "checking": "Checking the certificate",
+  "validTitle": "The certificate is valid",
+  "name": "Name",
+  "course": "Completed course",
+  "date": "Date",
+  "issuedBy": "Issued by {{site}}",
+  "invalidTitle": "No valid certificate",
+  "invalidDesc": "There is no valid certificate with this address. Check that the whole address is there. A certificate may also have been withdrawn.",
+  "errorTitle": "The certificate could not be checked",
+  "retry": "Try again",
+  "badgeDownload": "Download badge",
+  "badgeFailed": "The badge could not be downloaded. Try again.",
+  "badgeLinkedIn": "Add to LinkedIn",
+  "badgeNewTab": "opens in a new tab",
+  "badgeCopy": "Copy badge address",
+  "badgeCopied": "The address has been copied",
+  "badgeCopyFailed": "The address could not be copied",
+  "badgeInfo": "The certificate is also a digital badge (Open Badges 3.0) that other services can check."
+}

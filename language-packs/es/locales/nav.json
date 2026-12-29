@@ -1,0 +1,20 @@
+{
+  "courses": "Cursos",
+  "services": "Servicios",
+  "blog": "Blog",
+  "about": "Acerca de",
+  "community": "Comunidad",
+  "myCourses": "Mis cursos",
+  "myProfile": "Mi perfil",
+  "account": "Cuenta",
+  "logOut": "Cerrar sesión",
+  "logIn": "Iniciar sesión",
+  "createAccount": "Crear cuenta",
+  "admin": "Admin",
+  "bookCta": "Reservar llamada",
+  "openMenu": "Abrir el menú",
+  "closeMenu": "Cerrar el menú",
+  "home": "Inicio",
+  "contact": "Contacto",
+  "privacy": "Privacidad"
+}

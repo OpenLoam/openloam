@@ -1,0 +1,28 @@
+{
+  "title": "Kurskatalogen",
+  "subtitle": "Utforska alla tillgängliga kurser",
+  "searchPlaceholder": "Sök kurser...",
+  "fetchError": "Kunde inte hämta kurser.",
+  "noCoursesFound": "Inga kurser hittades",
+  "noCoursesForLanguage": "Inga kurser på svenska ännu",
+  "clearSearch": "Rensa sökning",
+  "moreComingSoon": "Fler kurser kommer snart",
+  "open": "Öppna",
+  "myCourses": "Mina kurser",
+  "groupCurrent": "Pågående och kommande",
+  "groupSelfPaced": "I egen takt",
+  "groupFinished": "Avslutade",
+  "otherLanguagesTitle": "Kurser på andra språk",
+  "otherLanguagesHint": "Kursens innehåll är på det språk som står på kortet.",
+  "instructors": {
+    "title": "Utbildare",
+    "subtitle": "Lär känna dem som håller i kurserna.",
+    "all": "Alla utbildare",
+    "courses": "Kurser",
+    "links": "Länkar",
+    "onCourse_one": "Utbildare:",
+    "onCourse_other": "Utbildare:",
+    "adminEmpty": "Ingen utbildare har slagit på sin sida än. Tills någon gör det får besökare ”Sidan hittades inte” här. Bara admin ser den här sidan.",
+    "loadError": "Det gick inte att hämta sidan. Försök igen om en stund."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "signup": {
+    "title": "Konto bestätigen",
+    "desc": "Nur noch ein Klick: Bestätige deine E-Mail-Adresse, um dein Konto zu aktivieren.",
+    "button": "Mein Konto bestätigen"
+  },
+  "recovery": {
+    "title": "Neues Passwort wählen",
+    "desc": "Fahre fort, um ein neues Passwort für dein Konto zu wählen.",
+    "button": "Weiter"
+  },
+  "email_change": {
+    "title": "Neue E-Mail-Adresse bestätigen",
+    "desc": "Bestätige, dass du die E-Mail-Adresse deines Kontos ändern möchtest.",
+    "button": "E-Mail-Adresse bestätigen"
+  },
+  "magiclink": {
+    "title": "Einloggen",
+    "desc": "Klicke hier, um dich in dein Konto einzuloggen.",
+    "button": "Einloggen"
+  },
+  "invite": {
+    "title": "Du bist eingeladen",
+    "desc": "Nimm die Einladung an, um dein Konto zu aktivieren und ein Passwort zu wählen.",
+    "button": "Einladung annehmen"
+  },
+  "error": {
+    "title": "Der Link funktioniert nicht",
+    "desc": "Der Link ist ungültig, wurde schon benutzt oder ist abgelaufen.",
+    "hint": "Wenn dein Konto schon bestätigt ist, kannst du dich einloggen. Andernfalls registriere dich noch einmal, dann schicken wir dir eine neue E-Mail.",
+    "hintRecovery": "Fordere einen neuen Link an, um dein Passwort zurückzusetzen.",
+    "newReset": "Neuen Link anfordern",
+    "login": "Zum Login",
+    "signupAgain": "Neue Bestätigungs-E-Mail senden"
+  }
+}

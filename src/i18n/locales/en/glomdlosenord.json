@@ -1,0 +1,11 @@
+{
+  "title": "Forgot password?",
+  "desc": "Enter your email address and we'll send you a reset link.",
+  "email": "Email address",
+  "emailPlaceholder": "you@example.com",
+  "submit": "Send reset link",
+  "backToLogin": "Back to login",
+  "successTitle": "Check your email",
+  "successDesc": "If there is an account linked to {{email}}, we have sent a reset link. The link is valid for 1 hour.",
+  "error": "Something went wrong. Please try again later."
+}

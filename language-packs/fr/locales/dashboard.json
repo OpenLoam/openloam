@@ -1,0 +1,13 @@
+{
+  "title": "Mes cours",
+  "welcome": "Heureux de vous revoir ! Reprenez là où vous en étiez.",
+  "noCoursesTitle": "Aucun cours pour le moment",
+  "noCoursesDesc": "Vous ne suivez encore aucun cours.",
+  "exploreCourses": "Découvrir les cours",
+  "completed": "Terminé ✓",
+  "lessonsProgress": "{{done}}/{{total}} leçons",
+  "start": "Commencer",
+  "continue": "Continuer",
+  "percentDone": "{{pct}} % terminé",
+  "exploreMore": "Découvrir d’autres cours"
+}

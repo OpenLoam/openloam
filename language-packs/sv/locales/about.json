@@ -1,0 +1,13 @@
+{
+  "title": "Om {{name}}",
+  "metaDescription": "Om {{name}}.",
+  "sections": {
+    "vision": "Vision",
+    "mission": "Mission",
+    "background": "Bakgrund och erfarenheter",
+    "training": "Utbildningar och metoder"
+  },
+  "ctaTitle": "Vill du veta mer?",
+  "ctaText": "Hör av dig om du har frågor eller vill veta mer.",
+  "ctaLabel": "Hör av dig"
+}

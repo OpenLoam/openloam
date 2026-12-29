@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "title": "Gemenskap — {{name}}",
+    "description": "Gå med i gemenskapen kring {{name}} — samtal, Discord och mer."
+  },
+  "defaultTitle": "Gemenskap",
+  "days": {
+    "0": "söndag",
+    "1": "måndag",
+    "2": "tisdag",
+    "3": "onsdag",
+    "4": "torsdag",
+    "5": "fredag",
+    "6": "lördag"
+  },
+  "rule": {
+    "weekly": "Varje",
+    "biweekly": "Varannan",
+    "monthly": "En gång i månaden"
+  },
+  "event": {
+    "next": "Nästa:",
+    "until": "t.o.m.",
+    "minutes": "min",
+    "free": "Gratis",
+    "donation": "Gratis · donation välkommen",
+    "donate": "→ Donera frivilligt",
+    "signedUp": "anmälda",
+    "online": "Online",
+    "hybrid": "Hybrid",
+    "physical": "Fysisk",
+    "logIn": "Logga in",
+    "cancel": "Avanmäl",
+    "loading": "Laddar…",
+    "full": "Fullbokat",
+    "buyTicket": "Köp biljett · {{price}} kr",
+    "signUp": "Anmäl dig",
+    "purchased": "Du har en betald anmälan. Den går inte att avboka här.",
+    "signedUpPaid": "Du är anmäld. Det går inte att avboka här.",
+    "contactToCancel": "Kontakta oss om du inte kan komma"
+  },
+  "errors": {
+    "generic": "Något gick fel.",
+    "amountTooSmall": "Beloppet är för lågt för kortbetalning. Kontakta oss.",
+    "full": "Träffen är fullbokad.",
+    "ended": "Träffserien har avslutats.",
+    "signupFailed": "Anmälan misslyckades. Försök igen.",
+    "cancelPurchased": "Din anmälan är betald och går inte att avboka här. Kontakta oss.",
+    "cancelOpenPayment": "En betalning för din anmälan är inte klar, så den går inte att avboka nu. Försök igen senare eller kontakta oss.",
+    "earlierPurchase": "Du har redan påbörjat en anmälan med betalning till det här datumet, så du kan inte anmäla dig igen just nu. Försök igen i morgon eller kontakta oss.",
+    "cancelFailed": "Anmälan kunde inte avbokas. Försök igen eller kontakta oss."
+  },
+  "payment": {
+    "confirming": "Betalningen bekräftas",
+    "delayed": "Bekräftelsen dröjer – ladda om sidan om en stund",
+    "success": "Tack! Betalningen är mottagen.",
+    "cancelled": "Betalningen avbröts. Din plats är inte reserverad."
+  },
+  "upcoming": "Kommande träffar",
+  "contentSoon": "Innehåll kommer snart."
+}

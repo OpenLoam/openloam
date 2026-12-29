@@ -1,0 +1,20 @@
+{
+  "processing": "Behandlar din avregistrering…",
+  "successTitle": "Avregistrering klar",
+  "successDesc": "Du får inte längre mejl i kategorin {{category}}.",
+  "manageAll": "Hantera alla e-postinställningar",
+  "toHome": "Till startsidan",
+  "errorTitle": "Något gick fel",
+  "invalidTitle": "Ogiltig länk",
+  "invalidDesc": "Avregistreringslänken verkar vara felaktig eller utgången. Du kan hantera dina inställningar via din profil.",
+  "myEmailSettings": "Mina e-postinställningar",
+  "cat_kursinfo": "Kursinformation",
+  "cat_kursaktiviteter": "Kursaktiviteter",
+  "cat_nykurser": "Nya kurser",
+  "cat_marknadsforing": "Erbjudanden & kampanjer",
+  "cat_nyheter": "Nyhetsbrev",
+  "deleteMyData": "Radera mina uppgifter",
+  "deletedTitle": "Uppgifter raderade",
+  "deletedDesc": "Dina uppgifter har raderats. Du kommer inte längre att få mejl från oss.",
+  "pageTitle": "Mejlinställningar"
+}

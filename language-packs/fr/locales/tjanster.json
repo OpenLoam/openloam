@@ -1,0 +1,12 @@
+{
+  "title": "Services",
+  "subtitle": "Séances, ateliers et forfaits.",
+  "metaDescription": "Services de {{owner}} : séances, ateliers et forfaits.",
+  "other": "Autres",
+  "comingSoon": "Services bientôt disponibles.",
+  "contactDirectly": "N’hésitez pas à nous contacter directement à l’adresse",
+  "durationMinutes": "{{count}} min",
+  "maxParticipants": "{{count}} participants max.",
+  "priceOnRequest": "Prix sur demande",
+  "readMore": "En savoir plus"
+}

@@ -1,0 +1,64 @@
+name: Lint
+
+# Runs ESLint on all PRs so that new errors show before the merge. No warnings are allowed
+# (--max-warnings 0); both errors and warnings make the job red.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      # Two commits: the PR's merge commit and its parents, so that HEAD^1 is the base branch.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Ratchet at 0: every new warning (react-hooks/exhaustive-deps too) stops the PR.
+      - name: ESLint
+        run: npm run lint -- --max-warnings 0
+
+      - name: Typecheck (tsc)
+        run: npm run typecheck
+
+      # Every npm dependency must have a licence that can be combined with AGPL-3.0-only
+      # (reads only package-lock.json). New licence ⇒ scripts/ci/license-lib.mjs.
+      - name: Dependency licences
+        run: npm run check:licenses
+
+      # Warns (never fails) when a section changed in only one of CLAUDE.md and docs/CLAUDE.public.md.
+      # Does nothing in a repository with a single CLAUDE.md.
+      - name: CLAUDE.md in both versions
+        if: github.event_name == 'pull_request'
+        run: npm run check:claude-md -- --base HEAD^1
+
+  # The ordinary tests (Vitest). The edge functions' Deno tests run in edge-functions-test.yml.
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Tests (Vitest)
+        run: npm run test
+
+      - name: Language packs
+        run: npm run lang:check

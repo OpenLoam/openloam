@@ -1,0 +1,20 @@
+{
+  "courses": "Courses",
+  "services": "Services",
+  "blog": "Blog",
+  "about": "About",
+  "community": "Community",
+  "myCourses": "My Courses",
+  "myProfile": "My Profile",
+  "account": "Account",
+  "logOut": "Log out",
+  "logIn": "Log in",
+  "createAccount": "Create Account",
+  "admin": "Admin",
+  "bookCta": "Book a call",
+  "openMenu": "Open menu",
+  "closeMenu": "Close menu",
+  "home": "Home",
+  "contact": "Contact",
+  "privacy": "Privacy"
+}

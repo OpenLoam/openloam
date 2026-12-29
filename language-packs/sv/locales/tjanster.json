@@ -1,0 +1,12 @@
+{
+  "title": "Tjänster",
+  "subtitle": "Sessioner, workshops och paket.",
+  "metaDescription": "Tjänster från {{owner}}: sessioner, workshops och paket.",
+  "other": "Övrigt",
+  "comingSoon": "Tjänster kommer snart.",
+  "contactDirectly": "Hör gärna av dig direkt på",
+  "durationMinutes": "{{count}} min",
+  "maxParticipants": "Max {{count}} pers",
+  "priceOnRequest": "Pris på förfrågan",
+  "readMore": "Läs mer"
+}

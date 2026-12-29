@@ -1,0 +1,14 @@
+{
+  "pageTitle": "Contact — {{name}}",
+  "metaDescription": "Contact {{name}}. Book a time online or get in touch by email.",
+  "ogDescription": "Book a call or contact {{name}} by email and social media.",
+  "title": "Get in touch",
+  "subtitle": "Have a question or want to know more? Choose whatever suits you best.",
+  "bookTitle": "Book a call",
+  "bookText": "You can book sessions or shorter online meetings straight from the calendar — pick a time that works for you.",
+  "bookButton": "Open booking page",
+  "emailTitle": "Email and phone",
+  "emailText": "If you have questions, or if none of the times above suit you.",
+  "socialTitle": "Social media",
+  "socialText": "Follow along or get in touch on social media."
+}

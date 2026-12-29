@@ -1,0 +1,12 @@
+{
+  "title": "Leistungen",
+  "subtitle": "Sitzungen, Workshops und Pakete.",
+  "metaDescription": "Leistungen von {{owner}}: Sitzungen, Workshops und Pakete.",
+  "other": "Sonstiges",
+  "comingSoon": "Leistungen folgen in Kürze.",
+  "contactDirectly": "Direkter Kontakt:",
+  "durationMinutes": "{{count}} Min.",
+  "maxParticipants": "Max. {{count}} Teilnehmende",
+  "priceOnRequest": "Preis auf Anfrage",
+  "readMore": "Mehr erfahren"
+}

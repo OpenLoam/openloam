@@ -1,0 +1,13 @@
+{
+  "title": "My Courses",
+  "welcome": "Welcome back! Continue where you left off.",
+  "noCoursesTitle": "No courses yet",
+  "noCoursesDesc": "You haven't enrolled in any courses yet.",
+  "exploreCourses": "Explore courses",
+  "completed": "Done ✓",
+  "lessonsProgress": "{{done}}/{{total}} lessons",
+  "start": "Start",
+  "continue": "Continue",
+  "percentDone": "{{pct}}% done",
+  "exploreMore": "Explore more courses"
+}

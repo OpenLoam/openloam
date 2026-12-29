@@ -1,0 +1,18 @@
+{
+  "readyTitle": "Confirmez votre abonnement",
+  "readyDesc": "Cliquez sur le bouton pour confirmer que vous souhaitez recevoir nos newsletters et nos offres. Nous ne commencerons à vous les envoyer qu’ensuite.",
+  "confirmButton": "Oui, je veux recevoir les newsletters et les offres",
+  "confirming": "Confirmation…",
+  "successTitle": "Merci, votre abonnement est confirmé",
+  "successDesc": "Vous recevrez désormais nos newsletters et nos offres. Vous pouvez vous désabonner à tout moment grâce au lien présent dans chaque e-mail.",
+  "alreadyTitle": "Déjà confirmé",
+  "alreadyDesc": "Votre abonnement est déjà confirmé, vous n’avez rien d’autre à faire.",
+  "expiredTitle": "Le lien a expiré",
+  "expiredDesc": "Le lien de confirmation est valable 14 jours. Inscrivez-vous à nouveau et nous vous en enverrons un nouveau.",
+  "invalidTitle": "Lien non valide",
+  "invalidDesc": "Le lien semble incorrect ou a été remplacé. Inscrivez-vous à nouveau et nous vous en enverrons un nouveau.",
+  "errorTitle": "Une erreur s’est produite",
+  "errorDesc": "Nous n’avons pas pu confirmer pour le moment. Réessayez dans un instant.",
+  "toHome": "Aller à la page d’accueil",
+  "pageTitle": "Newsletter"
+}

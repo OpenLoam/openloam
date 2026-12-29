@@ -1,0 +1,18 @@
+{
+  "errorTooShort": "Lösenordet måste vara minst 8 tecken och innehålla både bokstäver (a–z) och siffror.",
+  "errorMismatch": "Lösenorden matchar inte.",
+  "errorExpired": "Sessionen har gått ut. Begär en ny återställningslänk.",
+  "title": "Välj nytt lösenord",
+  "passwordHint": "Minst 8 tecken, både bokstäver och siffror.",
+  "newPassword": "Nytt lösenord",
+  "newPasswordPlaceholder": "Minst 8 tecken, bokstäver och siffror",
+  "confirmPassword": "Bekräfta lösenord",
+  "confirmPasswordPlaceholder": "Upprepa lösenordet",
+  "submit": "Spara nytt lösenord",
+  "invalidTitle": "Ogiltig länk",
+  "invalidDesc": "Återställningslänken är ogiltig eller har gått ut.",
+  "requestNewLink": "Begär ny länk",
+  "successTitle": "Lösenordet är bytt!",
+  "successDesc": "Du skickas till inloggningssidan om ett ögonblick...",
+  "goToLogin": "Gå till inloggning"
+}

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  # Relative links do not work here, so this is an absolute URL.
+  # It opens SECURITY.md and the private "Report a vulnerability" form.
+  - name: Report a security vulnerability
+    url: https://github.com/openloam/openloam/security/policy
+    about: Do not open a public issue for security problems. Report them privately as described in SECURITY.md.
+  # When Discussions is switched on, add a link here:
+  # - name: Ask a question or share an idea
+  #   url: https://github.com/openloam/openloam/discussions
+  #   about: Questions about setting up or using OpenLoam belong in Discussions, not in issues.

@@ -1,0 +1,186 @@
+name: Health check
+
+# Nightly operations and security checks against production. On errors an issue with the label
+# health-check is created (or commented on); it is closed when everything is green again.
+# Checks, secrets and baseline: scripts/health/README.md
+
+on:
+  schedule:
+    - cron: '45 2 * * *' # after the backup (01:15 UTC)
+  workflow_dispatch:
+
+concurrency:
+  group: health-check
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+  actions: read # latest deploy/backup run (checks.mjs)
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  health:
+    # Not in the project's own public repository: no site belongs to it. Forks and private copies run it.
+    if: github.repository != 'openloam/openloam'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      SUPABASE_URL: https://${{ secrets.SUPABASE_PROJECT_ID }}.supabase.co
+      SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+      HEALTH_REPORT: ${{ github.workspace }}/health-out/report.md
+      HEALTH_OUT: ${{ github.workspace }}/health-out
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Prepare
+        id: prep
+        run: |
+          mkdir -p health-out
+          if [[ -z "$SITE_URL" ]]; then
+            echo "::error::Set the variable SITE_URL (Settings → Secrets and variables → Actions → Variables), e.g. https://example.com (see scripts/health/README.md)"
+            exit 1
+          fi
+          if [[ -z "${{ secrets.SUPABASE_PROJECT_ID }}" || -z "$SUPABASE_ANON_KEY" ]]; then
+            echo "::error::Set the secret SUPABASE_PROJECT_ID and the variable SUPABASE_ANON_KEY (see scripts/health/README.md)"
+            exit 1
+          fi
+          npm ci --no-audit --no-fund
+
+      # Build and tests live here until there is an ordinary CI on push
+      - name: Tests
+        id: test
+        continue-on-error: true
+        run: npm run test
+
+      - name: Build
+        id: build
+        continue-on-error: true
+        run: npm run build
+
+      - name: Site, edge functions, leak test, Advisor, external APIs and deploy
+        id: checks
+        continue-on-error: true
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_GUILD_ID: ${{ vars.DISCORD_GUILD_ID }}
+          STRIPE_READONLY_KEY: ${{ secrets.STRIPE_READONLY_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          HEALTH_BACKUP_WORKFLOW: ${{ vars.HEALTH_BACKUP_WORKFLOW }}
+        run: node scripts/health/checks.mjs
+
+      - name: Security audit
+        id: audit
+        continue-on-error: true
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [[ -z "$SUPABASE_DB_URL" ]]; then
+            printf '\n### Security audit\n\n⚠️ Skipped (SUPABASE_DB_URL is missing)\n' >> "$HEALTH_REPORT"
+            exit 0
+          fi
+          bash scripts/health/security-audit.sh
+
+      # Instructor test: database test without signing in (ROLLBACK). Skipped without the variable HEALTH_INSTRUCTOR_ID
+      - name: Instructor test
+        id: instructor
+        continue-on-error: true
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          HEALTH_INSTRUCTOR_ID: ${{ vars.HEALTH_INSTRUCTOR_ID }}
+        run: bash scripts/health/instructor-check.sh
+
+      # Rendering (fails) + accessibility with axe (only warns; compared with axe-baseline.tsv)
+      - name: Rendering and accessibility in a browser
+        id: render
+        continue-on-error: true
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.55.0 @axe-core/playwright@4.14.0 axe-core@4.14.0
+          npx playwright install --with-deps chromium
+          rc=0
+          node scripts/health/render-check.mjs || rc=$?
+          # If the axe script crashes it counts as a warning, not as a rendering error
+          node scripts/health/axe-check.mjs || echo "axe_new=crash" >> "$GITHUB_OUTPUT"
+          exit $rc
+
+      - name: Summarize
+        id: summary
+        if: always()
+        run: |
+          failed=""
+          # If the preparation fails everything else is skipped and would otherwise look green
+          [[ "${{ steps.prep.outcome }}" == "failure" ]] && failed+="preparation (secrets/variables or npm ci), "
+          [[ "${{ steps.test.outcome }}" == "failure" ]] && failed+="tests, "
+          [[ "${{ steps.build.outcome }}" == "failure" ]] && failed+="build, "
+          [[ "${{ steps.checks.outcome }}" == "failure" ]] && failed+="operations checks, "
+          [[ "${{ steps.audit.outcome }}" == "failure" ]] && failed+="security audit, "
+          [[ "${{ steps.instructor.outcome }}" == "failure" ]] && failed+="instructor test, "
+          [[ "${{ steps.render.outcome }}" == "failure" ]] && failed+="rendering, "
+          failed=${failed%, }
+          # Warnings do not make the job red but open/comment on the issue (axe starts as a warning)
+          warned=""
+          axe_new="${{ steps.render.outputs.axe_new }}"
+          [[ -n "$axe_new" && "$axe_new" != "0" ]] && warned+="accessibility (axe: $axe_new new), "
+          [[ "${{ steps.instructor.outputs.instructor_warn }}" == "1" ]] && warned+="instructor test (test data missing), "
+          warned=${warned%, }
+          run_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          {
+            echo "## Health check $(date -u +%F)"
+            echo
+            if [[ -n "$failed" ]]; then echo "**Failed:** $failed"; elif [[ -z "$warned" ]]; then echo "**All OK.**"; fi
+            [[ -n "$warned" ]] && echo && echo "**Warning:** $warned"
+            echo
+            echo "[The run's log]($run_url)"
+            [[ -f "$HEALTH_REPORT" ]] && cat "$HEALTH_REPORT"
+          } > health-out/summary.md
+          cat health-out/summary.md >> "$GITHUB_STEP_SUMMARY"
+          echo "failed=$failed" >> "$GITHUB_OUTPUT"
+          echo "warned=$warned" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: health-report
+          path: health-out/
+          retention-days: 14
+
+      # One open issue at a time: a new issue the first time, then comments, closed when it is green
+      - name: Issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAILED: ${{ steps.summary.outputs.failed }}
+          WARNED: ${{ steps.summary.outputs.warned }}
+        run: |
+          # Test runs from other branches do not touch the issue
+          if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
+            [[ -n "$FAILED" ]] && exit 1
+            exit 0
+          fi
+          gh label create health-check --color B60205 --description "Nightly health check" 2>/dev/null || true
+          open=$(gh issue list --label health-check --state open --json number --jq '.[0].number // empty')
+          # Issue text max 65,536 characters
+          body=$(head -c 60000 health-out/summary.md)
+          if [[ -n "$FAILED" || -n "$WARNED" ]]; then
+            if [[ -n "$open" ]]; then
+              gh issue comment "$open" --body "$body"
+            else
+              title="Health check: ${FAILED:-warning: $WARNED}"
+              gh issue create --label health-check --title "$title" --body "$body"
+            fi
+            [[ -n "$FAILED" ]] && exit 1
+            exit 0
+          elif [[ -n "$open" ]]; then
+            gh issue close "$open" --comment "All checks green again ($(date -u +%F))."
+          fi

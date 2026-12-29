@@ -1,0 +1,36 @@
+{
+  "signup": {
+    "title": "Confirm your account",
+    "desc": "One click left: confirm your email address to activate your account.",
+    "button": "Confirm my account"
+  },
+  "recovery": {
+    "title": "Choose a new password",
+    "desc": "Continue to choose a new password for your account.",
+    "button": "Continue"
+  },
+  "email_change": {
+    "title": "Confirm new email address",
+    "desc": "Confirm that you want to change the email address on your account.",
+    "button": "Confirm email address"
+  },
+  "magiclink": {
+    "title": "Sign in",
+    "desc": "Click to sign in to your account.",
+    "button": "Sign in"
+  },
+  "invite": {
+    "title": "You are invited",
+    "desc": "Accept the invitation to activate your account and choose a password.",
+    "button": "Accept invitation"
+  },
+  "error": {
+    "title": "The link does not work",
+    "desc": "The link is invalid, has already been used or has expired.",
+    "hint": "If your account is already confirmed you can sign in. Otherwise sign up again and we will send a new email.",
+    "hintRecovery": "Request a new link to reset your password.",
+    "newReset": "Send a new reset link",
+    "login": "Go to sign in",
+    "signupAgain": "Send a new confirmation email"
+  }
+}

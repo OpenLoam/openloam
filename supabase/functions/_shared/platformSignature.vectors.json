@@ -1,0 +1,86 @@
+{
+  "_comment": "Test vectors for the platform's signatures (docs/stripe-platform-contract.md). Computed independently with openssl (printf | openssl dgst -sha256 -hmac). The secret is used as UTF-8 text (the 64 hex characters are the key itself, not decoded bytes). `verification`: cases that a receiver must accept or refuse (kind, header, now = the receiver's clock in unix seconds, expect = ok or the reason code).",
+  "secret": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "secretNext": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210",
+  "t": 1796640000,
+  "emptyBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "requests": [
+    {
+      "name": "POST with a body",
+      "method": "POST",
+      "path": "/v1/stripe/checkout-sessions",
+      "body": "{\"account_id\":\"acct_1ABC\",\"params\":{\"mode\":\"payment\",\"metadata\":{\"k\":\"v\"}}}",
+      "bodySha256": "2f13da24324393de91bcb1e01274864cb4da17a97a185772094a5e2f5af371e5",
+      "v1": "3b8999158ee4db30ab04bbcd67350d770dbc8a96512c613093a0fa40b00fb4e2",
+      "v1WithSecretNext": "ff718d2dcd56a59315ad8df90095a158c4e27c67f145d6a383d05617a67a5a86"
+    },
+    {
+      "name": "GET with an empty body",
+      "method": "GET",
+      "path": "/v1/ping",
+      "body": "",
+      "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "v1": "801cf99588433084ab14cd499193d593febe9f7395c9c25db4d2516b73fc88f1"
+    }
+  ],
+  "events": [
+    {
+      "name": "Event with non-ASCII in the body",
+      "body": "{\"id\":\"evt_1\",\"type\":\"checkout.session.completed\",\"account\":\"acct_1ABC\",\"livemode\":false,\"note\":\"åäö\"}",
+      "v1": "5f926a28d8290fee7ac62aa6d3b1abc92595b8edcd97c6fe8c17a2d97de70af6",
+      "v1WithSecretNext": "306ec08a9defd89259370e88f83bb76a2f619ef79afde206562f325dba4efa0b"
+    }
+  ],
+  "verification": [
+    {
+      "name": "Two v1, the first wrong: accepted (rotation)",
+      "kind": "event",
+      "body": "{\"id\":\"evt_1\",\"type\":\"checkout.session.completed\",\"account\":\"acct_1ABC\",\"livemode\":false,\"note\":\"åäö\"}",
+      "header": "t=1796640000,v1=0000000000000000000000000000000000000000000000000000000000000000,v1=5f926a28d8290fee7ac62aa6d3b1abc92595b8edcd97c6fe8c17a2d97de70af6",
+      "now": 1796640000,
+      "expect": "ok"
+    },
+    {
+      "name": "Old t (301 s): refused",
+      "kind": "event",
+      "body": "{\"id\":\"evt_1\",\"type\":\"checkout.session.completed\",\"account\":\"acct_1ABC\",\"livemode\":false,\"note\":\"åäö\"}",
+      "header": "t=1796639699,v1=0a0e4916ec13e59c1665bd18b132314b561d5639ce9efa1627cd13aba2a0d5bb",
+      "now": 1796640000,
+      "expect": "timestamp_out_of_tolerance"
+    },
+    {
+      "name": "Exactly at the tolerance limit (300 s): accepted",
+      "kind": "event",
+      "body": "{\"id\":\"evt_1\",\"type\":\"checkout.session.completed\",\"account\":\"acct_1ABC\",\"livemode\":false,\"note\":\"åäö\"}",
+      "header": "t=1796639700,v1=b432ed8b960051bdaccdfcba63e0ba0f2b84cbffb76c5b77a966a174b2a12198",
+      "now": 1796640000,
+      "expect": "ok"
+    },
+    {
+      "name": "Wrong body (one character changed): refused",
+      "kind": "event",
+      "body": "{\"id\":\"evt_1\",\"type\":\"checkout.session.completed\",\"account\":\"acct_1ABC\",\"livemode\":false,\"note\":\"åäo\"}",
+      "header": "t=1796640000,v1=5f926a28d8290fee7ac62aa6d3b1abc92595b8edcd97c6fe8c17a2d97de70af6",
+      "now": 1796640000,
+      "expect": "signature_mismatch"
+    },
+    {
+      "name": "Call with the wrong path: refused",
+      "kind": "request",
+      "method": "POST",
+      "path": "/v1/stripe/refunds",
+      "body": "{\"account_id\":\"acct_1ABC\",\"params\":{\"mode\":\"payment\",\"metadata\":{\"k\":\"v\"}}}",
+      "header": "t=1796640000,v1=3b8999158ee4db30ab04bbcd67350d770dbc8a96512c613093a0fa40b00fb4e2",
+      "now": 1796640000,
+      "expect": "signature_mismatch"
+    },
+    {
+      "name": "Malformed header: refused",
+      "kind": "event",
+      "body": "{\"id\":\"evt_1\",\"type\":\"checkout.session.completed\",\"account\":\"acct_1ABC\",\"livemode\":false,\"note\":\"åäö\"}",
+      "header": "v1=abc",
+      "now": 1796640000,
+      "expect": "malformed_header"
+    }
+  ]
+}

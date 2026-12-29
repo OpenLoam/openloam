@@ -1,0 +1,20 @@
+{
+  "courses": "Kurser",
+  "services": "Tjänster",
+  "blog": "Blogg",
+  "about": "Om",
+  "community": "Gemenskap",
+  "myCourses": "Mina kurser",
+  "myProfile": "Min profil",
+  "account": "Konto",
+  "logOut": "Logga ut",
+  "logIn": "Logga in",
+  "createAccount": "Skapa konto",
+  "admin": "Admin",
+  "bookCta": "Boka samtal",
+  "openMenu": "Öppna menyn",
+  "closeMenu": "Stäng menyn",
+  "home": "Hem",
+  "contact": "Kontakt",
+  "privacy": "Integritet"
+}
