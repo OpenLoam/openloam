@@ -119,7 +119,7 @@ function CourseList() {
               // Several modes: one heading per group. With only one mode the list is shown as before.
               <div className="space-y-12">
                 {nonEmptyGroups.map(group => (
-                  <section key={group} aria-labelledby={`courses-group-${group}`}>
+                  <section key={group} data-motion-still aria-labelledby={`courses-group-${group}`}>
                     <h2 id={`courses-group-${group}`} className="font-display font-semibold text-foreground text-xl mb-6">
                       {t(GROUP_TITLE_KEY[group])}
                     </h2>
@@ -141,7 +141,7 @@ function CourseList() {
               <p className="text-center text-muted-foreground">{t('noCoursesForLanguage')}</p>
             )}
             {otherFiltered.length > 0 && (
-              <section aria-labelledby="courses-other-languages" className="mt-12">
+              <section data-motion-still aria-labelledby="courses-other-languages" className="mt-12">
                 <h2 id="courses-other-languages" className="font-display font-semibold text-foreground text-xl mb-1">
                   {t('otherLanguagesTitle')}
                 </h2>

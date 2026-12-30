@@ -147,3 +147,84 @@
     background-color: hsl(var(--section-bg));
   }
 }
+
+/* ─── Motion (theme → Motion) ───
+   Only while html, or the preview in admin, has data-motion. Only on a screen, and never when the visitor has asked
+   for reduced motion. `data-reveal` is set by src/lib/motion.ts. Entrances change opacity and transform only. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-motion] {
+    --motion-time: 0.6s;
+    --motion-rise: 14px;
+    --motion-gap: 70ms;
+    --motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  [data-motion='lively'] {
+    --motion-time: 0.75s;
+    --motion-rise: 44px;
+    --motion-gap: 110ms;
+  }
+  [data-motion] [data-reveal='wait'] > * {
+    opacity: 0;
+  }
+  [data-motion] [data-reveal='in'] > * {
+    animation: motion-rise var(--motion-time) var(--motion-ease) backwards;
+  }
+  /* The hero fades where it stands */
+  [data-motion] [data-reveal='in']:has(h1) > * {
+    animation-name: motion-fade;
+  }
+  [data-motion] [data-reveal='in'] .card-shadow {
+    animation: motion-rise var(--motion-time) var(--motion-ease) backwards;
+    animation-delay: calc(var(--motion-i, 0) * var(--motion-gap));
+  }
+  [data-motion='lively'] [data-reveal='in'] .card-shadow {
+    animation-name: motion-pop;
+  }
+  [data-motion='lively'] [data-reveal='in'] h2 {
+    animation: motion-slide var(--motion-time) var(--motion-ease) backwards;
+  }
+  [data-motion='lively'] [data-reveal='in'] h1 .motion-word {
+    animation: motion-fade 0.7s ease backwards;
+    animation-delay: calc(var(--motion-k, 0) * 90ms);
+  }
+
+  [data-motion] :is(a, .group).card-shadow {
+    transition: transform 0.25s var(--motion-ease), box-shadow 0.25s, border-color 0.15s, color 0.15s, background-color 0.15s;
+  }
+  [data-motion='lively'] :is(a, .group).card-shadow.overflow-hidden img {
+    transition: transform 0.4s var(--motion-ease);
+  }
+  [data-motion='lively'] section :is(a, button)[class*='--btn-radius'],
+  [data-motion='lively'] section a[style*='--btn-radius'] {
+    transition: transform 0.2s var(--motion-ease), color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s;
+  }
+  /* Not on a touch screen, where a tap would leave the card raised */
+  @media (hover: hover) {
+    [data-motion] :is(a, .group).card-shadow:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--card-shadow-hover);
+    }
+    [data-motion='lively'] :is(a, .group).card-shadow:hover {
+      transform: translateY(-8px);
+    }
+    [data-motion='lively'] :is(a, .group).card-shadow.overflow-hidden:hover img {
+      transform: scale(1.05);
+    }
+    [data-motion='lively'] section :is(a, button)[class*='--btn-radius']:hover,
+    [data-motion='lively'] section a[style*='--btn-radius']:hover {
+      transform: scale(1.04);
+    }
+  }
+  [data-motion] section details[open] > :not(summary) {
+    animation: motion-fade 0.3s ease;
+  }
+  [data-motion='lively'] section details[open] > :not(summary) {
+    animation: motion-drop 0.35s var(--motion-ease);
+  }
+
+  @keyframes motion-fade { from { opacity: 0; } }
+  @keyframes motion-rise { from { opacity: 0; transform: translateY(var(--motion-rise)); } }
+  @keyframes motion-pop { from { opacity: 0; transform: translateY(var(--motion-rise)) scale(0.94); } }
+  @keyframes motion-slide { from { opacity: 0; transform: translateX(-40px); } }
+  @keyframes motion-drop { from { opacity: 0; transform: translateY(-10px); } }
+}

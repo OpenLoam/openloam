@@ -1821,6 +1821,12 @@
     "layout": "Layout",
     "sectionSpacing": "Section spacing",
     "contentWidth": "Content width",
+    "motion": {
+      "title": "Motion",
+      "desc": "How much the public pages move when visitors scroll and point. Visitors who have asked their device for less motion never see it.",
+      "levels": { "none": "None", "calm": "Calm", "lively": "Lively" },
+      "replay": "Play it in the preview"
+    },
     "header": "Header",
     "headerDesc": "The look of the menu bar at the top.",
     "headerHints": {

@@ -1,3 +1,4 @@
+import i18n from '@/i18n';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -130,4 +131,15 @@ it('Design: an unsaved contact button asks before the menu sub-tab is left', asy
   fireEvent.change(await screen.findByLabelText('Link'), { target: { value: '/about' } });
   fireEvent.mouseDown(tab('Theme'), { button: 0 });
   expect(question()).not.toBeNull();
+});
+
+it('Design: the motion is chosen and played in the preview, and a full reset takes it away', async () => {
+  show(<DesignSettings />);
+  const played = () => document.querySelector('[data-motion]')?.getAttribute('data-motion');
+  fireEvent.click(await screen.findByText('Lively'));
+  expect(played()).toBe('lively');
+  expect(screen.getByText('Play it in the preview')).toBeInTheDocument();
+  fireEvent.click(screen.getByText(i18n.t('design.reset', { ns: 'admin' })));
+  expect(played()).toBeUndefined();
+  expect(screen.queryByText('Play it in the preview')).toBeNull();
 });
