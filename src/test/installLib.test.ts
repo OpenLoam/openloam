@@ -5,7 +5,7 @@ import * as fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   CRON_SECRET_RE, EXPERIMENTAL_WARNING, MODULE_IDS, OPTIONAL_EDGE_SECRETS, STEP_DESCRIPTIONS, buildAuthConfig, buildCaptchaConfig, buildEdgeSecrets, buildPlan,
-  buildSettingsRows, buildVercelEnv, checkProjectLimit, freeLimitMessage, createRedactor, diffSecrets, envFileContent, fillConfigInteractively, askLanguages, askOwnerName, parseLanguageAnswer,
+  buildSettingsRows, buildVercelEnv, checkProjectLimit, freeLimitMessage, createRedactor, diffSecrets, envFileContent, fillConfigInteractively, askLanguages, askOwnerName, askOnlyLanguage, onlyLanguageNotes, onlyLanguageSql, unknownLanguage, parseLanguageAnswer,
   fingerprint, generateCronSecret, isValidRef, makeAdminSql, mergeAllowList, nodeMajor, parseDeployUrl, parseInstallArgs,
   mailKeyWarning, mailProviderProblem, mailProviderRow,
   classifyStripeKey, fillSystemPages, pickKeys, sha256Hex, systemPagesSql, validateConfig, vaultSecretsSql, writeSecretFile,
@@ -497,5 +497,47 @@ describe('system pages for the install script', () => {
     const pages = fillSystemPages(real, 'Anna');
     expect(JSON.stringify(pages)).not.toContain('__OWNER_NAME__');
     expect(pages.length).toBe(22);
+  });
+});
+
+describe('a site in one language', () => {
+  const PACKS_ = [{ code: 'de', name: 'Deutsch' }, { code: 'sv', name: 'Svenska' }];
+  const withLang = (over: Record<string, unknown>) => validateConfig({ ...good(), ...over });
+
+  it('--lang takes a value', () => {
+    expect(parseInstallArgs(['--lang', 'sv', '--dry-run'])).toMatchObject({ lang: 'sv', dryRun: true, unknown: [] });
+    expect(parseInstallArgs(['--lang']).unknown).toHaveLength(1);
+  });
+
+  it('installs only that pack, and English needs none', () => {
+    expect(withLang({ onlyLanguage: 'sv', languages: undefined }).config).toMatchObject({ onlyLanguage: 'sv', languages: ['sv'] });
+    expect(withLang({ onlyLanguage: 'en', languages: undefined }).config).toMatchObject({ onlyLanguage: 'en', languages: [] });
+    expect(withLang({ onlyLanguage: '' }).config.onlyLanguage).toBeNull();
+    expect(withLang({ onlyLanguage: 'sv', languages: ['sv', 'de'] }).errors.join()).toContain('onlyLanguage');
+    for (const bad of ['svenska', "s'", 5, ['sv']]) expect(withLang({ onlyLanguage: bad, languages: undefined }).errors.join()).toContain('onlyLanguage');
+  });
+
+  it('an unknown language lists the ones that exist', () => {
+    expect(unknownLanguage('xx', PACKS_)).toContain('en, de, sv');
+    expect([unknownLanguage('sv', PACKS_), unknownLanguage('en', PACKS_)]).toEqual([null, null]);
+  });
+
+  it('the question takes a code or a name, asks again for an unknown one, and Enter means no', async () => {
+    const answers = ['xx', 'Deutsch'];
+    expect(await askOnlyLanguage(async () => answers.shift()!, PACKS_)).toBe('de');
+    expect(await askOnlyLanguage(async () => '', PACKS_)).toBeNull();
+  });
+
+  it('says what is still in English', () => {
+    const lists = { pageLanguages: ['en', 'sv'], legalLanguages: ['en', 'sv'] };
+    const notes = (code: string, seed = false) => onlyLanguageNotes(withLang({ onlyLanguage: code, languages: undefined, supabase: { ...good().supabase, seed } }).config, lists);
+    expect(notes('sv')).toEqual([]);
+    expect(notes('sv', true)).toHaveLength(1);
+    expect(notes('de')).toHaveLength(3);
+    expect(notes('en', true)).toEqual([]);
+  });
+
+  it('the settings query refuses anything but a language code', () => {
+    expect(() => onlyLanguageSql("sv'; --")).toThrow();
   });
 });
