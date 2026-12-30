@@ -17,14 +17,13 @@ const KNOWN_ERRORS = [
 /**
  * A card payment that was left halfway: continue on Stripe's page or cancel, so that the fees can be put
  * in a new statement. The server asks Stripe for the real status first, so either button also settles a payment
- * that has already gone through or expired without the webhook having told us.
+ * that has already gone through or expired without the webhook having told us. A payment through a platform that
+ * can't tell the status can only be cancelled: Continue then answers `resume_not_supported`.
  */
-export function UnfinishedPayment({ statementId, date, canResume, onSettled }: {
+export function UnfinishedPayment({ statementId, date, onSettled }: {
   statementId: string;
   /** Tells the buttons of several statements apart for screen readers. */
   date: string;
-  /** False when the payment went through a platform: its status and address can't be read. */
-  canResume: boolean;
   /** The buttons are about to disappear: the caller moves the focus. */
   onSettled: () => void;
 }) {
@@ -97,9 +96,9 @@ export function UnfinishedPayment({ statementId, date, canResume, onSettled }: {
 
   return (
     <div className="w-full space-y-2">
-      <p className="text-xs text-muted-foreground">{t(canResume ? 'fees.unfinished.hint' : 'fees.unfinished.hintCancelOnly')}</p>
+      <p className="text-xs text-muted-foreground">{t('fees.unfinished.hint')}</p>
       <div className="flex flex-wrap gap-2">
-        {canResume && button('resume')}
+        {button('resume')}
         {button('cancel')}
       </div>
       {error && <p className="text-sm text-destructive" role="alert">{error}</p>}

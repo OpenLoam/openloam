@@ -228,7 +228,6 @@ export function InstructorFeesTab({ courses, isAdmin, onGoToModules }: {
                   <UnfinishedPayment
                     statementId={st.id}
                     date={fmtDate(st.created_at)}
-                    canResume={!st.stripe_account_id}
                     onSettled={() => statementsHeading.current?.focus()}
                   />
                 )}

@@ -28,8 +28,8 @@ export interface StripeOps {
     idempotencyKey?: string,
   ): Promise<Stripe.Checkout.Session>;
   expireCheckoutSession(id: string): Promise<void>;
-  /** The session as Stripe sees it now. Missing in `platform`: the contract has no endpoint for it. */
-  getCheckoutSession?(id: string): Promise<Stripe.Checkout.Session>;
+  /** The session as Stripe sees it now. A platform may lack the endpoint: throws `PlatformCallNotSupported`. */
+  getCheckoutSession(id: string): Promise<Stripe.Checkout.Session>;
   createRefund(
     params: { payment_intent: string },
     idempotencyKey?: string,
@@ -96,6 +96,14 @@ export class PlatformOpsError extends Error {
   }
 }
 
+/** The platform does not have this endpoint: it was added to the contract after v1 was first published. */
+export class PlatformCallNotSupported extends Error {
+  constructor() {
+    super('platform: call not supported');
+    this.name = 'PlatformCallNotSupported';
+  }
+}
+
 /** HTTP response for a `PlatformOpsError` (other errors ⇒ null, so the function handles them as before). */
 export function platformErrorResponse(err: unknown, corsHeaders: Record<string, string> = {}): Response | null {
   if (!(err instanceof PlatformOpsError)) return null;
@@ -117,7 +125,8 @@ async function defaultCreateClient(key: string, apiVersion: string): Promise<Str
 
 /** Stripe answered that the object doesn't exist (as opposed to no answer, a bad key or a rate limit). */
 export function isMissingInStripe(err: unknown): boolean {
-  return (err as { code?: unknown } | null)?.code === 'resource_missing';
+  const e = err as { code?: unknown; stripe?: { code?: unknown } } | null;
+  return e?.code === 'resource_missing' || (err instanceof PlatformOpsError && e?.stripe?.code === 'resource_missing');
 }
 
 /** Stripe does not accept the key: wrong or revoked (401), or a restricted key without the permission (403). */
@@ -158,6 +167,11 @@ function toOpsError(res: Extract<PlatformResult<unknown>, { ok: false }>): Platf
   return new PlatformOpsError('platform_unavailable');
 }
 
+/** Answers from a platform that does not know a path. With `stripe` set it is Stripe that answered. */
+function isUnknownPath(res: Extract<PlatformResult<unknown>, { ok: false }>): boolean {
+  return !res.stripe && res.code !== 'account_mismatch' && [404, 405, 501].includes(res.status ?? 0);
+}
+
 function isHttpsUrl(v: unknown): v is string {
   if (typeof v !== 'string') return false;
   try {
@@ -178,7 +192,7 @@ export function createPlatformOps(
   livemode: boolean | null,
   platform: <T>(config: PlatformConfig, req: PlatformRequest) => Promise<PlatformResult<T>> = platformRequest,
 ): StripeOps {
-  const call = async <T>(path: string, body: Record<string, unknown>, idempotencyKey?: string): Promise<T> => {
+  const call = async <T>(path: string, body: Record<string, unknown>, idempotencyKey?: string, optional = false): Promise<T> => {
     const res = await platform<T>(config, {
       method: 'POST',
       path,
@@ -187,6 +201,9 @@ export function createPlatformOps(
     });
     if (!res.ok) {
       console.error('[stripeOps] plattformen avvisade', path.replace(/\/cs_[^/]+/, '/{id}'), res.code, res.status ?? '');
+      if (optional && isUnknownPath(res)) throw new PlatformCallNotSupported();
+      // Stripe's own status for this is 404, which a platform may pass on as it is.
+      if (optional && res.stripe?.code === 'resource_missing') throw new PlatformOpsError('stripe_error', res.stripe);
       throw toOpsError(res);
     }
     return res.data;
@@ -215,6 +232,32 @@ export function createPlatformOps(
     },
     async expireCheckoutSession(id) {
       await call(`/v1/stripe/checkout-sessions/${encodeURIComponent(id)}/expire`, {});
+    },
+    async getCheckoutSession(id) {
+      const data = await call<Record<string, unknown> | null>(
+        `/v1/stripe/checkout-sessions/${encodeURIComponent(id)}/retrieve`, {}, undefined, true);
+      const s = data ?? {};
+      const paid = s.status === 'complete' && s.payment_status === 'paid';
+      const valid = s.id === id
+        && (s.status === 'open' || s.status === 'complete' || s.status === 'expired')
+        && typeof s.payment_status === 'string'
+        && typeof s.livemode === 'boolean' && (livemode === null || s.livemode === livemode)
+        // A payment is recorded with these, so they must not be guessed.
+        && (!paid || (Number.isSafeInteger(s.amount_total) && (s.amount_total as number) > 0
+          && typeof s.currency === 'string' && /^[a-z]{3}$/i.test(s.currency)
+          && typeof s.payment_intent === 'string' && s.payment_intent.startsWith('pi_')));
+      if (!valid) {
+        console.error('[stripeOps] invalid response from the platform (session status)');
+        throw new PlatformOpsError('platform_unavailable');
+      }
+      return {
+        id,
+        status: s.status,
+        payment_status: s.payment_status,
+        url: s.status === 'open' && isHttpsUrl(s.url) ? s.url : null,
+        ...(paid ? { amount_total: s.amount_total, currency: s.currency, payment_intent: s.payment_intent } : {}),
+        livemode: s.livemode,
+      } as Stripe.Checkout.Session;
     },
     async createRefund(params, idempotencyKey) {
       const data = await call<{ id?: unknown; status?: unknown }>(

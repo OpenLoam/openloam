@@ -15,10 +15,11 @@
  *   (`not_found`): it could have been paid on another Stripe account, if the key has been changed since
  * - no answer ⇒ nothing changes
  *
- * Through a platform (Stripe Connect) the status can't be read, because the platform contract has no such
- * endpoint: such a payment can be cancelled but not resumed.
+ * Through a platform (Stripe Connect) the platform is asked instead. One that lacks that endpoint can't answer:
+ * such a payment can be cancelled but not resumed.
  */
 import type { PaidSessionLike } from '../stripe-webhook/instructorStatement.ts';
+import { isKeyRejectedByStripe, isMissingInStripe, PlatformCallNotSupported, PlatformOpsError } from '../_shared/stripeOps.ts';
 
 /** A card statement of the caller's. */
 export interface CardStatement {
@@ -39,7 +40,7 @@ export type SessionState =
   | { kind: 'expired' }
   /** Stripe answered that there is no such session. */
   | { kind: 'missing' }
-  /** The status can't be read at all (platform mode, or the key or account is gone). */
+  /** The status can't be read at all (a platform without the endpoint, or the key or account is gone). */
   | { kind: 'unreadable' }
   /** Stripe does not accept the key: waiting does not help, the site owner has to fix it. */
   | { kind: 'rejected' }
@@ -83,6 +84,13 @@ export function sessionState(s: PaidSessionLike & { status?: string | null; paym
   return { kind: 'unavailable' };
 }
 
+/** What an error when the session is fetched says about it. */
+export function sessionErrorState(err: unknown): SessionState {
+  if (isMissingInStripe(err)) return { kind: 'missing' };
+  if (err instanceof PlatformCallNotSupported || (err instanceof PlatformOpsError && err.code === 'account_mismatch')) return { kind: 'unreadable' };
+  return { kind: isKeyRejectedByStripe(err) ? 'rejected' : 'unavailable' };
+}
+
 export type PaymentAction = 'resume' | 'cancel';
 export type PaymentError =
   | 'checkout_in_progress' | 'stripe_unavailable' | 'stripe_key_rejected' | 'payment_status_unknown' | 'resume_not_supported' | 'payment_not_recorded';
@@ -102,7 +110,9 @@ export async function settleOpenStatement(action: PaymentAction, st: CardStateme
   const sessionId = st.sessionId;
 
   let state = await deps.inspectSession(sessionId, st.accountId);
-  if (action === 'cancel' && (state.kind === 'open' || state.kind === 'unreadable')) {
+  // A platform that did not answer the question may still end the session, and only an open one can be ended.
+  const silentPlatform = state.kind === 'unavailable' && st.accountId !== null;
+  if (action === 'cancel' && (state.kind === 'open' || state.kind === 'unreadable' || silentPlatform)) {
     try {
       await deps.expireSession(sessionId, st.accountId);
       state = { kind: 'expired' };

@@ -1,7 +1,8 @@
 // Deno test: deno test --allow-env supabase/functions/create-instructor-statement/
 import { assertEquals, assertRejects } from 'jsr:@std/assert@1';
 import { handleCreateInstructorStatement, type Deps } from './handler.ts';
-import { handleOpenPayment, sessionState, type CardStatement, type OpenPaymentDeps, type SessionState } from './openPayment.ts';
+import { handleOpenPayment, sessionErrorState, sessionState, type CardStatement, type OpenPaymentDeps, type SessionState } from './openPayment.ts';
+import { PlatformCallNotSupported, PlatformOpsError } from '../_shared/stripeOps.ts';
 import { handleInstructorStatementSession, recordStatementPayment, type StatementDb } from '../stripe-webhook/instructorStatement.ts';
 
 const NOW = Date.parse('2026-12-27T12:00:00Z');
@@ -165,6 +166,18 @@ Deno.test('platform mode: can be cancelled but not resumed, and a refusal releas
   assertEquals(paid.log, []);
 });
 
+Deno.test('platform mode: no answer about the status ⇒ cancelled only if the platform ends the session', async () => {
+  const inspectSession = answers({ kind: 'unavailable' });
+  const w = world({ inspectSession }, { accountId: 'acct_1' });
+  assertEquals(await w.run('resume'), fail(503, 'stripe_unavailable'));
+  assertEquals(await w.run('cancel'), ok('released'));
+  const paid = world({ inspectSession }, { accountId: 'acct_1' }, { status: 'complete', paid: true });
+  assertEquals(await paid.run('cancel'), fail(503, 'stripe_unavailable'));
+  const ownKey = world({ inspectSession });
+  assertEquals(await ownKey.run('cancel'), fail(503, 'stripe_unavailable'));
+  assertEquals([w.log, paid.log, ownKey.log], [['ended', 'released'], [], []]);
+});
+
 Deno.test('race: paid between the question and the ending ⇒ paid, never released', async () => {
   const w = world();
   w.deps.expireSession = async () => { w.session.status = 'complete'; w.session.paid = true; throw new Error('already complete'); };
@@ -229,4 +242,15 @@ Deno.test('sessionState: a status or address that is not understood is never tru
   assertEquals(sessionState({ id: 'x', status: 'complete', payment_status: 'no_payment_required' }), { kind: 'processing' });
   assertEquals(sessionState({ id: 'x', status: 'new_status', payment_status: 'paid' }), { kind: 'unavailable' });
   assertEquals(sessionState({ id: 'x' }), { kind: 'unavailable' });
+});
+
+Deno.test('what an error from Stripe or the platform says about the session', () => {
+  const kind = (err: unknown) => sessionErrorState(err).kind;
+  assertEquals(kind(new PlatformCallNotSupported()), 'unreadable');
+  assertEquals(kind(new PlatformOpsError('account_mismatch')), 'unreadable');
+  assertEquals(kind(new PlatformOpsError('stripe_error', { code: 'resource_missing' })), 'missing');
+  assertEquals(kind(new PlatformOpsError('platform_unavailable')), 'unavailable');
+  assertEquals(kind(Object.assign(new Error(), { code: 'resource_missing', statusCode: 404 })), 'missing');
+  assertEquals(kind(Object.assign(new Error(), { statusCode: 401 })), 'rejected');
+  assertEquals(kind(new Error('timeout')), 'unavailable');
 });

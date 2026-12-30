@@ -41,7 +41,6 @@
     "returnCancelled": "Le paiement n’a pas été terminé. Vous pouvez le reprendre ou l’annuler sous Relevés.",
     "unfinished": {
       "hint": "Si vous venez de payer, l’affichage ici peut prendre une minute.",
-      "hintCancelOnly": "Si vous venez de payer, l’affichage ici peut prendre une minute. Sinon, annulez et créez un nouveau relevé pour payer.",
       "resume": "Reprendre le paiement",
       "resumeLabel": "Reprendre le paiement, relevé du {{date}}",
       "cancel": "Annuler le paiement",

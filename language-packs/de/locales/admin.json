@@ -41,7 +41,6 @@
     "returnCancelled": "Die Zahlung wurde nicht abgeschlossen. Du kannst sie unter „Abrechnungen“ fortsetzen oder abbrechen.",
     "unfinished": {
       "hint": "Wenn du gerade bezahlt hast, kann es eine Minute dauern, bis es hier erscheint.",
-      "hintCancelOnly": "Wenn du gerade bezahlt hast, kann es eine Minute dauern, bis es hier erscheint. Andernfalls brich die Zahlung ab und erstelle eine neue Abrechnung.",
       "resume": "Weiter zur Zahlung",
       "resumeLabel": "Weiter zur Zahlung, Abrechnung vom {{date}}",
       "cancel": "Zahlung abbrechen",

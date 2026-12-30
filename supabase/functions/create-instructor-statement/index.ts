@@ -12,10 +12,10 @@ import { getSiteConfig } from '../_shared/config.ts';
 import { adminMailLang, EMAIL_TEXT, fill } from '../_shared/emailI18n.ts';
 import { sendMail } from '../_shared/mail.ts';
 import { getTaxProfile } from '../_shared/taxProfile.ts';
-import { connectionLoader, isKeyRejectedByStripe, isMissingInStripe, platformErrorResponse, resolveCheckoutOps, resolveSessionOps, type StripeOps } from '../_shared/stripeOps.ts';
+import { connectionLoader, platformErrorResponse, resolveCheckoutOps, resolveSessionOps, type StripeOps } from '../_shared/stripeOps.ts';
 import { recordStatementPayment, type StatementDb } from '../stripe-webhook/instructorStatement.ts';
 import { handleCreateInstructorStatement, type Deps } from './handler.ts';
-import { sessionState, type CardStatement } from './openPayment.ts';
+import { sessionErrorState, sessionState, type CardStatement } from './openPayment.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -119,13 +119,12 @@ serve(async (req) => {
         const o = await resolveSessionOps(corsHeaders, { loadConnection: connectionLoader(service) }, accountId);
         // platform_unavailable (503) passes; a missing key or a disconnected account does not.
         if (o instanceof Response) return { kind: (await responseBody(o)).body?.error === 'platform_unavailable' ? 'unavailable' : 'unreadable' };
-        if (!o.getCheckoutSession) return { kind: 'unreadable' };
         try {
           return sessionState(await o.getCheckoutSession(sessionId));
         } catch (err) {
-          if (isMissingInStripe(err)) return { kind: 'missing' };
-          console.error('retrieve session:', err instanceof Error ? err.message : 'error');
-          return { kind: isKeyRejectedByStripe(err) ? 'rejected' : 'unavailable' };
+          const state = sessionErrorState(err);
+          if (state.kind !== 'missing') console.error('retrieve session:', err instanceof Error ? err.message : 'error');
+          return state;
         }
       },
       async expireSession(sessionId, accountId) {

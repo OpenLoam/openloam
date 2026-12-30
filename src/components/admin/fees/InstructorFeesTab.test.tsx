@@ -332,11 +332,12 @@ describe('InstructorFeesTab for an instructor', () => {
       expect(await cancel()).toBeEnabled();
     });
 
-    it('offers only cancelling when the payment went through a platform', async () => {
+    it('offers to continue also when the payment went through a platform, and says when that is not possible', async () => {
       db.rows.instructor_statements = [openStatement({ stripe_account_id: 'acct_1' })];
+      invoke.mockResolvedValue({ data: null, error: { context: new Response(JSON.stringify({ error: 'resume_not_supported' }), { status: 409 }) } });
       show();
-      await cancel();
-      expect(screen.queryByRole('button', { name: /^Continue to payment/ })).toBeNull();
+      fireEvent.click(await screen.findByRole('button', { name: /^Continue to payment/ }));
+      expect(await screen.findByRole('alert')).toHaveTextContent(/can't be continued/);
     });
 
     it('has no buttons on settled statements', async () => {

@@ -19,6 +19,9 @@ What counts as a breaking change for this project is described in
   Swedish and English. German, French and Spanish pages used to show the Swedish
   field and now show the English name until they get one of their own: fill it in
   under Admin → Settings.
+- A site that takes payments through a platform can ask it for a payment's status,
+  so an unfinished payment of instructor fees can be continued. The platform needs
+  the new optional call in `docs/stripe-platform-contract.md`.
 
 ### Changed
 - A change only needs its texts in English. The language packs are completed

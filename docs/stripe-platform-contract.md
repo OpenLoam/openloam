@@ -25,7 +25,7 @@ The installation side is implemented in `supabase/functions/_shared/platformSign
 ### How the installation reads errors
 
 - 5xx, 429, a timeout or a non-JSON body ⇒ "platform unavailable". The buyer sees "payment temporarily unavailable". The installation never switches to its own keys on its own.
-- 4xx ⇒ only `account_mismatch` and Stripe errors (status 400 or 402 with `stripe` set) are understood. Every other 4xx, for example 401 after a wrong secret or a clock that is off, is treated as "platform unavailable".
+- 4xx ⇒ only `account_mismatch` and Stripe errors (status 400 or 402 with `stripe` set) are understood. Every other 4xx, for example 401 after a wrong secret or a clock that is off, is treated as "platform unavailable". The optional `retrieve` call also understands 404, 405 and 501, see [section 2](#reading-the-status-of-a-payment).
 
 ## 2. Endpoints the platform provides
 
@@ -39,7 +39,15 @@ The installation side is implemented in `supabase/functions/_shared/platformSign
 | `POST /v1/connect/disconnect` | `{ account_id }` | `{ ok: true }` | The platform calls Stripe's `oauth/deauthorize` and stops forwarding events. |
 | `POST /v1/stripe/checkout-sessions` | `{ account_id, params }` | `{ id, url, expires_at, livemode }` | `params` are Stripe Checkout parameters for API version `2023-10-16`. The platform **must** accept the fields the installation uses today: `mode`, `line_items[].price_data`, `customer_email`, `metadata`, `success_url`, `cancel_url`, `locale`, `automatic_tax`, `expires_at`, and the fields set in `courseCharge.ts` and `serviceCharge.ts`. It **may** reject other fields and add `payment_intent_data.application_fee_amount` according to the fee model in `ping`. It must **not** change amounts, currency, `metadata` or URLs. The installation only accepts an `id` starting with `cs_`, an `https` `url`, and a `livemode` that matches the connection. |
 | `POST /v1/stripe/checkout-sessions/{id}/expire` | `{ account_id }` | `{ ok: true }` | |
+| `POST /v1/stripe/checkout-sessions/{id}/retrieve` | `{ account_id }` | `{ id, status, payment_status, url, amount_total, currency, payment_intent, livemode }` | **Optional**, added after v1 was first published. The session as Stripe has it now, with Stripe's own values: `status` is `open`, `complete` or `expired`, `url` is set only while it is open, `amount_total` is in the smallest unit of the currency and `payment_intent` is the id, not the object. Only for sessions on the installation's own account. A session Stripe does not know gives Stripe's error with `stripe.code` `resource_missing`, status 400 or 404. See below. |
 | `POST /v1/stripe/refunds` | `{ account_id, payment_intent, amount? }` | `{ id, status }` | A full refund when `amount` is missing, which is how the installation calls it today. |
+
+### Reading the status of a payment
+
+The installation uses `retrieve` for a card payment of instructor fees that was left halfway, for example when an event never arrived. With the answer it can continue an open payment, record a paid one and release an expired one.
+
+- The installation accepts an answer only if `id` is the session it asked about, `livemode` matches the connection, and a paid session has `amount_total`, `currency` and `payment_intent`. Anything else is treated as "platform unavailable", and nothing is changed.
+- A platform without this endpoint must answer 404, 405 or 501 without `stripe`. The payment can then be cancelled, through `expire`, but not continued.
 
 ## 3. Endpoint the installation provides
 

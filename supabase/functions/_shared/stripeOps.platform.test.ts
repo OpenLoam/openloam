@@ -4,6 +4,8 @@ import { assert, assertEquals, assertRejects } from 'jsr:@std/assert@1';
 import {
   type ConnectionInfo,
   createPlatformOps,
+  isMissingInStripe,
+  PlatformCallNotSupported,
   PlatformOpsError,
   platformErrorResponse,
   resolveCheckoutOps,
@@ -109,7 +111,6 @@ Deno.test('active connection ⇒ proxy call with the account id and exactly the 
   assert((t.requests[0].body as { params: unknown }).params === params, 'samma objekt, inte en kopia');
   assertEquals(t.requests[0].idempotencyKey, 'idem-1');
 
-  assertEquals(ops.getCheckoutSession, undefined); // not in the platform contract
   await ops.expireCheckoutSession('cs_test_plat');
   assertEquals(t.requests[1].path, '/v1/stripe/checkout-sessions/cs_test_plat/expire');
   assertEquals(t.requests[1].body, { account_id: ACCT });
@@ -222,4 +223,54 @@ Deno.test('the webhook ops are always own keys', async () => {
   const ops = await resolveWebhookOps(cors, t.deps);
   assert(!(ops instanceof Response));
   assertEquals(ops.mode, 'keys');
+});
+
+// ── The status of a session ─────────────────────────────────────────────
+
+const PAID = {
+  id: 'cs_test_1', status: 'complete', payment_status: 'paid', url: null, amount_total: 1875, currency: 'sek',
+  payment_intent: 'pi_1', livemode: false,
+};
+const statusOps = (reply: PlatformResult<unknown>) => {
+  const t = setup({ reply: () => reply });
+  return { t, ops: createPlatformOps(CONFIG, ACCT, false, t.deps.platform) };
+};
+const answered = (data: unknown) => statusOps({ ok: true, status: 200, data }).ops.getCheckoutSession('cs_test_1');
+
+Deno.test('status: asks the platform with the account id and passes on only the known fields', async () => {
+  const { t, ops } = statusOps({ ok: true, status: 200, data: { ...PAID, customer_details: { email: 'x@example.com' } } });
+  const session = await ops.getCheckoutSession('cs_test_1');
+  assertEquals(session as unknown, PAID);
+  assertEquals(t.requests, [{ method: 'POST', path: '/v1/stripe/checkout-sessions/cs_test_1/retrieve', body: { account_id: ACCT } }]);
+
+  const open = { ...PAID, status: 'open', payment_status: 'unpaid', payment_intent: null };
+  assertEquals((await answered({ ...open, url: 'https://checkout.stripe.com/c' })).url, 'https://checkout.stripe.com/c');
+  assertEquals((await answered({ ...open, url: 'http://checkout.stripe.com/c' })).url, null);
+});
+
+Deno.test('status: an answer that cannot be trusted is no answer', async () => {
+  for (const wrong of [
+    null, {}, { ...PAID, id: 'cs_test_2' }, { ...PAID, livemode: true }, { ...PAID, livemode: undefined }, { ...PAID, status: 'done' },
+    { ...PAID, amount_total: null }, { ...PAID, amount_total: '1875' }, { ...PAID, currency: undefined },
+    { ...PAID, payment_intent: null }, { ...PAID, payment_intent: { id: 'pi_1' } }, { ...PAID, payment_status: undefined },
+  ]) {
+    const err = await assertRejects(() => answered(wrong), PlatformOpsError);
+    assertEquals(err.code, 'platform_unavailable', JSON.stringify(wrong));
+  }
+});
+
+Deno.test('status: a platform without the endpoint, a session Stripe does not know, and no contact are kept apart', async () => {
+  const fails = (r: { code: string; status?: number; stripe?: { type?: string; code?: string } }) =>
+    assertRejects(() => statusOps({ ok: false, ...r }).ops.getCheckoutSession('cs_test_1'));
+  for (const status of [404, 405]) assert(await fails({ code: 'platform_rejected', status }) instanceof PlatformCallNotSupported);
+  assert(await fails({ code: 'platform_unavailable', status: 501 }) instanceof PlatformCallNotSupported);
+  for (const status of [400, 404]) {
+    const err = await fails({ code: 'x', status, stripe: { type: 'invalid_request_error', code: 'resource_missing' } });
+    assert(isMissingInStripe(err) && !(err instanceof PlatformCallNotSupported));
+  }
+  for (const r of [{ code: 'platform_unavailable' }, { code: 'platform_unavailable', status: 503 }, { code: 'bad_signature', status: 401 }, { code: 'bad_request', status: 400 }]) {
+    const err = await fails(r);
+    assert(err instanceof PlatformOpsError && err.code === 'platform_unavailable' && !isMissingInStripe(err));
+  }
+  assertEquals((await fails({ code: 'account_mismatch', status: 409 }) as PlatformOpsError).code, 'account_mismatch');
 });
