@@ -479,6 +479,7 @@
     "recording": "Aufzeichnung (optional, nach dem Webinar hinzufügen)",
     "attachments": "Anhänge (PDF, Excel usw.)",
     "addFile": "Datei hinzufügen",
+    "attachmentsPublic": "Wer den Link zu einer Datei hat, kann sie ohne Anmeldung öffnen.",
     "noAttachments": "Keine Anhänge. Dateien werden Teilnehmenden unter dem Inhalt der Lektion angezeigt.",
     "previewLabel": "Vorschau (vor der Anmeldung sichtbar)",
     "previewHint": "Alle – auch nicht eingeloggte Besucher – können die Lektion von der Kursseite aus öffnen, wenn der Kurs veröffentlicht ist.",

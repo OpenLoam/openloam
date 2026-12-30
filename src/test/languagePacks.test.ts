@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -17,9 +17,19 @@ describe('the packs in the repo', () => {
     expect(r.errors).toEqual([]);
     expect(r.meta.code).toBe(code);
   });
-  it('Swedish is complete, help pages included', () => {
-    expect(checkPack(join(ROOT, 'language-packs/sv'), english).completeness).toBe(100);
-    for (const page of english.help) expect(existsSync(join(ROOT, 'language-packs/sv/help', page)), page).toBe(true);
+  // Only English is required in a change. The packs are completed before a release (docs/releasing.md).
+  it('a new English text or help page is listed as missing and is not an error', () => {
+    const before = checkPack(join(ROOT, 'language-packs/sv'), english);
+    const more = {
+      ...english,
+      locales: { ...english.locales, nav: { ...english.locales.nav, zzNew: 'New' }, zzPage: { title: 'Title' } },
+      email: { ...english.email, zzMail: 'Hi' },
+      help: [...english.help, 'zz-new.md'],
+    };
+    const after = checkPack(join(ROOT, 'language-packs/sv'), more);
+    expect(after.errors).toEqual([]);
+    expect(after.missing.filter((m: string) => !before.missing.includes(m)).sort())
+      .toEqual(['email.json: zzMail', 'help/zz-new.md', 'locales/nav.json: zzNew', 'locales/zzPage.json: title']);
   });
   it('the generated files follow languages.json (run npm run lang:generate)', () => {
     for (const [path, content] of Object.entries(generate(ROOT, readInstalled(ROOT)))) expect(read(path), path).toBe(content);
@@ -106,6 +116,14 @@ describe('installing and removing', () => {
     importPack(root, source);
     setInstalled(root, ['xx']);
     expect(generated()).toContain('language-packs/xx/locales/terms.json');
+  });
+  it('says which help pages a pack lacks', () => {
+    mkdirSync(join(source, 'help'), { recursive: true });
+    cpSync(join(ROOT, 'docs/help/en'), join(source, 'help'), { recursive: true });
+    rmSync(join(source, 'help/discord.md'));
+    importPack(root, source);
+    setInstalled(root, ['xx']);
+    expect(readFileSync(join(root, 'src/i18n/installedLanguages.generated.ts'), 'utf8')).toContain('"help":true,"missingHelp":["discord"]');
   });
   it('an unknown language or a broken list is refused', () => {
     expect(() => setInstalled(root, ['zz'])).toThrow('no pack');

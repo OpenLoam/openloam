@@ -201,6 +201,7 @@ export function EditLessonDialog({
               </Button>
               <input ref={attachFileRef} type="file" className="hidden" onChange={handleAttachUpload} />
             </div>
+            <p className="text-xs text-muted-foreground">{t('lesson.attachmentsPublic')}</p>
             {attachments.length === 0 && (
               <p className="text-xs text-muted-foreground">{t('lesson.noAttachmentsShort')}</p>
             )}

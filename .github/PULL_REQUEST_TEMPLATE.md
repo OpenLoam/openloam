@@ -10,7 +10,7 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for the details behind each item.
 - [ ] `npm run lint`, `npm run test` and `npm run build` pass locally (and `npm run test:edge` if edge functions changed).
 - [ ] New or changed behaviour has tests.
 - [ ] If an AI tool wrote a substantial part of the change, I have reviewed every line and disclosed it with an `Assisted-by:` (or `Co-Authored-By:`) trailer ([AI-assisted contributions](../CONTRIBUTING.md#ai-assisted-contributions)).
-- [ ] New user-facing text has i18n keys in both `sv` and `en`.
+- [ ] New user-facing text has an i18n key in English (`src/i18n/locales/en/`). Other languages are welcome but not required.
 - [ ] Added a line under `## [Unreleased]` in [CHANGELOG.md](../CHANGELOG.md), or this change does not affect people running a site.
 
 ### Database changes (skip if none)

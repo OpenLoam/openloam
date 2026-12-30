@@ -14,6 +14,7 @@ Tips:
 - Tick **free preview** on a lesson to let anyone, even people who are not logged in, open it from the course page. It is a good way to show what the course is like.
 - Use **Duplicate** on a course, module or lesson to copy it as a starting point. A copied course is unpublished. A copied module or lesson lands right after the original and is visible at once if the course is published. Webinar times, live links and Discord channels are not copied, and the reminder email of a copied module starts switched off. The copy uses the same image and attachment files as the original, so do not delete those files from the media library while either one needs them.
 - Paid video should come from a service that can limit playback to your own domain. YouTube is only suitable for open material.
+- **Attachments are not locked.** Only people who can open the lesson see them there, but anyone who gets the link to a file can open it without logging in, for example if a participant shares it. Do not attach files that must stay behind a purchase.
 
 Related: "Cohorts and drip", "Remove participants", "Export and import a course".
 

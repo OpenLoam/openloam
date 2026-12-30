@@ -66,8 +66,13 @@ advisory fork, advisory text, `### Security` entry) are in
 
 1. Make sure `main` is green (lint, tests, build, Deno tests) and that the
    latest edge function deploy succeeded.
-2. Decide the new version from the `Unreleased` section, using the rules above.
-3. In one pull request:
+2. Complete the language packs. A change only needs English, so texts may be
+   missing in the packs; the site shows those in English. List them with
+   `npm run lang:check -- --complete` (one language: `npm run lang:check -- sv --complete`),
+   translate them, and run `npm run lang:generate`. Swedish should be complete in
+   every release; the other packs when somebody can translate them.
+3. Decide the new version from the `Unreleased` section, using the rules above.
+4. In one pull request:
    - set `"version"` in `package.json` to the new version;
    - rename `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD` and add a new, empty
      `## [Unreleased]` above it;
@@ -75,7 +80,7 @@ advisory fork, advisory text, `### Security` entry) are in
 
    The test `src/test/changelog.test.ts` fails if `package.json` has a version
    that has no heading in `CHANGELOG.md`.
-4. Merge the pull request, then tag the merge commit on `main`:
+5. Merge the pull request, then tag the merge commit on `main`:
 
    ```bash
    git switch main && git pull
@@ -85,7 +90,7 @@ advisory fork, advisory text, `### Security` entry) are in
 
    Tags are annotated (`-a`), start with `v`, and are never moved or deleted
    once pushed. A mistake is fixed with a new patch release.
-5. Optionally create a GitHub release from the tag and paste the changelog
+6. Optionally create a GitHub release from the tag and paste the changelog
    entry.
 
 ### Migrations and edge functions belong together

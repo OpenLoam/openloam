@@ -6,6 +6,8 @@ export interface PackLanguage {
   locale: string;
   /** The pack has help pages for admins. */
   help: boolean;
+  /** Help pages the pack lacks: admin links to the English ones. */
+  missingHelp?: readonly string[];
 }
 
 export const PACK_LANGUAGES: readonly PackLanguage[] = [

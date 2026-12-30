@@ -2,8 +2,6 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import i18n from '@/i18n';
-import svAdmin from '../../../language-packs/sv/locales/admin.json';
-import enAdmin from '@/i18n/locales/en/admin.json';
 
 type Json = Record<string, unknown>;
 let status: Json = { platformConfigured: false };
@@ -160,16 +158,5 @@ describe('StripeConnectSettings', () => {
     setup();
     expect(await screen.findByText('Connect in test mode')).toBeInTheDocument();
     expect(screen.getByText('Platform fee')).toBeInTheDocument();
-  });
-});
-
-describe('stripeConnect keys', () => {
-  const flat = (o: Json, p = ''): string[] =>
-    Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' ? flat(v as Json, `${p}${k}.`) : [`${p}${k}`]));
-  it('exists in both languages with the same set', () => {
-    const sv = flat(svAdmin.stripeConnect as Json).sort();
-    const en = flat(enAdmin.stripeConnect as Json).sort();
-    expect(sv.length).toBeGreaterThan(30);
-    expect(en).toEqual(sv);
   });
 });

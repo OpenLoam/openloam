@@ -37,14 +37,11 @@ describe('validate_coupon', () => {
 });
 
 describe('the reason on the course and service pages', () => {
-  it.each(COUPON_REASONS)('%s has an English and a Swedish text', (code) => {
+  it.each(COUPON_REASONS)('%s has an English text', (code) => {
     expect(FUNCTION_ERROR_KEYS[code]).toBe(`common:functionErrors.${code}`);
     const refusal = { error_message: 'From the database.', error_code: code, min_amount_cents: null };
     expect(couponRefusalText(translate(en), refusal, kr)).toBe(en[code]);
-    expect(couponRefusalText(translate(sv), refusal, kr)).toBe(sv[code]);
     expect(en[code]).toBeTruthy();
-    expect(sv[code]).toBeTruthy();
-    expect(sv[code]).not.toBe(en[code]);
   });
 
   it('says the minimum amount when the database gives it', () => {

@@ -105,10 +105,10 @@ describe('error codes from the edge functions', () => {
     }
   });
 
-  it.each(['src/i18n/locales/en', 'language-packs/sv/locales'])('every translation exists in %s', (dir) => {
+  it('every code has a text in English', () => {
     for (const [code, key] of Object.entries(FUNCTION_ERROR_KEYS)) {
       const [ns, path] = key.split(':');
-      const texts = JSON.parse(readFileSync(join(ROOT, dir, `${ns}.json`), 'utf8')) as unknown;
+      const texts = JSON.parse(readFileSync(join(ROOT, 'src/i18n/locales/en', `${ns}.json`), 'utf8')) as unknown;
       const found = path.split('.').reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], texts);
       expect(typeof found, `${code} → ${key}`).toBe('string');
     }

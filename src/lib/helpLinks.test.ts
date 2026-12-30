@@ -1,10 +1,17 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
   HELP_TOPICS, TAB_HELP, buildSupportMailto, helpLang, helpTopicForTab, helpTopicUrl, helpUrl,
   type SupportMailLabels,
 } from './helpLinks';
+
+vi.mock('@/i18n/installedLanguages.generated', () => ({
+  PACK_LANGUAGES: [
+    { code: 'sv', name: 'Svenska', locale: 'sv-SE', help: true },
+    { code: 'es', name: 'Español', locale: 'es-ES', help: true, missingHelp: ['discord'] },
+  ],
+}));
 
 const labels: SupportMailLabels = {
   subject: 'Supportärende', intro: 'Beskriv', site: 'Sajt', tab: 'Flik', browser: 'Webbläsare', language: 'Språk',
@@ -14,12 +21,8 @@ describe('the registry', () => {
   it('every tab points to a known topic', () => {
     for (const topic of Object.values(TAB_HELP)) expect(HELP_TOPICS).toContain(topic);
   });
-  it('every topic has a text in both Swedish and English', () => {
-    for (const topic of HELP_TOPICS) {
-      for (const lang of ['sv', 'en']) {
-        expect(existsSync(resolve(__dirname, lang === 'en' ? `../../docs/help/en/${topic}.md` : `../../language-packs/${lang}/help/${topic}.md`)), `${lang}/${topic}`).toBe(true);
-      }
-    }
+  it('every topic has a text in English', () => {
+    for (const topic of HELP_TOPICS) expect(existsSync(resolve(__dirname, `../../docs/help/en/${topic}.md`)), topic).toBe(true);
   });
   it('unknown tab gives no topic, also prototype names', () => {
     expect(helpTopicForTab('omdomen')).toBeNull();
@@ -43,6 +46,10 @@ describe('helpUrl', () => {
   it('unknown language gives English and a trailing slash is removed', () => {
     expect(helpLang('sv-SE')).toBe('sv');
     expect(helpLang('xx')).toBe('en');
+  });
+  it('a page the pack lacks is linked in English', () => {
+    expect(helpTopicUrl('discord', 'es', base)).toBe('https://help.example.com/en/discord');
+    expect(helpTopicUrl('create-course', 'es', base)).toBe('https://help.example.com/es/create-course');
     expect(helpUrl('kurser', 'xx', `${base}//`)).toBe('https://help.example.com/en/create-course');
   });
   it('missing base ⇒ null', () => {

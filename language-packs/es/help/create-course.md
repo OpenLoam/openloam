@@ -14,6 +14,7 @@ Consejos:
 - Marca **vista previa** en una lección para que cualquier persona, incluso sin iniciar sesión, pueda abrirla desde la página del curso. Es una buena forma de mostrar cómo es el curso.
 - Usa **Duplicar** en un curso, un módulo o una lección para copiarlo como punto de partida. Un curso copiado no está publicado. Un módulo o una lección que copies queda justo después del original y se ve enseguida si el curso está publicado. Las horas de los webinarios, los enlaces en directo y los canales de Discord no se copian, y el correo de recordatorio de un módulo copiado empieza desactivado. La copia usa los mismos archivos de imagen y adjuntos que el original, así que no elimines esos archivos de la biblioteca multimedia mientras uno de los dos los necesite.
 - Los vídeos de pago deberían venir de un servicio que pueda limitar la reproducción a tu propio dominio. YouTube solo es adecuado para material abierto.
+- **Los archivos adjuntos no están protegidos.** Solo quien puede abrir la lección los ve allí, pero cualquiera que reciba el enlace a un archivo puede abrirlo sin iniciar sesión, por ejemplo si un participante lo comparte. No adjuntes archivos que solo deban estar disponibles tras una compra.
 
 Relacionado: «Grupos y apertura gradual», «Retirar participantes», «Exportar e importar un curso».
 

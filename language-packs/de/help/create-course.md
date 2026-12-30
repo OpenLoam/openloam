@@ -14,6 +14,7 @@ Tipps:
 - Setze bei einer Lektion das Häkchen bei **Vorschau**, damit alle, auch nicht eingeloggte Besucher, sie von der Kursseite aus öffnen können. So zeigst du gut, wie der Kurs ist.
 - Mit **Duplizieren** kopierst du einen Kurs, ein Modul oder eine Lektion als Ausgangspunkt. Ein kopierter Kurs ist unveröffentlicht. Ein kopiertes Modul oder eine kopierte Lektion steht direkt nach dem Original und ist sofort sichtbar, wenn der Kurs veröffentlicht ist. Webinarzeiten, Live-Links und Discord-Kanäle werden nicht kopiert, und die Erinnerungs-E-Mail eines kopierten Moduls ist zunächst ausgeschaltet. Die Kopie verwendet dieselben Bilder und Anhänge wie das Original. Lösche diese Dateien also nicht aus der Mediathek, solange eines von beiden sie braucht.
 - Kostenpflichtige Videos sollten von einem Dienst kommen, der die Wiedergabe auf deine Domain beschränken kann. YouTube eignet sich nur für frei zugängliches Material.
+- **Anhänge sind nicht geschützt.** Nur wer die Lektion öffnen kann, sieht sie dort. Wer aber den Link zu einer Datei bekommt, kann sie ohne Anmeldung öffnen, zum Beispiel wenn jemand aus dem Kurs ihn teilt. Hänge keine Dateien an, die nur nach einem Kauf zugänglich sein dürfen.
 
 Siehe auch: „Durchgänge und Freischaltung“, „Teilnehmende entfernen“, „Einen Kurs exportieren und importieren“.
 

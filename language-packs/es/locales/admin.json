@@ -479,6 +479,7 @@
     "recording": "Vídeo grabado (opcional, añádelo después del webinario)",
     "attachments": "Archivos adjuntos (PDF, Excel, etc.)",
     "addFile": "Añadir archivo",
+    "attachmentsPublic": "Cualquiera que tenga el enlace a un archivo puede abrirlo sin iniciar sesión.",
     "noAttachments": "No hay archivos adjuntos. Los archivos se muestran a los participantes debajo del contenido de la lección.",
     "previewLabel": "Vista previa (visible antes de inscribirse)",
     "previewHint": "Cualquier persona, también sin iniciar sesión, puede abrir la lección desde la página del curso si el curso está publicado.",

@@ -479,6 +479,7 @@
     "recording": "Vidéo enregistrée (facultatif, à ajouter après le webinaire)",
     "attachments": "Pièces jointes (PDF, Excel, etc.)",
     "addFile": "Ajouter un fichier",
+    "attachmentsPublic": "Toute personne ayant le lien d’un fichier peut l’ouvrir sans se connecter.",
     "noAttachments": "Aucune pièce jointe. Les fichiers sont proposés aux participants sous le contenu de la leçon.",
     "previewLabel": "Aperçu (visible avant l’inscription)",
     "previewHint": "Tout le monde — y compris les visiteurs non connectés — peut ouvrir la leçon depuis la page du cours si le cours est publié.",

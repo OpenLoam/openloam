@@ -14,6 +14,7 @@ Tips:
 - Kryssa i **gratis förhandsvisning** på en lektion så kan alla, även den som inte är inloggad, öppna den från kurssidan. Ett bra sätt att visa hur kursen känns.
 - Använd **Duplicera** på en kurs, modul eller lektion för att kopiera den som utgångspunkt. En kopierad kurs är opublicerad. En kopierad modul eller lektion hamnar direkt efter originalet och syns genast om kursen är publicerad. Webbinarietider, livelänkar och Discord-kanaler kopieras inte, och påminnelsemejlet är avstängt från början i en kopierad modul. Kopian använder samma bild- och bilagefiler som originalet, så ta inte bort filerna ur mediebiblioteket så länge någon av dem behöver dem.
 - Betald video bör ligga hos en tjänst som kan begränsa uppspelningen till din egen domän. YouTube passar bara för öppet material.
+- **Bilagor är inte låsta.** Bara den som kan öppna lektionen ser dem där, men alla som får länken till en fil kan öppna den utan att logga in, till exempel om en deltagare delar den. Bifoga inte filer som bara får vara tillgängliga för den som har köpt.
 
 Se även: "Omgångar och drip", "Ta bort deltagare", "Exportera och importera kurs".
 

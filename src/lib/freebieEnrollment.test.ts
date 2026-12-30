@@ -7,7 +7,6 @@ import {
   isSeatMissing,
   parseFreebieEnrollmentStatus,
 } from './freebieEnrollment';
-import sv from '../../language-packs/sv/locales/kampanj.json';
 import en from '@/i18n/locales/en/kampanj.json';
 
 const root = resolve(__dirname, '../..');
@@ -43,12 +42,8 @@ describe('freebieEnrollment', () => {
     expect(inCheck).toEqual([...FREEBIE_ENROLLMENT_STATUSES].sort());
   });
 
-  it('has admin labels and public text in both languages', () => {
-    for (const locale of [sv, en]) {
-      for (const status of FREEBIE_ENROLLMENT_STATUSES) {
-        expect(locale.admin.freebieIssues.reasons[status]).toBeTruthy();
-      }
-    }
+  it('has admin labels', () => {
+    for (const status of FREEBIE_ENROLLMENT_STATUSES) expect(en.admin.freebieIssues.reasons[status]).toBeTruthy();
     expect(SEAT_MISSING_STATUSES.every(s => FREEBIE_ENROLLMENT_STATUSES.includes(s))).toBe(true);
   });
 });

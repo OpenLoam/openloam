@@ -80,9 +80,21 @@ Before writing a migration, read the section "Database security — rules" in
 
 ### Translations
 
-The admin UI is bilingual. Add every new user-facing text as an i18n key in
-**both** Swedish and English (`language-packs/sv/` and `src/i18n/locales/en/`).
-Do not hard-code strings.
+The whole interface, including the admin area, can be translated. English is
+built in, and every other language is a language pack.
+Do not hard-code strings: add every new text in the interface or in an email as
+an i18n key.
+
+- **Only English is required**, in `src/i18n/locales/en/`.
+- **Other languages are optional.** Add them if you know them. A text that is
+  missing from a pack is shown in English, and the packs are updated before a
+  release.
+- **The built-in legal texts** (privacy policy, terms, accessibility statement) are
+  the exception: they are kept in both English and Swedish.
+- **Texts in emails** go in `supabase/functions/_shared/emailTexts.en.json`. Run
+  `npm run lang:generate` afterwards and commit the generated files.
+
+To add or improve a language, see [language-packs/README.md](language-packs/README.md).
 
 ## Developer Certificate of Origin (DCO)
 

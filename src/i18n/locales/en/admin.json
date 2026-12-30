@@ -446,6 +446,7 @@
     "recording": "Recorded video (optional, add after the webinar)",
     "attachments": "Attachments (PDF, Excel, etc.)",
     "addFile": "Add file",
+    "attachmentsPublic": "Anyone who has the link to a file can open it without logging in.",
     "noAttachments": "No attachments. Files are shown to participants below the lesson content.",
     "previewLabel": "Preview (visible before enrolling)",
     "previewHint": "Everyone — including signed-out visitors — can open the lesson from the course page if the course is published.",

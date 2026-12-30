@@ -9,6 +9,15 @@ What counts as a breaking change for this project is described in
 
 ## [Unreleased]
 
+### Added
+- The lesson editors and the help page say that anyone who has the link to an
+  attached file can open it.
+
+### Changed
+- A change only needs its texts in English. The language packs are completed
+  before a release, and `npm run lang:check -- --complete` lists what is missing.
+- A help page that a language pack lacks opens in English.
+
 ## [0.1.0] - 2026-12-30
 
 First public release. The list summarises what the platform can do at this

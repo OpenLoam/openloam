@@ -446,6 +446,7 @@
     "recording": "Inspelad video (valfri, lägg till efter webbinariet)",
     "attachments": "Bilagor (PDF, Excel, etc.)",
     "addFile": "Lägg till fil",
+    "attachmentsPublic": "Alla som har länken till en fil kan öppna den utan att logga in.",
     "noAttachments": "Inga bilagor. Filerna syns för deltagarna under lektionens innehåll.",
     "previewLabel": "Förhandsvisning (synlig före anmälan)",
     "previewHint": "Alla — även utloggade besökare — kan öppna lektionen från kurssidan om kursen är publicerad.",

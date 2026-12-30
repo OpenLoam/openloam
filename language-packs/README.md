@@ -33,7 +33,8 @@ Courses, pages and other content written in it stay in the database.
 5. Plurals: use the forms your language needs (`_one`, `_few`, `_many`, `_other`).
 6. Run `npm run lang:check <code>`. It lists errors and how much is translated.
 
-A pack does not have to be complete: a missing text is shown in English.
+A pack does not have to be complete: a missing text or help page is shown in English.
+`npm run lang:check -- <code> --complete` lists everything that is missing.
 
 ## What packs do not cover
 

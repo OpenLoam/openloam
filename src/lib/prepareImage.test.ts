@@ -1,5 +1,4 @@
 import { describe, expect, it, vi } from 'vitest';
-import sv from '../../language-packs/sv/locales/admin.json';
 import en from '@/i18n/locales/en/admin.json';
 import { makeJpeg, makePng, makeWebp } from './__fixtures__/images';
 import {
@@ -290,11 +289,9 @@ describe('isHeicFile / imageUploadErrorKey', () => {
     expect(imageUploadErrorKey(new Error('x'), { name: 'a.heic' })).toBe('media.metadataFailed');
   });
 
-  it('the keys exist in sv and en (with line breaks in the HEIC text)', () => {
-    for (const lng of [sv, en]) {
-      const media = (lng as { media: Record<string, string> }).media;
-      expect(media.metadataUnsupportedHeic).toContain('\n');
-      expect(media.metadataUnsupported).toBeTruthy();
-    }
+  it('the keys exist (with line breaks in the HEIC text)', () => {
+    const media = (en as { media: Record<string, string> }).media;
+    expect(media.metadataUnsupportedHeic).toContain('\n');
+    expect(media.metadataUnsupported).toBeTruthy();
   });
 });

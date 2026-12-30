@@ -114,11 +114,9 @@ describe('emailHistory search and sources', () => {
     };
     walk(root);
     expect(used.size).toBeGreaterThan(0);
-    const sv = JSON.parse(readFileSync(join(__dirname, '../../language-packs/sv/locales/admin.json'), 'utf8')).email.recipientTypes;
     const en = JSON.parse(readFileSync(join(__dirname, '../i18n/locales/en/admin.json'), 'utf8')).email.recipientTypes;
     for (const v of used) {
       expect(RECIPIENT_TYPES as readonly string[]).toContain(v);
-      expect(sv[v]).toBeTruthy();
       expect(en[v]).toBeTruthy();
     }
   });

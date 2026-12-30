@@ -96,12 +96,16 @@ export function readEnglish(root) {
   return { locales, legal, email: readJson(join(root, EN_EMAIL)), help };
 }
 
-/** Checks a pack folder. `errors` stop an installation; `completeness` is a whole percentage (rounded down). */
+/**
+ * Checks a pack folder. `errors` stop an installation; `completeness` is a whole percentage of the texts (rounded
+ * down). `missing` lists the texts and help pages that are shown in English instead.
+ */
 export function checkPack(dir, english) {
   const errors = [];
   let translated = 0;
   let total = 0;
   const files = [];
+  const ownKeys = new Map();
   const walk = (rel) => {
     for (const name of readdirSync(join(dir, rel)).sort()) {
       if (name === '.DS_Store') continue;
@@ -126,6 +130,7 @@ export function checkPack(dir, english) {
     const r = compareTexts(data, source, path);
     errors.push(...r.errors);
     translated += r.translated;
+    ownKeys.set(path, new Set(flatten(data).keys()));
   };
 
   // Not part of the completeness: a pack need not have them. One that does has every text and every value in it,
@@ -160,8 +165,15 @@ export function checkPack(dir, english) {
       if (!english.help.includes(basename(path))) errors.push(`${path}: there is no English help page with this name`);
     } else errors.push(`${path}: unexpected file`);
   }
-  for (const source of [...Object.values(english.locales), english.email]) total += flatten(source).size;
-  return { meta, errors, completeness: total ? Math.floor((translated / total) * 100) : 0 };
+  const missing = [];
+  const sources = [...Object.entries(english.locales).map(([ns, source]) => [`locales/${ns}.json`, source]), ['email.json', english.email]];
+  for (const [path, source] of sources) {
+    const keys = [...flatten(source).keys()];
+    total += keys.length;
+    for (const key of keys) if (!ownKeys.get(path)?.has(key)) missing.push(`${path}: ${key}`);
+  }
+  for (const page of english.help) if (!files.includes(`help/${page}`)) missing.push(`help/${page}`);
+  return { meta, errors, missing, completeness: total ? Math.floor((translated / total) * 100) : 0 };
 }
 
 export function checkMeta(meta) {
@@ -219,7 +231,12 @@ export function generate(root, codes) {
   const english = readEnglish(root);
   const packs = codes.map((code) => ({ code, dir: join(root, PACKS_DIR, code), meta: requirePack(root, code, english).meta }));
   const namespaces = (p) => (existsSync(join(p.dir, 'locales')) ? readdirSync(join(p.dir, 'locales')).filter((f) => f.endsWith('.json')).map((f) => basename(f, '.json')).sort() : []);
-  const hasHelp = (p) => existsSync(join(p.dir, 'help')) && readdirSync(join(p.dir, 'help')).some((f) => f.endsWith('.md'));
+  const helpPages = (p) => (existsSync(join(p.dir, 'help')) ? readdirSync(join(p.dir, 'help')).filter((f) => f.endsWith('.md')) : []);
+  const helpFields = (p) => {
+    const own = helpPages(p);
+    const missingHelp = own.length ? english.help.filter((f) => !own.includes(f)).map((f) => basename(f, '.md')).sort() : [];
+    return { help: own.length > 0, ...(missingHelp.length ? { missingHelp } : {}) };
+  };
 
   const languages = `${HEADER}
 export interface PackLanguage {
@@ -228,10 +245,12 @@ export interface PackLanguage {
   locale: string;
   /** The pack has help pages for admins. */
   help: boolean;
+  /** Help pages the pack lacks: admin links to the English ones. */
+  missingHelp?: readonly string[];
 }
 
 export const PACK_LANGUAGES: readonly PackLanguage[] = [
-${packs.map((p) => `  ${JSON.stringify({ code: p.code, name: p.meta.name, locale: p.meta.locale, help: hasHelp(p) })},\n`).join('')}];
+${packs.map((p) => `  ${JSON.stringify({ code: p.code, name: p.meta.name, locale: p.meta.locale, ...helpFields(p) })},\n`).join('')}];
 `;
 
   // The admin texts are as large as all other texts together, so they get a file of their own that is

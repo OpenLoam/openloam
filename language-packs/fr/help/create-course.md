@@ -14,6 +14,7 @@ Conseils :
 - Cochez **Aperçu** sur une leçon pour que tout le monde, même les personnes non connectées, puisse l’ouvrir depuis la page du cours. C’est un bon moyen de montrer à quoi ressemble le cours.
 - Utilisez **Dupliquer** sur un cours, un module ou une leçon pour le copier comme point de départ. Un cours copié n’est pas publié. Un module ou une leçon copiés se placent juste après l’original et sont visibles immédiatement si le cours est publié. Les horaires des webinaires, les liens en direct et les canaux Discord ne sont pas copiés, et l’e-mail de rappel d’un module copié est désactivé au départ. La copie utilise les mêmes fichiers d’images et de pièces jointes que l’original : ne supprimez donc pas ces fichiers de la médiathèque tant que l’un des deux en a besoin.
 - Les vidéos payantes devraient venir d’un service qui peut limiter la lecture à votre propre domaine. YouTube ne convient qu’au contenu ouvert à tous.
+- **Les pièces jointes ne sont pas protégées.** Seules les personnes qui peuvent ouvrir la leçon les y voient, mais toute personne qui reçoit le lien d’un fichier peut l’ouvrir sans se connecter, par exemple si un participant le partage. Ne joignez pas de fichiers qui doivent rester réservés aux acheteurs.
 
 Voir aussi : « Sessions et ouverture progressive », « Retirer des participants », « Exporter et importer un cours ».
 

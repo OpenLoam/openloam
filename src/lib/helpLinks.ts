@@ -51,10 +51,10 @@ export function helpTopicForTab(tab: string): HelpTopic | null {
   return Object.prototype.hasOwnProperty.call(TAB_HELP, tab) ? TAB_HELP[tab] : null;
 }
 
-/** The help page's language: the user's, if its pack is installed and has help pages, otherwise English. */
-export function helpLang(language: string): string {
+/** The help page's language: the user's, if its pack is installed and has the page, otherwise English. */
+export function helpLang(language: string, topic?: HelpTopic): string {
   const code = language.toLowerCase().split(/[-_]/)[0];
-  return PACK_LANGUAGES.some((l) => l.code === code && l.help) ? code : 'en';
+  return PACK_LANGUAGES.some((l) => l.code === code && l.help && !(topic && l.missingHelp?.includes(topic))) ? code : 'en';
 }
 
 /**
@@ -69,7 +69,7 @@ export function helpTopicUrl(
   const safe = sanitizeHref(baseUrl);
   if (!safe || !safe.external) return null;
   const base = safe.href.replace(/\/+$/, '');
-  return `${base}/${helpLang(language)}/${topic}`;
+  return `${base}/${helpLang(language, topic)}/${topic}`;
 }
 
 /** The help page for an admin tab, or `null` (no "?") for a tab without one. */

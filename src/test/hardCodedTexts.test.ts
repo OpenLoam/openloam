@@ -5,7 +5,7 @@ import { findHardCodedTexts } from './hardCodedTexts';
 
 /**
  * Texts belong in the translation files, or a new language gets the wrong ones.
- * A finding here ⇒ move the text to `src/i18n/locales/en/` and `language-packs/sv/locales/`, and read it
+ * A finding here ⇒ move the text to `src/i18n/locales/en/` (and to the packs you can translate), and read it
  * with `t('…')` (text that follows the content's language and not the reader's: `contentTexts`).
  */
 const SRC = resolve(__dirname, '..');
