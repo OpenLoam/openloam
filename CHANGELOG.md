@@ -18,6 +18,9 @@ What counts as a breaking change for this project is described in
   before a release, and `npm run lang:check -- --complete` lists what is missing.
 - A help page that a language pack lacks opens in English.
 
+### Fixed
+- The logo no longer shows in a larger size for a moment when changing page.
+
 ## [0.1.0] - 2026-12-30
 
 First public release. The list summarises what the platform can do at this
