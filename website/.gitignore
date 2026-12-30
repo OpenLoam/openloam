@@ -1,0 +1,12 @@
+node_modules
+dist
+.astro
+# Written from the repository's own documents by scripts/pages.mjs
+src/content/docs/help
+src/content/docs/*/help
+src/content/docs/self-hosting.md
+src/content/docs/releasing.md
+src/content/docs/changelog.md
+src/generated.json
+src/assets/generated
+public/favicon.svg

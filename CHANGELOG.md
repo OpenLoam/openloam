@@ -10,6 +10,9 @@ What counts as a breaking change for this project is described in
 ## [Unreleased]
 
 ### Added
+- The source of the project site, in `website/`. The help pages will be at
+  `https://openloam.org/help` once the site is open; that is the value for
+  `VITE_HELP_BASE_URL`.
 - The lesson editors and the help page say that anyone who has the link to an
   attached file can open it.
 - `npm run setup -- --lang <code>` installs a site in one language only.

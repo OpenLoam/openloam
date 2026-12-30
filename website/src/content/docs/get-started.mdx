@@ -1,0 +1,54 @@
+---
+title: Get started
+description: Try OpenLoam on your own computer, or install it for real.
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+import { version } from '../../generated.json';
+
+{version ? <p>The latest version is <strong>{version}</strong>. See <a href="/changelog/">what has changed</a>, or download it from <a href="https://github.com/OpenLoam/openloam/releases">GitHub Releases</a>.</p> : null}
+
+## Install it for real
+
+One installation is one site. You need:
+
+- a [Supabase](https://supabase.com) project, for the database, sign-in and files
+- a [Vercel](https://vercel.com) project, for the site itself. The free Hobby plan is not for commercial use
+- a domain name
+- Node.js and the Supabase CLI on your computer
+
+Email, payments, Discord and spam protection are optional and can be added later.
+
+**Follow the [self-hosting guide](/self-hosting/) step by step.** There is also a setup script that does most of the steps in one command. It is [experimental](/self-hosting/#quick-install-with-the-setup-script-experimental), so keep the guide at hand.
+
+## Try it on your own computer
+
+You need Node.js 22.12 or later, the [Supabase CLI](https://supabase.com/docs/guides/local-development) and Docker.
+
+```bash
+git clone https://github.com/OpenLoam/openloam.git
+cd openloam
+npm ci
+supabase start
+cp .env.example .env
+```
+
+Open `.env` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to the values that `supabase start` printed. Then start the site:
+
+```bash
+npm run dev
+```
+
+Create an account on the site, and make it an admin:
+
+```bash
+bash scripts/make-admin.sh you@example.com
+```
+
+## Next
+
+<CardGrid>
+  <LinkCard title="Create a course" href="/help/create-course/" description="Modules, lessons, price and publishing." />
+  <LinkCard title="Design and menu" href="/help/design-and-menu/" description="Colours, fonts, header and menu." />
+  <LinkCard title="Get help" href="/support/" description="Where to ask, and how to report a bug." />
+</CardGrid>
