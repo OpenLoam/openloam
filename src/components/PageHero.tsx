@@ -1,3 +1,4 @@
+import { MotionWords } from '@/components/MotionWords';
 import { route } from '@/lib/routes';
 import React from 'react';
 import { EmbedGate } from '@/components/EmbedGate';
@@ -168,7 +169,7 @@ export function HeroBand({
       )}
       {(title || titleLine2) && (
         <Heading className={titleClass}>
-          {title}
+          {title && <MotionWords text={title} />}
           {titleLine2?.trim() && <>{title && <br />}<span className="text-[color:var(--hf-muted)]">{titleLine2}</span></>}
         </Heading>
       )}

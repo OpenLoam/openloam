@@ -6,6 +6,7 @@ Open **Design** in the admin. It has two sub-tabs: **Theme** and **Menu**.
 
 - **Presets** fill in the whole form with a ready-made look. The preset in use is marked, and the mark disappears as soon as you change something yourself.
 - **Colors, typography, shape and layout** control the look of the whole site, including buttons. Button roundness applies to all buttons, in the admin too.
+- **Motion** decides how much the public pages move: **None** (as standard), **Calm** or **Lively**. Sections appear as visitors scroll, and cards react when pointed at. Use **Play it in the preview** to see the difference. Visitors who have asked their device for less motion never see it, and the admin and the participants' pages stay still.
 - **Header** lets you choose its style (light, muted, dark, accent or transparent), its layout and how the current page is marked in the menu. A transparent header sits on top of the hero image at the top of the page and turns solid when you scroll.
 - There is a preview. Nothing changes for visitors until you save.
 

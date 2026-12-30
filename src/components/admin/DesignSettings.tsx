@@ -9,9 +9,9 @@ import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { Loader2, RotateCcw, Palette, Check } from 'lucide-react';
+import { Loader2, Play, RotateCcw, Palette, Check } from 'lucide-react';
 import {
-  DEFAULT_TOKENS, parseDesignTokens, publicThemeVars, sanitizeHeroSolidColor,
+  DEFAULT_TOKENS, MOTION_LEVELS, parseDesignTokens, publicThemeVars, sanitizeHeroSolidColor,
   type DesignTokens,
 } from '@/lib/designTokens';
 import { loadFont } from '@/lib/fonts';
@@ -126,6 +126,8 @@ export function DesignSettings() {
   const sectionStyle = resolveSectionStyle(undefined, form);
   const sectionPreview = sectionPresentation(sectionStyle);
   const previewVars = useMemo(() => cssVarsToStyle(publicThemeVars(form)), [form]);
+  /** Times the motion has been played in the preview. 0 ⇒ it stands still. */
+  const [motionPlay, setMotionPlay] = useState(0);
   const surface = form.colors.surface === 'dark' ? 'dark' : undefined;
   const dirty = useMemo(() => !sameJson(form, saved), [form, saved]);
   useUnsavedGuard(dirty);
@@ -158,8 +160,8 @@ export function DesignSettings() {
 
   const handleReset = () => {
     applyPreset(DEFAULT_TOKENS);
-    // A preset leaves the block defaults alone; a full reset does not.
-    setForm((f) => ({ ...f, sectionDefaults: undefined, blockDefaults: undefined }));
+    // A preset leaves the block defaults and the motion alone; a full reset does not.
+    setForm((f) => ({ ...f, sectionDefaults: undefined, blockDefaults: undefined, motion: undefined }));
   };
 
   // The menu is saved separately (admin_settings.navigation) and has no theme preview.
@@ -343,6 +345,18 @@ export function DesignSettings() {
               </div>
             </Section>
 
+            {/* Motion. No built-in preset sets it, so the chosen preset stays marked. */}
+            <Section title={t('design.motion.title')} desc={t('design.motion.desc')}>
+              <Label id="design-motion" className="sr-only">{t('design.motion.title')}</Label>
+              <SegRadio labelledBy="design-motion" value={form.motion ?? 'none'} options={translatedOpts(t, ['none', ...MOTION_LEVELS] as const, 'design.motion.levels')}
+                onChange={(v) => { setForm((f) => ({ ...f, motion: v === 'none' ? undefined : v })); setMotionPlay((n) => n + 1); }} />
+              {form.motion && (
+                <Button type="button" variant="outline" size="sm" onClick={() => setMotionPlay((n) => n + 1)}>
+                  <Play className="w-3.5 h-3.5 mr-2" aria-hidden="true" />{t('design.motion.replay')}
+                </Button>
+              )}
+            </Section>
+
             {/* Central defaults for blocks. No preset sets them, so the chosen preset stays marked. */}
             <Section title={t('design.blockDefaults.title')} desc={t('design.blockDefaults.desc')}>
               <BlockDefaultsSettings
@@ -376,7 +390,7 @@ export function DesignSettings() {
 
       {/* ── Live preview + save ────────────────────── */}
       <div className="lg:sticky lg:top-4 space-y-3">
-        <div className="rounded-xl border border-border overflow-hidden text-foreground" style={previewVars} data-surface={surface}>
+        <div className="rounded-xl border border-border overflow-hidden text-foreground" style={previewVars} data-surface={surface} data-motion={motionPlay ? form.motion : undefined}>
           <div className="text-[10px] uppercase tracking-widest text-muted-foreground px-3 py-1.5 bg-muted/50 border-b border-border flex items-center gap-1.5">
             <Palette className="w-3 h-3" /> {t('common.preview')}
           </div>
@@ -430,8 +444,8 @@ export function DesignSettings() {
             <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 'var(--heading-weight)' }} className="text-sm">{t('design.blockDefaults.previewTitle')}</div>
             <div style={{ fontFamily: 'var(--font-body)' }}>{t('design.blockDefaults.previewText')}</div>
           </div>
-          {/* Light area with card */}
-          <div className="p-4" style={{ background: 'hsl(var(--background))', fontSize: 'var(--base-font-size)' }}>
+          {/* Light area with card. A new key draws it again, which replays the motion. */}
+          <div key={motionPlay} data-reveal={motionPlay ? 'in' : undefined} className="p-4" style={{ background: 'hsl(var(--background))', fontSize: 'var(--base-font-size)' }}>
             <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 'var(--heading-weight)', color: 'hsl(var(--foreground))' }} className="text-base mb-2">{t('design.previewNav.courses')}</div>
             <div className="p-3 card-shadow" style={{ background: 'hsl(var(--card))', borderRadius: 'var(--radius)', color: 'hsl(var(--card-foreground))' }}>
               <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 'var(--heading-weight)' }} className="text-sm">{t('design.previewSample.cardTitle')}</div>

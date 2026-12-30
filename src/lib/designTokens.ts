@@ -67,6 +67,10 @@ export const DEFAULT_PAGE_HERO_SHOW: Record<PageId, boolean> = {
 
 const HERO_STYLES = ['solid', 'gradient', 'image', 'contours', 'horizon'] as const;
 
+/** How much the public pages move. */
+export const MOTION_LEVELS = ['calm', 'lively'] as const;
+export type MotionLevel = (typeof MOTION_LEVELS)[number];
+
 export type DesignTokens = {
   v: 1;
   preset?: string;
@@ -109,6 +113,8 @@ export type DesignTokens = {
     /** Omitted ⇒ 'plain'. */
     linkStyle?: HeaderLinkStyle;
   };
+  /** Omitted ⇒ none: the pages stand still. */
+  motion?: MotionLevel;
   /** Per-page hero overrides. Omitted page ⇒ inherits the standard hero entirely. */
   pageHeroes?: Partial<Record<PageId, PageHero>>;
   /**
@@ -640,6 +646,7 @@ function coerce(raw: Partial<DesignTokens> | null | undefined): DesignTokens {
       };
     })(),
     ...(pageHeroes ? { pageHeroes } : {}),
+    ...(oneOfOrUndef(r.motion, MOTION_LEVELS) ? { motion: oneOfOrUndef(r.motion, MOTION_LEVELS) } : {}),
     ...(r.autoContrast === true ? { autoContrast: true } : {}),
     ...(sectionDefaults ? { sectionDefaults } : {}),
     ...(blockDefaults ? { blockDefaults } : {}),

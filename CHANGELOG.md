@@ -13,6 +13,8 @@ What counts as a breaking change for this project is described in
 - The lesson editors and the help page say that anyone who has the link to an
   attached file can open it.
 - `npm run setup -- --lang <code>` installs a site in one language only.
+- Motion under Admin → Design → Theme: None, Calm or Lively. Sites stand still, as
+  before, until a level is chosen.
 - The setup script can set up Discord: it asks for the keys, saves them where they
   are needed and prints the link that invites the bot.
 - The name of the tax can be written in every language the site offers, not only

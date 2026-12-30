@@ -1,3 +1,4 @@
+import { MotionWords } from '@/components/MotionWords';
 import { Link } from 'react-router-dom';
 import { EmbedGate } from '@/components/EmbedGate';
 import { Helmet } from 'react-helmet-async';
@@ -238,7 +239,7 @@ function LegacyHome() {
                 </div>
               )}
               <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-                {tc('heroTagline1')}
+                <MotionWords text={tc('heroTagline1')} />
                 {heroLine2 && (<><br /><span className="text-[color:var(--hero-fg-muted)]">{heroLine2}</span></>)}
               </h1>
 

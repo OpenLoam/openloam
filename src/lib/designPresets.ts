@@ -1,3 +1,4 @@
+import { customPresetIdFromRef } from './customPresets';
 import { parseTriple } from './contrast';
 import { DEFAULT_TOKENS, darkSurfaceVars, type DesignTokens } from './designTokens';
 import { hslToHex } from './theme';
@@ -334,10 +335,13 @@ export function applyPresetTokens(current: DesignTokens, tokens: DesignTokens): 
   // A custom preset that has them brings them along.
   const sectionDefaults = tokens.sectionDefaults ?? current.sectionDefaults;
   const blockDefaults = tokens.blockDefaults ?? current.blockDefaults;
+  // A preset of the site's own was saved with a level, where none is a level too.
+  const motion = customPresetIdFromRef(tokens.preset) ? tokens.motion : tokens.motion ?? current.motion;
   return {
     ...tokens,
     pageHeroes: current.pageHeroes,
     ...(sectionDefaults ? { sectionDefaults } : {}),
     ...(blockDefaults ? { blockDefaults } : {}),
+    ...(motion ? { motion } : {}),
   };
 }

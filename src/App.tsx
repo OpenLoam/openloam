@@ -16,6 +16,7 @@ import { useEmbedGate } from "@/hooks/useEmbedGate";
 import { usePrintImages } from "@/hooks/usePrintImages";
 import { ThemeInjector } from "@/components/ThemeInjector";
 import { SurfaceScope } from "@/components/SurfaceScope";
+import { MotionScope } from "@/components/MotionScope";
 import { FaviconInjector } from "@/components/FaviconInjector";
 import { SiteLockGate } from "@/components/SiteLockGate";
 import { AddressGate } from "@/components/AddressGate";
@@ -44,6 +45,7 @@ const App = () => (
           <LanguageProvider>
             <ThemeInjector />
             <SurfaceScope />
+            <MotionScope />
             <FaviconInjector />
             <ScrollToTop />
             <RouteAnnouncer />
