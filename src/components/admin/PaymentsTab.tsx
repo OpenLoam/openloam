@@ -12,6 +12,7 @@ import { functionErrorText, readFunctionError } from '@/lib/functionError';
 import { useLanguage } from '@/hooks/useLanguage';
 import { localeFor } from '@/lib/formatDate';
 import { filterPaidInvoices, type PaidInvoiceRow } from '@/lib/invoiceAdmin';
+import { withEarlierEventNames } from '@/lib/earlierEventPurchases';
 import { fromInvoiceOrders, KIND_COLUMN } from '@/lib/invoiceOrdersDb';
 import type { Course } from '@/components/admin/types';
 import { PaymentSettingsSection } from '@/components/admin/PaymentSettingsSection';
@@ -90,7 +91,7 @@ export function PaymentsTab({ courses }: { courses: Course[] }) {
         }
         throw error;
       }
-      return (data ?? []) as PaymentRow[];
+      return withEarlierEventNames((data ?? []) as PaymentRow[]);
     },
   });
 

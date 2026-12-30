@@ -20,6 +20,8 @@ What counts as a breaking change for this project is described in
 
 ### Fixed
 - The logo no longer shows in a larger size for a moment when changing page.
+- A refunded payment for an event keeps the event's name in Admin → Payments
+  when the same date has been bought again.
 
 ## [0.1.0] - 2026-12-30
 
