@@ -12,6 +12,12 @@ interface SiteLogoProps {
 }
 
 /**
+ * The size of each logo that has loaded. Every page mounts its own header, and an image has no width until
+ * it has loaded again, so the header would first be measured as if the logo took up no room.
+ */
+const loadedSizes = new Map<string, { width: number; height: number }>();
+
+/**
  * The site's logo, or a neutral wordmark with the site name until admin has chosen a logo.
  * New installations ship without a logo file, so nothing personal is shown.
  * While the settings are loading an empty box of the same height is rendered, so a site
@@ -22,7 +28,20 @@ export function SiteLogo({ heightClass, textClass = 'text-xl', className = '', c
   const { siteName } = useSiteName();
   const settings = { ownerName: saved.ownerName, ...(content ?? { ...saved, siteName }) };
   if (settings.logoUrl) {
-    return <img src={settings.logoUrl} alt={settings.siteName || settings.ownerName} className={`${heightClass} w-auto ${className}`} />;
+    const { logoUrl } = settings;
+    return (
+      <img
+        src={logoUrl}
+        alt={settings.siteName || settings.ownerName}
+        className={`${heightClass} w-auto ${className}`}
+        // Only the proportions matter: the height comes from the class, and the browser reserves the width.
+        {...loadedSizes.get(logoUrl)}
+        onLoad={({ currentTarget: { naturalWidth: width, naturalHeight: height } }) => {
+          // An SVG without a size of its own can report 0.
+          if (width > 0 && height > 0) loadedSizes.set(logoUrl, { width, height });
+        }}
+      />
+    );
   }
   if (!settings.isLoaded) {
     return <span aria-hidden="true" className={`${heightClass} inline-block ${className}`} />;
