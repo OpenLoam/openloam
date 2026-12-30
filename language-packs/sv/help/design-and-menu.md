@@ -6,6 +6,7 @@
 
 - **Förval** fyller i hela formuläret med ett färdigt utseende. Förvalet som gäller är markerat, och markeringen försvinner så fort du ändrar något själv.
 - **Färger, typsnitt, form och layout** styr hela sajtens utseende, även knapparna. Knapparnas rundning gäller alla knappar, också i admin.
+- **Rörelse** bestämmer hur mycket de publika sidorna rör sig: **Ingen** (standard), **Lugn** eller **Livlig**. Sektionerna tonar fram när besökarna scrollar, och korten reagerar när man pekar på dem. Tryck på **Spela upp i förhandsgranskningen** för att se skillnaden. Den som har valt mindre rörelse på sin enhet ser den aldrig, och admin och deltagarnas sidor står stilla.
 - **Sidhuvud** låter dig välja stil (ljus, dämpad, mörk, accent eller genomskinlig), layout och hur den sida man står på markeras i menyn. Ett genomskinligt sidhuvud ligger över bilden överst på sidan och blir fast färgat när man scrollar.
 - Det finns en förhandsgranskning. Inget ändras för besökarna förrän du sparar.
 
@@ -17,7 +18,7 @@ Menyn visar valen i sidhuvudet i den ordning de står. Varje val pekar på en si
 
 Val som pekar på en modul du stängt av döljs automatiskt. Menyn har en egen sparknapp. Länkar måste börja med https:// eller vara en sökväg på din egen sajt.
 
-Dina egna sidor kan också väljas: välj typen **Sida**. Sidans titel blir etiketten, och besökarna får adressen på sitt eget språk. En sida som är märkt som utkast kan besökare inte öppna, men menyvalet visas ändå. Detsamma gäller en sida som du har raderat, så ta bort dess menyval också.
+Dina egna sidor kan också väljas: välj typen **Sida**. Sidans titel blir etiketten, och besökarna får adressen på sitt eget språk. Så länge en sida är ett utkast är dess menyval dolt för besökarna, och det kommer tillbaka när du publicerar sidan. Menyvalet för en sida som du har raderat döljs också, tills du tar bort det ur menyn.
 
 För en **Egen länk** och för menyns kontaktknapp kan du skriva en adress eller använda **Välj en sida** för att välja en sida, kurs, tjänst, ett blogginlägg eller en aktiv kampanj. De har en enda adress för alla besökare, på sajtens standardspråk. Du får en varning om besökare inte kan öppna sidan.
 

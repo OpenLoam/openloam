@@ -18,6 +18,15 @@ Tips:
 
 Se även: "Omgångar och drip", "Ta bort deltagare", "Exportera och importera kurs".
 
+## Undertexter till trailern
+
+En film med tal behöver undertexter, för den som inte hör och för den som ser filmen utan ljud.
+
+- **Trailern ligger på en videotjänst** (Bunny, Vimeo eller YouTube): lägg till undertexterna där.
+- **Trailern är en länk till en videofil:** ett fält för undertexter visas under länken. Välj en .vtt-fil (WebVTT) och dess språk, och spara kursen. Undertexterna är på från början, och besökarna kan stänga av dem i spelaren.
+
+Undertexterna sparas med kursen och följer med när du exporterar eller duplicerar den. Byter du länken till en annan film väljer du en undertextfil för den. Visas inte fältet för en videofil behöver sajtens databas uppdateras först.
+
 ## Ta bort en kurs
 
 En kurs som har köp eller fakturor kan inte tas bort, eftersom de är bokföringsunderlag som måste sparas. Det gäller även när köpet är återbetalt, fakturan är makulerad eller köparens konto är borttaget. Detsamma gäller tjänster och event med betalda anmälningar. Om någon har påbörjat en betalning som inte är klar kan du försöka igen nästa dag.

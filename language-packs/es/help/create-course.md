@@ -18,6 +18,15 @@ Consejos:
 
 Relacionado: «Grupos y apertura gradual», «Retirar participantes», «Exportar e importar un curso».
 
+## Subtítulos del tráiler
+
+Un vídeo en el que se habla necesita subtítulos, para quienes no pueden oírlo y para quienes lo ven sin sonido.
+
+- **El tráiler está en un servicio de vídeo** (Bunny, Vimeo o YouTube): añade allí los subtítulos.
+- **El tráiler es un enlace a un archivo de vídeo:** debajo del enlace aparece un campo para los subtítulos. Elige un archivo .vtt (WebVTT) y su idioma, y guarda el curso. Los subtítulos están activados desde el principio, y las visitas pueden desactivarlos en el reproductor.
+
+Los subtítulos se guardan con el curso y lo acompañan cuando lo exportas o lo duplicas. Si cambias el enlace a otro vídeo, elige un archivo de subtítulos para ese. Si el campo no aparece con un archivo de vídeo, primero hay que actualizar la base de datos del sitio.
+
 ## Eliminar un curso
 
 Un curso con compras o facturas no se puede eliminar, porque son registros contables que hay que conservar. También es así cuando la compra se ha reembolsado, la factura se ha cancelado o se ha eliminado la cuenta del comprador. Lo mismo vale para los servicios y para los eventos con inscripciones de pago. Si alguien ha empezado un pago que no está terminado, inténtalo de nuevo al día siguiente.
