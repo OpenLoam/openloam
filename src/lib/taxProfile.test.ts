@@ -65,6 +65,12 @@ describe('calculations', () => {
     expect(taxName(DEFAULT_TAX_PROFILE, 'sv')).toBe('moms');
     expect(taxName(DEFAULT_TAX_PROFILE, 'en')).toBe('VAT');
   });
+  it('a name in another language is kept and used, and one without a name gets the English one', () => {
+    const p = parseTaxProfile(JSON.stringify({ v: 1, name: { sv: 'moms', en: 'VAT', de: ' MwSt. ', fr: ' ', es: 5, 'x y': 'no', __proto__: 'no' } }));
+    expect(p.name).toEqual({ sv: 'moms', en: 'VAT', de: 'MwSt.' });
+    expect(parseTaxProfile(serializeTaxProfile(p))).toEqual(p);
+    expect([taxName(p, 'de'), taxName(p, 'fr'), taxName(p, 'sv')]).toEqual(['MwSt.', 'VAT', 'moms']);
+  });
 });
 
 describe('company price', () => {

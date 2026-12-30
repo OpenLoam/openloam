@@ -3001,8 +3001,6 @@
     "intro": "S’applique à toute l’installation : prix, paiement et affichage. Il n’y a pas de moteur fiscal ; les cas avancés (autoliquidation, taux différents selon les pays) ne sont pas pris en charge.",
     "country": "Pays du vendeur",
     "countryHint": "Code à deux lettres, p. ex. SE, DE, US.",
-    "nameSv": "Nom de la taxe (suédois)",
-    "nameEn": "Nom de la taxe (anglais)",
     "nameHint": "P. ex. TVA, moms, VAT ou sales tax.",
     "rate": "Taux normal (%)",
     "rateHint": "0-100. Un taux de 0 n’ajoute aucune taxe.",

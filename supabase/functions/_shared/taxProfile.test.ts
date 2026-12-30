@@ -1,7 +1,7 @@
 // Deno test: deno test --allow-env supabase/functions/_shared/taxProfile.test.ts
 import { assertEquals } from 'jsr:@std/assert@1';
 import {
-  DEFAULT_TAX_PROFILE, companyNetPriceCents, getTaxProfile, parseTaxProfile, serviceChargeCents, stripeCheckoutTax, stripeTaxBehavior, type SettingsReader,
+  DEFAULT_TAX_PROFILE, companyNetPriceCents, getTaxProfile, parseTaxProfile, serviceChargeCents, stripeCheckoutTax, stripeTaxBehavior, taxName, type SettingsReader,
 } from './taxProfile.ts';
 
 Deno.test('missing, broken or unknown version ⇒ Swedish default', () => {
@@ -136,4 +136,10 @@ Deno.test('blocked combination: tax applies + Stripe Tax off + excl. tax ⇒ Str
   assertEquals(parse({ pricesIncludeTax: true, useStripeTax: false }).useStripeTax, false);
   assertEquals(parse({ registered: false, pricesIncludeTax: false, useStripeTax: false }).useStripeTax, false);
   assertEquals(parse({ rate: 0, pricesIncludeTax: false, useStripeTax: false }).useStripeTax, false);
+});
+
+Deno.test('the tax name in the language, else the English one', () => {
+  const p = parseTaxProfile(JSON.stringify({ v: 1, name: { sv: 'moms', en: 'VAT', de: ' MwSt. ', fr: ' ' } }));
+  assertEquals(p.name, { sv: 'moms', en: 'VAT', de: 'MwSt.' });
+  assertEquals([taxName(p, 'de'), taxName(p, 'fr'), taxName(p, 'sv')], ['MwSt.', 'VAT', 'moms']);
 });

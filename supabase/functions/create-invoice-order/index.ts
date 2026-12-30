@@ -10,12 +10,12 @@ import { getSiteConfig } from '../_shared/config.ts';
 import { adminMailLang, EMAIL_TEXT, emailLang, fill } from '../_shared/emailI18n.ts';
 import { sendMail } from '../_shared/mail.ts';
 import { paymentsAllowed, paymentsDisabled } from '../_shared/payments.ts';
-import { getTaxProfile } from '../_shared/taxProfile.ts';
+import { getTaxProfile, taxName } from '../_shared/taxProfile.ts';
 import { serviceBasePriceCents, validateServiceCoupon } from '../_shared/servicePricing.ts';
 import {
   courseCompanyBasePriceCents, enrollmentBlocksInvoice, invoiceOrderErrorResponse, parsePurchaseType, validateCourseCoupon,
 } from '../_shared/coursePricing.ts';
-import { contentLang, siteUrlFor } from '../_shared/sitePaths.ts';
+import { siteUrlFor } from '../_shared/sitePaths.ts';
 import {
   adminInvoiceMailHtml, buyerInvoiceMailHtml, buyerInvoiceMailSubject, invoiceAmounts, validateInvoiceDetails,
 } from '../_shared/invoiceOrder.ts';
@@ -132,12 +132,13 @@ serve(async (req) => {
 
     // ── 6. Create the row (service_role; users can never create invoiced themselves) ──
     const amounts  = invoiceAmounts(netCents, taxProfile);
-    const taxName  = taxProfile.name.sv;
+    // Shown to the admin in the list of invoices. The buyer's email has the name in the buyer's language.
+    const taxLabel = taxName(taxProfile, adminMailLang());
     const common = {
       p_company_name: details.companyName, p_org_nr: details.orgNr, p_address: details.address,
       p_email: details.email, p_reference: details.reference || null, p_country: taxProfile.country,
       p_net_cents: amounts.netCents, p_tax_rate: amounts.taxRate, p_tax_cents: amounts.taxCents,
-      p_tax_name: taxName, p_coupon_code: appliedCode, p_discount_cents: discountCents,
+      p_tax_name: taxLabel, p_coupon_code: appliedCode, p_discount_cents: discountCents,
     };
 
     // Double-purchase check, capacity and insert happen atomically in the RPC (advisory lock per user + item).
@@ -241,7 +242,7 @@ serve(async (req) => {
     try {
       const cfg = await getSiteConfig();
       const mailInput = {
-        itemTitle, kind: isCourse ? 'course' as const : 'service' as const, buyerEmail: user.email ?? '', details, amounts, taxName,
+        itemTitle, kind: isCourse ? 'course' as const : 'service' as const, buyerEmail: user.email ?? '', details, amounts, taxName: taxLabel,
         currency, couponCode: appliedCode,
         ...(isCourse ? { accessUrl: `${cfg.siteUrl}/app/kurs/${courseSlug}` } : {}),
       };
@@ -252,7 +253,7 @@ serve(async (req) => {
           from: `${a.sender} <${cfg.senderEmail}>`,
           to: adminEmail,
           subject: fill(a.invoiceSubject, { title: itemTitle, who: details.companyName }),
-          html: adminInvoiceMailHtml({ ...mailInput, taxName: taxProfile.name[contentLang(adminMailLang())] || taxName }),
+          html: adminInvoiceMailHtml(mailInput),
         });
       }
       if (user.email) {
@@ -265,7 +266,7 @@ serve(async (req) => {
           to: user.email,
           subject: buyerInvoiceMailSubject(lang, itemTitle),
           html: buyerInvoiceMailHtml({
-            ...mailInput, siteName: cfg.siteName, lang, taxName: taxProfile.name[contentLang(lang)] || taxName,
+            ...mailInput, siteName: cfg.siteName, lang, taxName: taxName(taxProfile, lang),
             // The buyer's link in the buyer's language (the admin mail keeps the Swedish address)
             ...(isCourse ? { accessUrl: siteUrlFor(cfg.siteUrl, 'appCourse', lang, courseSlug) } : {}),
           }),

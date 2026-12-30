@@ -10,7 +10,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { TAX_PROFILE_QUERY_KEY, useTaxProfile } from '@/hooks/useTaxProfile';
-import { TAX_PROFILE_KEY, isBlockedTaxCombo, parseTaxProfile, taxApplies, serializeTaxProfile, type TaxProfile } from '@/lib/taxProfile';
+import { useLanguages } from '@/hooks/useLanguages';
+import { FALLBACK_LANGUAGE, languageName } from '@/lib/languages';
+import { DEFAULT_TAX_PROFILE, TAX_PROFILE_KEY, isBlockedTaxCombo, parseTaxProfile, taxApplies, serializeTaxProfile, type TaxProfile } from '@/lib/taxProfile';
 
 /** Admin → Settings: the tax profile. Saved in admin_settings.tax_profile. */
 export function TaxProfileSettings() {
@@ -18,20 +20,23 @@ export function TaxProfileSettings() {
   const queryClient = useQueryClient();
   const { taxProfile, isLoaded } = useTaxProfile();
   const [country, setCountry] = useState(taxProfile.country);
-  const [nameSv, setNameSv] = useState(taxProfile.name.sv);
-  const [nameEn, setNameEn] = useState(taxProfile.name.en);
+  const { enabled } = useLanguages();
+  /** English is the fallback for the others, so it can always be changed. */
+  // Also a name someone has written in a language the site does not offer: that is where it went, and it can be moved
+  const written = Object.keys(taxProfile.name).filter((l) => taxProfile.name[l] && taxProfile.name[l] !== DEFAULT_TAX_PROFILE.name[l]);
+  const nameLanguages = [...new Set([...enabled, FALLBACK_LANGUAGE, ...written])];
+  const [names, setNames] = useState<TaxProfile['name']>(taxProfile.name);
   const [rate, setRate] = useState(String(taxProfile.rate));
   const [includes, setIncludes] = useState(taxProfile.pricesIncludeTax);
   const [registered, setRegistered] = useState(taxProfile.registered);
   const [useStripeTax, setUseStripeTax] = useState(taxProfile.useStripeTax);
   const [busy, setBusy] = useState(false);
 
-  const { loaded, saved } = useUnsavedForm({ country, nameSv, nameEn, rate, includes, registered, useStripeTax });
+  const { loaded, saved } = useUnsavedForm({ country, names, rate, includes, registered, useStripeTax });
   useEffect(() => {
     if (!isLoaded) return;
     setCountry(taxProfile.country);
-    setNameSv(taxProfile.name.sv);
-    setNameEn(taxProfile.name.en);
+    setNames(taxProfile.name);
     setRate(String(taxProfile.rate));
     setIncludes(taxProfile.pricesIncludeTax);
     setRegistered(taxProfile.registered);
@@ -49,7 +54,7 @@ export function TaxProfileSettings() {
     if (blocked) { toast.error(t('taxProfile.blockedCombo')); return; }
     if (!valid) { toast.error(t('taxProfile.invalid')); return; }
     const next: TaxProfile = parseTaxProfile(JSON.stringify({
-      v: 1, country, name: { sv: nameSv, en: nameEn }, rate: rateNum, pricesIncludeTax: includes, registered, useStripeTax,
+      v: 1, country, name: names, rate: rateNum, pricesIncludeTax: includes, registered, useStripeTax,
     }));
     setBusy(true);
     const { error } = await supabase.from('admin_settings').upsert({
@@ -79,14 +84,13 @@ export function TaxProfileSettings() {
           <Input id="tax-rate" inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value)} disabled={!isLoaded || busy} />
           <p className="text-xs text-muted-foreground">{t('taxProfile.rateHint')}</p>
         </div>
-        <div className="space-y-1">
-          <Label htmlFor="tax-name-sv">{t('taxProfile.nameSv')}</Label>
-          <Input id="tax-name-sv" value={nameSv} maxLength={40} onChange={(e) => setNameSv(e.target.value)} disabled={!isLoaded || busy} />
-        </div>
-        <div className="space-y-1">
-          <Label htmlFor="tax-name-en">{t('taxProfile.nameEn')}</Label>
-          <Input id="tax-name-en" value={nameEn} maxLength={40} onChange={(e) => setNameEn(e.target.value)} disabled={!isLoaded || busy} />
-        </div>
+        {nameLanguages.map((lang) => (
+          <div key={lang} className="space-y-1">
+            <Label htmlFor={`tax-name-${lang}`}>{t('taxProfile.nameIn', { language: languageName(lang) })}</Label>
+            <Input id={`tax-name-${lang}`} value={names[lang] ?? ''} maxLength={40} disabled={!isLoaded || busy}
+              onChange={(e) => setNames((n) => ({ ...n, [lang]: e.target.value }))} />
+          </div>
+        ))}
       </div>
       <p className="text-xs text-muted-foreground -mt-2">{t('taxProfile.nameHint')}</p>
       <div className="flex items-start gap-3">

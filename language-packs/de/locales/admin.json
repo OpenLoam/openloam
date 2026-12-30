@@ -3001,8 +3001,6 @@
     "intro": "Gilt für die ganze Installation: Preise, Kasse und Anzeige. Eine eigene Steuerberechnung gibt es nicht; Sonderfälle (Reverse Charge, verschiedene Sätze pro Land) werden nicht abgedeckt.",
     "country": "Land des Verkäufers",
     "countryHint": "Zweistelliger Code, z. B. SE, DE, US.",
-    "nameSv": "Name der Steuer (Schwedisch)",
-    "nameEn": "Name der Steuer (Englisch)",
     "nameHint": "z. B. MwSt., moms, VAT oder IVA.",
     "rate": "Standardsatz (%)",
     "rateHint": "0–100. Bei einem Satz von 0 kommt keine Steuer hinzu.",

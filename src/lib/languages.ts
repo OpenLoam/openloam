@@ -13,7 +13,7 @@ import { PACK_LANGUAGES } from '../i18n/installedLanguages.generated.js'; // `.j
 export type AppLanguage = string;
 
 /**
- * The tax name, and on the server the texts about withdrawal and the seller, exist in Swedish and English only.
+ * On the server the texts about withdrawal and the seller exist in Swedish and English only.
  * The legal templates: src/i18n/legalTexts.ts.
  * Pages, courses, blog posts and menu labels can be in every language: `pageLanguages` and `pageVersion` below.
  * Content fields (`title`/`title_en` …) too: src/lib/contentTranslations.ts.

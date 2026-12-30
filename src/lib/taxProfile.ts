@@ -14,8 +14,8 @@ export type TaxProfile = {
   v: 1;
   /** The seller's country (ISO 3166-1 alpha-2, uppercase). */
   country: string;
-  /** The tax's name per language, e.g. moms / VAT / IVA / sales tax. */
-  name: { sv: string; en: string };
+  /** The tax's name per language, e.g. moms / VAT / IVA / sales tax. `sv` and `en` are always there. */
+  name: { sv: string; en: string } & Record<string, string>;
   /** Standard rate in percent (0–100). */
   rate: number;
   /** Are prices stated including tax (true) or excluding (false)? */
@@ -48,6 +48,15 @@ function cleanName(v: unknown, fallback: string): string {
   return s || fallback;
 }
 
+/** Other languages only when they have a name. Kept also for one that is not installed, so that none is lost while a pack is away. */
+function otherNames(n: Record<string, unknown>): Record<string, string> {
+  return Object.fromEntries(Object.keys(n)
+    .filter((code) => /^[a-z]{2}(-[A-Z]{2})?$/.test(code) && code !== 'sv' && code !== 'en')
+    .slice(0, 40)
+    .map((code) => [code, cleanName(n[code], '')])
+    .filter(([, name]) => name));
+}
+
 /** Crash-safe: missing, broken or unknown version ⇒ Swedish default; invalid fields ⇒ default value. */
 export function parseTaxProfile(raw: string | null | undefined): TaxProfile {
   if (!raw) return DEFAULT_TAX_PROFILE;
@@ -70,7 +79,7 @@ export function parseTaxProfile(raw: string | null | undefined): TaxProfile {
     return {
       v: 1,
       country,
-      name: { sv: cleanName(n.sv, d.name.sv), en: cleanName(n.en, d.name.en) },
+      name: { ...otherNames(n), sv: cleanName(n.sv, d.name.sv), en: cleanName(n.en, d.name.en) },
       rate,
       pricesIncludeTax,
       registered,
@@ -95,9 +104,9 @@ export function taxApplies(p: TaxProfile): boolean {
   return p.registered && p.rate > 0;
 }
 
-/** The tax's name in the language (Swedish for everything except English). */
+/** The tax's name in the language. One without a name of its own gets the English one. */
 export function taxName(p: TaxProfile, lang: string): string {
-  return lang === 'en' ? p.name.en : p.name.sv;
+  return p.name[lang] || p.name.en;
 }
 
 /** Price including tax (öre). No tax ⇒ unchanged. */

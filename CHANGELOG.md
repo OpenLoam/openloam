@@ -15,11 +15,17 @@ What counts as a breaking change for this project is described in
 - `npm run setup -- --lang <code>` installs a site in one language only.
 - The setup script can set up Discord: it asks for the keys, saves them where they
   are needed and prints the link that invites the bot.
+- The name of the tax can be written in every language the site offers, not only
+  Swedish and English. German, French and Spanish pages used to show the Swedish
+  field and now show the English name until they get one of their own: fill it in
+  under Admin → Settings.
 
 ### Changed
 - A change only needs its texts in English. The language packs are completed
   before a release, and `npm run lang:check -- --complete` lists what is missing.
 - A help page that a language pack lacks opens in English.
+- The tax name saved on a new invoice, and shown to the admin, is the one in the
+  language of the admin's emails. It was always the Swedish one.
 
 ### Fixed
 - The logo no longer shows in a larger size for a moment when changing page.
