@@ -41,7 +41,6 @@
     "returnCancelled": "The payment was not finished. You can continue or cancel it under Statements.",
     "unfinished": {
       "hint": "If you have just paid, it can take a minute before it shows here.",
-      "hintCancelOnly": "If you have just paid, it can take a minute before it shows here. Otherwise, cancel and create a new statement to pay.",
       "resume": "Continue to payment",
       "resumeLabel": "Continue to payment, statement from {{date}}",
       "cancel": "Cancel payment",

@@ -41,7 +41,6 @@
     "returnCancelled": "El pago no se ha terminado. Puedes continuarlo o cancelarlo en Liquidaciones.",
     "unfinished": {
       "hint": "Si acabas de pagar, puede tardar un minuto en aparecer aquí.",
-      "hintCancelOnly": "Si acabas de pagar, puede tardar un minuto en aparecer aquí. Si no, cancela y crea una liquidación nueva para pagar.",
       "resume": "Continuar con el pago",
       "resumeLabel": "Continuar con el pago, liquidación del {{date}}",
       "cancel": "Cancelar el pago",

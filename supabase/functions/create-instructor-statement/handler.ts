@@ -133,7 +133,7 @@ async function settleEarlier(userId: string, method: PaymentMethod, deps: Deps):
       if (result.outcome === 'processing') return busy;
       continue;
     }
-    // Abandoned, and Stripe can't be asked (platform mode, or the key is gone): the RPC releases it, as before.
+    // Abandoned, and Stripe can't be asked (a platform without that call, or the key is gone): the RPC releases it, as before.
     if (!live && result.error === 'payment_status_unknown') continue;
     console.error('earlier card payment not settled:', open.id, result.error);
     return result.error === 'stripe_key_rejected' ? { status: 503, body: { error: result.error } } : busy;

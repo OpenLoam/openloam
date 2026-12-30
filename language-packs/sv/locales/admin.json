@@ -41,7 +41,6 @@
     "returnCancelled": "Betalningen slutfördes inte. Du kan fortsätta eller avbryta den under Summeringar.",
     "unfinished": {
       "hint": "Om du just har betalat kan det ta någon minut innan det syns här.",
-      "hintCancelOnly": "Om du just har betalat kan det ta någon minut innan det syns här. Avbryt annars och skapa en ny summering för att betala.",
       "resume": "Fortsätt till betalningen",
       "resumeLabel": "Fortsätt till betalningen, summering från {{date}}",
       "cancel": "Avbryt betalningen",
