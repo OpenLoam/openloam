@@ -23,6 +23,6 @@
   },
   "modules": { "payments": false },
   "tax": { "country": "SE", "rate": 25, "pricesIncludeTax": true, "registered": true },
-  "integrations": { "stripeWebhook": false },
+  "integrations": { "stripeWebhook": false, "discord": false },
   "payments": { "mode": "keys" }
 }

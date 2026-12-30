@@ -15,7 +15,7 @@ import {
   isValidDbPassword, isValidRef, makeAdminSql, nodeMajor, normalizeCronRows, normalizeVaultRows, parseDeployUrl,
   pickKeys, projectRefOf, classifyStripeKey, STRIPE_SECRET_KEY_WARNING, projectUrlFor, stripeWebhookUrl, vaultSecretsSql, vercelProjectBody, writeSecretFile,
   mailKeyWarning, mailProviderProblem, mailProviderRow,
-  interpretPing, platformPingHeaders, requirePlatformSecret, turnstileProblem, fillSystemPages, onlyLanguageSql, stepDescription, systemPagesSql,
+  interpretPing, platformPingHeaders, requirePlatformSecret, turnstileProblem, fillSystemPages, buildDiscordVercelEnv, discordInviteUrl, discordProblem, discordRedirectUrl, missingDiscordOptions, onlyLanguageSql, stepDescription, systemPagesSql,
   CRON_SECRET_RE, VERCEL_CLI_SPEC, MIN_VERCEL_CLI, cliVersionAtLeast, baseCliEnv, isSecretEdgeVar, pickProductionUrl, supabaseCliMajor, supabaseTargetArgs,
 } from './install-lib.mjs';
 import { classifyCronJobs, classifyVault, parseCronJobs } from './verify-lib.mjs';
@@ -72,6 +72,8 @@ export async function runInstall({ config, env, deps, ctxOverride = {} }) {
       }
       const captchaProblem = turnstileProblem(env);
       if (captchaProblem) throw new StepError(captchaProblem);
+      const discordMissing = config.integrations.discord ? discordProblem(env) : null;
+      if (discordMissing) throw new StepError(discordMissing);
       const mailProblem = mailProviderProblem(env);
       if (mailProblem) throw new StepError(mailProblem);
       const mailWarning = mailKeyWarning(env);
@@ -268,6 +270,14 @@ export async function runInstall({ config, env, deps, ctxOverride = {} }) {
     // ── 10 ──
     async settings() {
       await projectApi().insertSettingsIfMissing(buildSettingsRows(config));
+      let discordNote = '';
+      if (config.integrations.discord) {
+        await projectApi().insertSettingsIfMissing([{ key: 'discord_guild_id', value: env.DISCORD_GUILD_ID.trim() }]);
+        const saved = await sb().query(ctx.ref, "SELECT value FROM public.admin_settings WHERE key = 'discord_guild_id'");
+        if (saved?.[0]?.value && saved[0].value !== env.DISCORD_GUILD_ID.trim()) {
+          discordNote = '; the site has another Discord server id than DISCORD_GUILD_ID and it was left as it is: check it in Admin → Connections';
+        }
+      }
       const mailRow = mailProviderRow(env);
       if (mailRow) await projectApi().setSetting(mailRow);
       let languageNote = '';
@@ -278,7 +288,7 @@ export async function runInstall({ config, env, deps, ctxOverride = {} }) {
           ? `; the only language is ${config.onlyLanguage}`
           : '; the site already has an admin, so its language settings were left as they are (Admin → Settings)';
       }
-      return { status: 'done', detail: `only missing settings were added${languageNote}${mailRow ? `; mail_provider = ${mailRow.value}` : ''}` };
+      return { status: 'done', detail: `only missing settings were added${languageNote}${discordNote}${mailRow ? `; mail_provider = ${mailRow.value}` : ''}` };
     },
 
     // ── 10b ── system pages in block form, after settings so the owner's name is known
@@ -325,6 +335,7 @@ export async function runInstall({ config, env, deps, ctxOverride = {} }) {
       if (ctx.languageSet && (created || !(await api.listEnv(project.id)).some((e) => e.key === 'VITE_DEFAULT_LANGUAGE'))) {
         vars.push({ ...vars[0], key: 'VITE_DEFAULT_LANGUAGE', value: config.onlyLanguage });
       }
+      if (config.integrations.discord) vars.push(...buildDiscordVercelEnv(env));
       await api.upsertEnv(project.id, vars);
       let domainNote = '';
       if (config.vercel.domain) {
@@ -348,6 +359,11 @@ export async function runInstall({ config, env, deps, ctxOverride = {} }) {
     async captcha() {
       await sb().patchAuthConfig(ctx.ref, buildCaptchaConfig(env.TURNSTILE_SECRET_KEY));
       return { status: 'done', detail: 'Turnstile on in Auth (the site key must be VITE_TURNSTILE_SITE_KEY in Vercel)' };
+    },
+
+    // ── 12b ── the keys were saved in the steps above
+    async discord() {
+      return { status: 'done', detail: 'keys saved; add the redirect address and invite the bot (links at the end)' };
     },
 
     // ── 13 ──
@@ -430,6 +446,7 @@ export async function runInstall({ config, env, deps, ctxOverride = {} }) {
   order.push('admin');
   if (env.TURNSTILE_SECRET_KEY) order.push('captcha');
   if (platformMode || config.integrations.stripeWebhook) order.push('stripe');
+  if (config.integrations.discord) order.push('discord');
   order.push('verify');
 
   try {
@@ -453,7 +470,7 @@ export async function runInstall({ config, env, deps, ctxOverride = {} }) {
       } catch { /* best-effort cleanup */ }
     }
   }
-  return { ok: true, results, ctx: { ref: ctx.ref, projectUrl: ctx.projectUrl, deploymentUrl: ctx.prodUrl ?? ctx.deploymentUrl, domainVerification: ctx.domainVerification } };
+  return { ok: true, results, ctx: { ref: ctx.ref, projectUrl: ctx.projectUrl, deploymentUrl: ctx.prodUrl ?? ctx.deploymentUrl, domainVerification: ctx.domainVerification, discordClientId: config.integrations.discord ? env.DISCORD_CLIENT_ID.trim() : null, discordOptions: config.integrations.discord ? missingDiscordOptions(env) : [] } };
 }
 
 // What the script cannot do for you (printed after a successful run)
@@ -465,7 +482,13 @@ export function manualSteps(config, result) {
   }
   lines.push('- Email: create an account with Resend or Brevo, verify your sending domain (docs/self-hosting.md section 7) and set the secrets (supabase secrets set): RESEND_API_KEY, or BREVO_API_KEY together with MAIL_PROVIDER=brevo. Without a key no email is sent.');
   lines.push('  If you set the Brevo secrets by hand, also choose Brevo in Admin → Connections → Integrations, so the admin names the right service.');
-  lines.push('- Discord (optional): create an app and a bot, set the DISCORD_* secrets (docs/self-hosting.md).');
+  if (result.ctx.discordClientId) {
+    lines.push(`- Discord, 1: in the Developer Portal -> the app -> OAuth2 -> Redirects, add ${discordRedirectUrl(result.ctx.projectUrl)}`);
+    lines.push(`- Discord, 2: invite the bot to your server: ${discordInviteUrl(result.ctx.discordClientId)}`);
+    if (result.ctx.discordOptions?.length) lines.push(`- Discord, optional: without these, that part stays off: ${result.ctx.discordOptions.join(', ')}. Set them in the environment and run the script again.`);
+  } else {
+    lines.push('- Discord (optional): create an app and a bot, and run the script again with "integrations": { "discord": true } (docs/self-hosting.md).');
+  }
   if (config.payments?.mode === 'platform') {
     lines.push('- Stripe: open Admin → Payments → Payment settings, choose "Connect Stripe" and then "Use for new purchases". The platform receives Stripe\'s events, so no webhook of your own is needed.');
   } else {

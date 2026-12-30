@@ -13,6 +13,8 @@ What counts as a breaking change for this project is described in
 - The lesson editors and the help page say that anyone who has the link to an
   attached file can open it.
 - `npm run setup -- --lang <code>` installs a site in one language only.
+- The setup script can set up Discord: it asks for the keys, saves them where they
+  are needed and prints the link that invites the bot.
 
 ### Changed
 - A change only needs its texts in English. The language packs are completed

@@ -111,8 +111,10 @@ function world() {
           st.pagesSql.push(q);
           return json(201, st.pagesSql.length === 1 ? [{ system_key: 'start', lang: 'en' }] : []);
         }
+        if (q.startsWith('SELECT value FROM public.admin_settings')) return json(201, [{ value: st.settings.get(/key = '(\w+)'/.exec(q)![1]) }]);
         if (q.includes('FROM cron.job')) {
-          const jobs = parseCronJobs(readFileSync(join(ROOT, 'scripts/setup/cron.sql'), 'utf8'));
+          const files = st.secrets.DISCORD_BOT_TOKEN ? ['cron.sql', 'cron-discord.sql'] : ['cron.sql'];
+          const jobs = files.flatMap((f) => parseCronJobs(readFileSync(join(ROOT, 'scripts/setup', f), 'utf8')));
           return json(201, jobs.map((j: { jobname: string; schedule: string; fn: string }) => ({ ...j, active: true, plain: false })));
         }
         if (q.includes('vault.decrypted_secrets')) {
@@ -744,5 +746,66 @@ describe('a site in one language', () => {
     expect(st.settings.has('languages')).toBe(false);
     expect(envKeys(st.vercelEnv)).toEqual([]);
     expect(st.pagesSql[0]).toContain('"lang":"en"');
+  });
+});
+
+describe('Discord', () => {
+  const keys = {
+    DISCORD_BOT_TOKEN: `${'a'.repeat(24)}.SECRET.${'b'.repeat(30)}`, DISCORD_CLIENT_ID: '1'.repeat(18),
+    DISCORD_CLIENT_SECRET: 'c'.repeat(32), DISCORD_GUILD_ID: '2'.repeat(18),
+  };
+  const on = () => config({ integrations: { discord: true } });
+
+  it('saves the keys where they are read, adds the cron job and prints what is left, also on a second run', async () => {
+    const { st, deps } = world();
+    const cron: string[] = [];
+    const fetchMock = deps.fetch;
+    deps.fetch = (async (url: string, init: { body?: string }) => {
+      if (init?.body?.includes('cron.schedule')) cron.push(/schedule\([^)]{0,20}check-discord-comments/.test(init.body) ? 'discord' : 'common');
+      return fetchMock(url, init as never);
+    }) as typeof deps.fetch;
+    const r = await runInstall({ config: on(), env: env(keys), deps });
+    expect(r.ok, st.log.join('\n')).toBe(true);
+    expect(cron).toEqual(['common', 'discord']);
+    for (const [name, value] of Object.entries(keys)) expect(st.secrets[name]).toBe(sha256Hex(value));
+    const vercel = st.vercelEnv as unknown as { key: string }[];
+    expect(vercel.map((v) => v.key).filter((k) => k.includes('DISCORD')).sort()).toEqual(['DISCORD_BOT_TOKEN', 'DISCORD_GUILD_ID']);
+    expect(st.settings.get('discord_guild_id')).toBe(keys.DISCORD_GUILD_ID);
+    const printed = [...st.log, ...manualSteps(on(), r)].join('\n');
+    expect(printed).toContain(`https://${REF}.supabase.co/functions/v1/discord-link`);
+    expect(printed).toContain(`client_id=${keys.DISCORD_CLIENT_ID}&scope=bot`);
+    expect(printed).toContain('DISCORD_MEMBER_ROLE_ID (the role');
+    expect(printed).not.toContain('another Discord server id');
+    const everywhere = printed + JSON.stringify(st.execs.map((e) => e.args));
+    expect(everywhere).not.toContain(keys.DISCORD_BOT_TOKEN);
+    expect(everywhere).not.toContain(keys.DISCORD_CLIENT_SECRET);
+
+    st.settings.set('discord_guild_id', '3'.repeat(18)); // changed in admin since
+    st.vercelExistingEnv = [{ id: 'e1', key: 'VITE_SUPABASE_URL', value: `https://${REF}.supabase.co` }] as typeof st.vercelExistingEnv;
+    await runInstall({ config: on(), env: env(keys), deps });
+    expect(st.settings.get('discord_guild_id')).toBe('3'.repeat(18));
+    expect(st.log.join('\n')).toContain('another Discord server id');
+  });
+
+  it('saves the optional ids where they are read', async () => {
+    const { st, deps } = world();
+    const ids = { DISCORD_MEMBER_ROLE_ID: '4'.repeat(18), DISCORD_FORUM_CHANNEL_ID: '5'.repeat(18), DISCORD_VOICE_CHANNEL_ID: '6'.repeat(18) };
+    const r = await runInstall({ config: on(), env: env({ ...keys, ...ids }), deps });
+    expect(r.ok, st.log.join('\n')).toBe(true);
+    const vercel = (st.vercelEnv as unknown as { key: string }[]).map((v) => v.key);
+    expect(vercel).toEqual(expect.arrayContaining(Object.keys(ids)));
+    expect(st.secrets.DISCORD_MEMBER_ROLE_ID).toBe(sha256Hex(ids.DISCORD_MEMBER_ROLE_ID));
+    expect(manualSteps(on(), r).join('\n')).not.toContain('Discord, optional');
+  });
+
+  it('stops before anything is done when a key is missing or has the wrong form, without showing it', async () => {
+    const { st, deps } = world();
+    const r = await runInstall({ config: on(), env: env({ ...keys, DISCORD_BOT_TOKEN: 'WRONG-token', DISCORD_GUILD_ID: '' }), deps });
+    expect(r.ok).toBe(false);
+    expect(st.projects).toEqual([]);
+    const log = st.log.join('\n');
+    expect(log).toContain('DISCORD_BOT_TOKEN has the wrong format');
+    expect(log).toContain('DISCORD_GUILD_ID is missing');
+    expect(log).not.toContain('WRONG-token');
   });
 });

@@ -16,7 +16,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildPlan, EXPERIMENTAL_WARNING, fillConfigInteractively, onlyLanguageNotes, parseInstallArgs, unknownLanguage, validateConfig } from './install-lib.mjs';
+import { askDiscordKeys, buildPlan, EXPERIMENTAL_WARNING, fillConfigInteractively, onlyLanguageNotes, parseInstallArgs, unknownLanguage, validateConfig } from './install-lib.mjs';
 import { legalLanguages, packChoices } from '../lang/lib.mjs';
 import { manualSteps, runInstall } from './install-run.mjs';
 import { createAsk, realDeps } from './install-node.mjs';
@@ -28,7 +28,8 @@ Usage: npm run setup -- [--config <file>] [--ref <tag>] [--lang <code>] [--dry-r
   --ref <tag>     git tag to install (otherwise the current checkout, with a warning)
   --lang <code>   a site in this language only, e.g. sv (it is also the default language)
   --dry-run       print the plan without doing anything
-Environment: SUPABASE_ACCESS_TOKEN, VERCEL_TOKEN, SUPABASE_DB_PASSWORD (+ optional RESEND_API_KEY or BREVO_API_KEY with MAIL_PROVIDER=brevo, STRIPE_*, TURNSTILE_SECRET_KEY with VITE_TURNSTILE_SITE_KEY)
+Environment: SUPABASE_ACCESS_TOKEN, VERCEL_TOKEN, SUPABASE_DB_PASSWORD (+ optional RESEND_API_KEY or BREVO_API_KEY with MAIL_PROVIDER=brevo, STRIPE_*, TURNSTILE_SECRET_KEY with VITE_TURNSTILE_SITE_KEY, DISCORD_*)
+  Discord: "integrations": { "discord": true } in the configuration; the keys come from the environment or a prompt.
   Stripe via a platform: "payments": { "mode": "platform", "platform": { "url", "installationId" } } in the configuration
   and STRIPE_PLATFORM_SECRET in the environment (or a hidden prompt).`;
 
@@ -108,6 +109,8 @@ if (process.stdin.isTTY) {
     if (!env[name] && (name !== 'VERCEL_TOKEN' || config.vercel.deploy)) env[name] = (await ask(q, { secret: true })).trim();
   }
 }
+
+if (config.integrations.discord && process.stdin.isTTY) Object.assign(env, await askDiscordKeys(env, ask, (m) => console.error(m)));
 
 const result = await runInstall({ config, env, deps: realDeps({ cwd: root }) });
 if (!result.ok) process.exit(1);
