@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useMenuPages } from '@/hooks/useMenuPages';
 import { useDesignTokens } from '@/hooks/useDesignTokens';
 import { useModules } from '@/hooks/useModules';
 import { useNavigation } from '@/hooks/useNavigation';
@@ -7,6 +8,7 @@ import { useSiteSettings } from '@/hooks/useSiteSettings';
 import {
   HEADER_CACHE_KEY, parseHeaderCache, writeHeaderCache, type HeaderContent, type HeaderSettings,
 } from '@/lib/headerCache';
+import { ownPageSlugs, type MenuPages, type Navigation } from '@/lib/navigation';
 import { readStorage } from '@/lib/siteLock';
 
 /** The longest the header waits, without a cache, for an answer that neither arrives nor fails. */
@@ -43,6 +45,14 @@ export function useHeaderContent(): HeaderContent & { isReady: boolean } {
   const raw = readStorage(HEADER_CACHE_KEY);
   const cached = useMemo(() => parseHeaderCache(raw), [raw]);
 
+  // Asked for already with the cached menu, so that nothing waits for the menu first when it is unchanged.
+  const latest = nav.isLoaded ? nav.navigation : cached.navigation ?? nav.navigation;
+  const pages = useMenuPages(ownPageSlugs(latest));
+  const menuPages = useMemo<MenuPages>(() => ({ ...cached.menuPages, ...pages.pages }), [cached.menuPages, pages.pages]);
+  const pagesKnown = (menu: Navigation) => ownPageSlugs(menu).every((slug) => typeof menuPages[slug] === 'boolean');
+  // A menu that has just got another own page waits for the answer about it behind the cached menu.
+  const navigation = pagesKnown(latest) || pages.isSettled ? latest : cached.navigation ?? latest;
+
   const settings: HeaderSettings = {
     siteName,
     logoUrl: site.logoUrl,
@@ -53,6 +63,7 @@ export function useHeaderContent(): HeaderContent & { isReady: boolean } {
 
   const parts = [
     { known: nav.isLoaded || !!cached.navigation, settled: nav.isSettled },
+    { known: pagesKnown(navigation), settled: pages.isSettled },
     { known: modules.isLoaded || !!cached.enabled, settled: modules.isSettled },
     { known: siteFresh || !!cached.settings, settled: site.isSettled },
     { known: design.isLoaded || !!cached.design, settled: design.isSettled },
@@ -74,15 +85,18 @@ export function useHeaderContent(): HeaderContent & { isReady: boolean } {
   // After every render, since a save in admin also ends up in the queries; it writes only what has changed.
   useEffect(() => {
     writeHeaderCache({
-      ...(nav.isLoaded ? { navigation: nav.navigation } : {}),
+      // Only once it is the menu shown: the cached one stays in use until its pages are known.
+      ...(nav.isLoaded && navigation === nav.navigation ? { navigation: nav.navigation } : {}),
       ...(modules.isLoaded ? { enabled: modules.enabled } : {}),
+      ...(pages.isLoaded ? { menuPages: pages.pages } : {}),
       ...(siteFresh ? { settings } : {}),
       ...(design.isLoaded ? { design: design.tokens.header } : {}),
     });
   });
 
   return {
-    navigation: nav.isLoaded ? nav.navigation : cached.navigation ?? nav.navigation,
+    navigation,
+    menuPages,
     enabled: modules.isLoaded ? modules.enabled : cached.enabled ?? modules.enabled,
     settings: siteFresh ? settings : cached.settings ?? settings,
     design: design.isLoaded ? design.tokens.header : cached.design ?? design.tokens.header,

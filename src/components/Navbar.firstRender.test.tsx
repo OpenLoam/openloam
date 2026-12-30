@@ -10,6 +10,10 @@ let rows: Record<string, string>;
 let mode: 'answer' | 'hang' | 'fail';
 let reads: string[];
 let waiting: (() => void)[];
+/** The published own pages, and how that question is answered. */
+let published: string[];
+let pagesMode: 'answer' | 'hang' | 'fail';
+let pageReads: string[][];
 
 vi.mock('@/integrations/supabase/client', () => {
   const read = (keys: string[], single: boolean) => new Promise((resolve) => {
@@ -22,7 +26,12 @@ vi.mock('@/integrations/supabase/client', () => {
     if (mode === 'hang') waiting.push(answer); else answer();
   });
   return {
-    supabase: { from: () => ({ select: () => ({
+    supabase: { from: (table: string) => table === 'pages' ? { select: () => ({ in: (_: string, slugs: string[]) => ({ eq: () => {
+      pageReads.push(slugs);
+      if (pagesMode === 'hang') return new Promise(() => {});
+      return Promise.resolve(pagesMode === 'fail' ? { data: null, error: { message: 'down' } }
+        : { data: slugs.filter((s) => published.includes(s)).map((slug) => ({ slug })), error: null });
+    } }) }) } : ({ select: () => ({
       eq: (_: string, key: string) => ({ maybeSingle: () => read([key], true) }),
       in: (_: string, keys: string[]) => read(keys, false),
     }) }) },
@@ -64,6 +73,7 @@ beforeEach(async () => {
   resetHeaderWait();
   client = newClient();
   mode = 'answer'; reads = []; waiting = [];
+  published = []; pagesMode = 'answer'; pageReads = [];
   rows = {
     navigation: JSON.stringify(menu('My menu')),
     nav_cta_labels: JSON.stringify({ v: 1, labels: { en: 'Write to us', sv: 'Skriv' } }),
@@ -231,5 +241,85 @@ describe('the header when the settings cannot be read', () => {
     await tick();
     expect(link('My menu')).toBeInTheDocument();
     get.mockRestore(); set.mockRestore();
+  });
+});
+
+describe('own pages in the menu that visitors cannot open', () => {
+  const own = (...slugs: string[]): Navigation => ({
+    v: 1, items: slugs.map((slug) => ({ type: 'page', target: `block:${slug}`, label: { sv: slug, en: slug } })),
+  });
+
+  /** Twice: the pages are asked for once the menu has arrived and been rendered. */
+  const settle = async () => { await tick(); await tick(); };
+
+  it('hides a draft or deleted page, and brings it back when it is published', async () => {
+    rows.navigation = JSON.stringify(own('open', 'closed'));
+    published = ['open'];
+    show();
+    await settle();
+    expect(link('open')).toBeInTheDocument();
+    expect(link('closed')).toBeNull();
+    expect(pageReads).toEqual([['closed', 'open']]);
+
+    published = ['open', 'closed'];
+    await act(() => client.invalidateQueries({ queryKey: ['block-page'] })); // as when a page is saved in admin
+    await settle();
+    expect(link('closed')).toBeInTheDocument();
+  });
+
+  it('asks nothing when the menu has no own pages', async () => {
+    show();
+    await settle();
+    expect(link('My menu')).toBeInTheDocument();
+    expect(pageReads).toEqual([]);
+  });
+
+  it('shows the item when the question fails', async () => {
+    rows.navigation = JSON.stringify(own('closed'));
+    pagesMode = 'fail';
+    show();
+    await settle();
+    expect(link('closed')).toBeInTheDocument();
+  });
+
+  it('never shows the item for a moment: not on a first visit, nor on a reload', async () => {
+    rows.navigation = JSON.stringify(own('open', 'closed'));
+    published = ['open'];
+    pagesMode = 'hang';
+    show();
+    await tick(1000);
+    expect(link('open')).toBeNull();
+    expect(link('closed')).toBeNull();
+
+    pagesMode = 'answer';
+    reload();
+    await settle();
+    expect(link('open')).toBeInTheDocument();
+    mode = 'hang'; pagesMode = 'hang';
+    reload();
+    expect(link('open')).toBeInTheDocument();
+    expect(link('closed')).toBeNull();
+  });
+
+  it('keeps the cached menu until it is known whether a newly added page can be opened', async () => {
+    show();
+    await settle();
+    rows.navigation = JSON.stringify(own('closed', 'open'));
+    published = ['open'];
+    pagesMode = 'hang';
+    reload();
+    await settle();
+    expect(link('My menu')).toBeInTheDocument();
+    expect(link('closed')).toBeNull();
+
+    reload(); // drawn again while the question is still open
+    await settle();
+    expect(link('My menu')).toBeInTheDocument();
+    pagesMode = 'answer';
+    reload();
+    await settle();
+    expect(link('open')).toBeInTheDocument();
+    expect(link('closed')).toBeNull();
+    expect(link('My menu')).toBeNull();
   });
 });

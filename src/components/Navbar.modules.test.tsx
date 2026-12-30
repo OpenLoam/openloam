@@ -10,6 +10,7 @@ vi.mock('@/hooks/useModules', () => ({
   useModules: () => ({ enabled: mockEnabled, isEnabled: (id: ModuleId) => mockEnabled[id], isPathEnabled: () => true, paymentsAllowed: true, isLoaded: true }),
 }));
 let mockNav: Navigation = DEFAULT_NAVIGATION;
+vi.mock('@/hooks/useMenuPages', () => ({ useMenuPages: () => ({ pages: {}, isLoaded: false, isSettled: true }) }));
 vi.mock('@/hooks/useNavigation', () => ({
   useNavigation: () => ({ navigation: mockNav, isLoaded: true }),
 }));

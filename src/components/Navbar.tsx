@@ -34,12 +34,12 @@ export function Navbar() {
   const { pathname } = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   // Saved or cached. Not ready: the defaults are not shown in the meantime, see the hook.
-  const { navigation, enabled: enabledModules, settings, design, isReady } = useHeaderContent();
+  const { navigation, enabled: enabledModules, menuPages, settings, design, isReady } = useHeaderContent();
   const { enabled: languages } = useLanguages();
   const navPages = useNavPages();
   const navLinks = useMemo(
-    () => !isReady ? [] : resolveNavigation(navigation, { lang: language, pages: navPages, enabled: enabledModules, tNav: (k: string) => t(k) }),
-    [isReady, navigation, language, navPages, enabledModules, t],
+    () => !isReady ? [] : resolveNavigation(navigation, { lang: language, pages: navPages, enabled: enabledModules, menuPages, tNav: (k: string) => t(k) }),
+    [isReady, navigation, language, navPages, enabledModules, menuPages, t],
   );
   const headerStyle = design.style;
   const headerLayout = design.layout ?? 'standard';

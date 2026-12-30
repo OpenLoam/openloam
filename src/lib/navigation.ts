@@ -74,6 +74,16 @@ export function blockPageSlug(target: string): string | null {
   return BLOCK_SLUG_RE.test(slug) ? slug : null;
 }
 
+/** Whether visitors can open each own page in the menu. A page that is missing here is not known yet. */
+export type MenuPages = Record<string, boolean>;
+
+/** The own pages in a menu, sorted and without duplicates. */
+export function ownPageSlugs(nav: Navigation): string[] {
+  const items = nav.items.flatMap((i) => [i, ...(i.children ?? [])]);
+  const slugs = items.map((i) => (i.type === 'page' ? blockPageSlug(i.target) : null)).filter((s): s is string => !!s);
+  return [...new Set(slugs)].sort();
+}
+
 /** Labels are read for languages that are not installed too, so that none is lost while a pack is away. */
 const MAX_LABEL_LANGUAGES = 40;
 function parseLabel(raw: unknown): NavLabel {
@@ -200,6 +210,8 @@ export type ResolveContext = {
   lang: Language;
   pages: readonly NavPage[];
   enabled: ModuleSettings['enabled'];
+  /** Own pages that are a draft or deleted are hidden; one that is not known is shown. */
+  menuPages?: MenuPages;
   /** Translates a key in the `nav` namespace (for pages' and modules' built-in names). */
   tNav: (key: string) => string;
 };
@@ -231,6 +243,7 @@ export function navItemHref(item: NavItem, ctx: ResolveContext): SafeHref | null
     case 'page': {
       const page = ctx.pages.find((p) => p.id === item.target);
       const slug = blockPageSlug(item.target);
+      if (slug && ctx.menuPages?.[slug] === false) return null;
       safe = page ? sanitizeHref(page.path(ctx.lang)) : slug ? sanitizeHref(blockPagePath(slug, ctx.lang)) : null;
       break;
     }
@@ -253,7 +266,7 @@ export function navItemLabel(item: NavItem, ctx: ResolveContext): string {
 }
 
 /**
- * Turns the menu into links for Navbar. Menu items whose target is missing or belongs to
+ * Turns the menu into links for Navbar. Menu items whose target is missing, unpublished or belongs to
  * a disabled module are hidden. If a parent is hidden, its visible children are moved up
  * to the first level so that they do not disappear along with it.
  */

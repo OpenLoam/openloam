@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   blockPageSlug, blockPageTarget, DEFAULT_NAVIGATION, navItemLabel, parseNavigation, resolveNavigation, sanitizeHref, sanitizeHrefOr,
-  serializeNavigation, type Navigation, type ResolveContext,
+  ownPageSlugs, serializeNavigation, type NavItem, type Navigation, type ResolveContext,
 } from './navigation';
 import { BUILTIN_NAV_PAGES } from './navPages';
 import { allEnabled } from '@/modules/settings';
@@ -181,5 +181,19 @@ describe('labels in more languages', () => {
     expect(shown({ en: 'Hi', sv: 'Hej' }, 'sv')).toBe('Hej');
     expect(shown({ sv: 'Hej' }, 'es')).toBe('Hej');
     expect(shown({ nl: 'Hoi' }, 'es')).toBe('Hoi');
+  });
+});
+
+describe('own pages that are not published', () => {
+  const page = (slug: string, children?: string[]): NavItem => ({
+    type: 'page', target: `block:${slug}`, label: { sv: '', en: slug },
+    ...(children ? { children: children.map((c) => page(c)) } : {}),
+  });
+
+  it('are hidden, their sub-items move up, and an unknown one is shown', () => {
+    const nav: Navigation = { v: 1, items: [page('draft', ['open', 'gone']), page('open', ['draft']), page('constructor')] };
+    const links = resolveNavigation(nav, { ...ctx({ lang: 'en' }), menuPages: { open: true, draft: false, gone: false } });
+    expect(links.map((l) => [l.label, l.children.length])).toEqual([['open', 0], ['open', 0], ['constructor', 0]]);
+    expect(ownPageSlugs(nav)).toEqual(['constructor', 'draft', 'gone', 'open']);
   });
 });

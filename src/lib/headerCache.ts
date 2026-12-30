@@ -5,13 +5,13 @@
  * - Only a stand-in until the real answer arrives: it is never put into React Query, so every page load
  *   still fetches, and the answer always wins (`useHeaderContent`).
  * - Only the fields below are written. All of them come from `admin_settings`, which is publicly
- *   readable. Never add personal data (owner, contact details, account) or a secret.
+ *   readable, or say which of the pages in the menu are published. Never add personal data (owner, contact details, account) or a secret.
  * - Read through the same parsers as the database values, so a broken, old or tampered cache can
  *   neither crash the header nor get a link past `sanitizeHref`.
  */
 import { parseDesignTokens, type DesignTokens } from '@/lib/designTokens';
 import { parseMenuButtonLabels, serializeMenuButtonLabels, type MenuButtonLabels } from '@/lib/menuButton';
-import { DEFAULT_NAVIGATION, parseNavigation, serializeNavigation, type Navigation } from '@/lib/navigation';
+import { DEFAULT_NAVIGATION, parseNavigation, serializeNavigation, type MenuPages, type Navigation } from '@/lib/navigation';
 import { readStorage, writeStorage } from '@/lib/siteLock';
 import {
   DEFAULT_MODULE_SETTINGS, parseModuleSettings, serializeModuleSettings, type ModuleSettings,
@@ -32,6 +32,7 @@ export type HeaderContent = {
   navigation: Navigation;
   /** Decides which menu items are shown. */
   enabled: ModuleSettings['enabled'];
+  menuPages: MenuPages;
   settings: HeaderSettings;
   design: DesignTokens['header'];
 };
@@ -51,6 +52,13 @@ function parseSettings(raw: unknown): HeaderSettings | null {
   };
 }
 
+/** At most as many as a menu can hold. */
+const MAX_MENU_PAGES = 200;
+function parseMenuPages(raw: unknown): MenuPages | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  return Object.fromEntries(Object.entries(raw).filter(([, v]) => typeof v === 'boolean').slice(0, MAX_MENU_PAGES));
+}
+
 /** The parts that are usable; a missing or broken part is left out and counts as "not cached". */
 export function parseHeaderCache(raw: string | null): Partial<HeaderContent> {
   try {
@@ -63,6 +71,8 @@ export function parseHeaderCache(raw: string | null): Partial<HeaderContent> {
     if (navigation !== DEFAULT_NAVIGATION) out.navigation = navigation;
     const modules = typeof c.modules === 'string' ? parseModuleSettings(c.modules) : DEFAULT_MODULE_SETTINGS;
     if (modules !== DEFAULT_MODULE_SETTINGS) out.enabled = modules.enabled;
+    const menuPages = parseMenuPages(c.menuPages);
+    if (menuPages) out.menuPages = menuPages;
     const settings = parseSettings(c.settings);
     if (settings) out.settings = settings;
     if (c.design && typeof c.design === 'object' && !Array.isArray(c.design)) {
@@ -77,12 +87,13 @@ export function parseHeaderCache(raw: string | null): Partial<HeaderContent> {
 /** Replaces the given parts and keeps the rest. Storage that is full or switched off is ignored. */
 export function writeHeaderCache(parts: Partial<HeaderContent>): void {
   const old = readStorage(HEADER_CACHE_KEY);
-  const { navigation, enabled, settings, design } = { ...parseHeaderCache(old), ...parts };
+  const { navigation, enabled, menuPages, settings, design } = { ...parseHeaderCache(old), ...parts };
   const value = JSON.stringify({
     v: 1,
     // Field by field: whatever else the objects hold stays out of the browser's storage.
     ...(navigation ? { navigation: serializeNavigation(navigation) } : {}),
     ...(enabled ? { modules: serializeModuleSettings({ v: 1, enabled }) } : {}),
+    ...(menuPages && Object.keys(menuPages).length ? { menuPages } : {}),
     ...(settings ? {
       settings: {
         siteName: settings.siteName,
