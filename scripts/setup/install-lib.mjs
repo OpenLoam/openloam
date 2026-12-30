@@ -340,8 +340,9 @@ export function validateConfig(input) {
       }
     }
     if (t.name != null) {
-      if (typeof t.name !== 'object' || typeof t.name.sv !== 'string' || typeof t.name.en !== 'string') errors.push('tax.name must be { "sv": "moms", "en": "VAT" }');
-      else tax.name = { sv: t.name.sv.trim().slice(0, 40), en: t.name.en.trim().slice(0, 40) };
+      const names = typeof t.name === 'object' ? Object.entries(t.name) : [];
+      if (typeof t.name.en !== 'string' || !names.every(([lang, name]) => /^[a-z]{2}$/.test(lang) && typeof name === 'string')) errors.push('tax.name must have "en", and may have other languages: { "en": "VAT", "sv": "moms" }');
+      else tax.name = Object.fromEntries(names.map(([lang, name]) => [lang, name.trim().slice(0, 40)]));
     }
   }
 

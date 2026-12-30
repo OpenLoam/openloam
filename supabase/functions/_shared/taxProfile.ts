@@ -9,7 +9,8 @@
 export type TaxProfile = {
   v: 1;
   country: string;
-  name: { sv: string; en: string };
+  /** `sv` and `en` are always there. */
+  name: { sv: string; en: string } & Record<string, string>;
   rate: number;
   pricesIncludeTax: boolean;
   registered: boolean;
@@ -33,6 +34,15 @@ function cleanName(v: unknown, fallback: string): string {
   return s || fallback;
 }
 
+/** Other languages only when they have a name. Kept also for one that is not installed, so that none is lost while a pack is away. */
+function otherNames(n: Record<string, unknown>): Record<string, string> {
+  return Object.fromEntries(Object.keys(n)
+    .filter((code) => /^[a-z]{2}(-[A-Z]{2})?$/.test(code) && code !== 'sv' && code !== 'en')
+    .slice(0, 40)
+    .map((code) => [code, cleanName(n[code], '')])
+    .filter(([, name]) => name));
+}
+
 export function parseTaxProfile(raw: string | null | undefined): TaxProfile {
   if (!raw) return DEFAULT_TAX_PROFILE;
   try {
@@ -54,7 +64,7 @@ export function parseTaxProfile(raw: string | null | undefined): TaxProfile {
     return {
       v: 1,
       country,
-      name: { sv: cleanName(n.sv, d.name.sv), en: cleanName(n.en, d.name.en) },
+      name: { ...otherNames(n), sv: cleanName(n.sv, d.name.sv), en: cleanName(n.en, d.name.en) },
       rate,
       pricesIncludeTax,
       registered,
@@ -63,6 +73,11 @@ export function parseTaxProfile(raw: string | null | undefined): TaxProfile {
   } catch {
     return DEFAULT_TAX_PROFILE;
   }
+}
+
+/** The tax's name in the language. One without a name of its own gets the English one. */
+export function taxName(p: TaxProfile, lang: string): string {
+  return p.name[lang] || p.name.en;
 }
 
 export function taxApplies(p: TaxProfile): boolean {

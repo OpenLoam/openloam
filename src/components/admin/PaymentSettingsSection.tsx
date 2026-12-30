@@ -7,7 +7,8 @@ import { useTaxProfile } from '@/hooks/useTaxProfile';
 import { useStripeConnection } from '@/hooks/useStripeConnection';
 import { useLanguage } from '@/hooks/useLanguage';
 import { parseStripeReturn } from '@/lib/stripeConnection';
-import { contentLang } from '@/lib/languages';
+import { languageLocale } from '@/lib/languages';
+import { taxName } from '@/lib/taxProfile';
 
 /**
  * Admin → Payments: the settings that govern selling (tax profile and Stripe Connect), moved
@@ -25,11 +26,10 @@ export function PaymentSettingsSection() {
   const [open, setOpen] = useState(() =>
     typeof window !== 'undefined' && parseStripeReturn(window.location.search) !== null);
 
-  const taxName = contentLang(language) === 'en' ? taxProfile.name.en : taxProfile.name.sv;
   const taxSummary = !taxProfile.registered || taxProfile.rate === 0
     ? t('paymentSettings.noTax')
     : t(taxProfile.pricesIncludeTax ? 'paymentSettings.taxIncl' : 'paymentSettings.taxExcl',
-      { name: taxName, rate: taxProfile.rate.toLocaleString(contentLang(language) === 'en' ? 'en-GB' : 'sv-SE') });
+      { name: taxName(taxProfile, language), rate: taxProfile.rate.toLocaleString(languageLocale(language)) });
   const parts = [taxSummary];
   if (connection.platformConfigured) {
     parts.push(t(connection.status === 'connected' ? 'paymentSettings.stripeConnected' : 'paymentSettings.stripeNotConnected'));

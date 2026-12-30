@@ -28,8 +28,7 @@ import type { AuthzResult } from '../_shared/authz.ts';
 import { adminMailLang, EMAIL_TEXT, emailLocale, fill } from '../_shared/emailI18n.ts';
 import { escapeHtml } from '../_shared/escapeHtml.ts';
 import { validateInvoiceDetails, type InvoiceDetails } from '../_shared/invoiceOrder.ts';
-import { contentLang } from '../_shared/sitePaths.ts';
-import { taxApplies, type TaxProfile } from '../_shared/taxProfile.ts';
+import { taxApplies, taxName, type TaxProfile } from '../_shared/taxProfile.ts';
 import { minimumChargeCents } from '../_shared/stripeMinimum.ts';
 import { handleOpenPayment, isLiveStatement, settleOpenStatement, type CardStatement, type OpenPaymentDeps } from './openPayment.ts';
 
@@ -149,7 +148,7 @@ async function handleCard(userId: string, email: string | null, tax: TaxProfile,
   if (stop) return stop;
 
   const taxRate = taxApplies(tax) ? tax.rate : 0;
-  const created = await deps.createStatement({ instructorId: userId, method: 'card', taxRate, taxName: tax.name.sv, details: null });
+  const created = await deps.createStatement({ instructorId: userId, method: 'card', taxRate, taxName: taxName(tax, adminMailLang()), details: null });
   if (created === 'checkout_in_progress') return busy;
   if (!created) return { status: 409, body: { error: 'nothing_to_bill' } };
 
@@ -205,10 +204,10 @@ export async function handleCreateInstructorStatement(body: unknown, deps: Deps)
   const details = parsed.details;
 
   const taxRate = taxApplies(tax) ? tax.rate : 0;
-  const taxName = tax.name.sv;
+  const taxLabel = taxName(tax, adminMailLang());
   const stop = await settleEarlier(auth.userId, 'invoice', deps);
   if (stop) return stop;
-  const statement = await deps.createStatement({ instructorId: auth.userId, method: 'invoice', taxRate, taxName, details });
+  const statement = await deps.createStatement({ instructorId: auth.userId, method: 'invoice', taxRate, taxName: taxLabel, details });
   if (statement === 'checkout_in_progress') return { status: 409, body: { error: 'checkout_in_progress' } };
   if (!statement) return { status: 409, body: { error: 'nothing_to_bill' } };
 
@@ -220,7 +219,7 @@ export async function handleCreateInstructorStatement(body: unknown, deps: Deps)
   try {
     await deps.notifyAdmin({
       subject: fill(EMAIL_TEXT[adminMailLang()].admin.statementSubject, { who: details.companyName }),
-      html: adminStatementMailHtml({ instructorEmail: auth.email ?? '', details, statement, taxName: tax.name[contentLang(adminMailLang())] || taxName }),
+      html: adminStatementMailHtml({ instructorEmail: auth.email ?? '', details, statement, taxName: taxLabel }),
     });
   } catch (e) {
     console.error('email (instructor fees):', e);

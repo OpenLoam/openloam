@@ -3001,8 +3001,6 @@
     "intro": "Se aplica a toda la instalación: precios, pago y visualización. No hay un motor de impuestos; los casos avanzados (inversión del sujeto pasivo, tipos distintos por país) no están cubiertos.",
     "country": "País del vendedor",
     "countryHint": "Código de dos letras, p. ej. SE, DE, US.",
-    "nameSv": "Nombre del impuesto (sueco)",
-    "nameEn": "Nombre del impuesto (inglés)",
     "nameHint": "P. ej. moms, VAT, IVA o sales tax.",
     "rate": "Tipo general (%)",
     "rateHint": "0-100. Con un tipo de 0 no se añade ningún impuesto.",
