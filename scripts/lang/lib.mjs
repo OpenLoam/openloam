@@ -201,6 +201,12 @@ export function packChoices(root) {
   return availablePacks(root).map((code) => ({ code, name: readJson(join(root, PACKS_DIR, code, 'meta.json')).name ?? code }));
 }
 
+/** The languages that have legal templates of their own: the built-in ones and the packs that translate all of them. */
+export function legalLanguages(root) {
+  const own = availablePacks(root).filter((code) => LEGAL_NAMESPACES.every((n) => existsSync(join(root, PACKS_DIR, code, 'locales', `${n}.json`))));
+  return [...new Set(['en', 'sv', ...own])];
+}
+
 export function readInstalled(root) {
   const path = join(root, LANGUAGES_FILE);
   if (!existsSync(path)) return [];

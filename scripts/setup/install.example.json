@@ -8,6 +8,7 @@
   },
   "admin": { "email": "du@example.com" },
   "languages": [],
+  "onlyLanguage": "",
   "supabase": {
     "organization": "organisationens-slug",
     "projectName": "min-kursplattform",

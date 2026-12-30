@@ -8,7 +8,7 @@
 //   npm run setup -- --dry-run --config install.json      # shows the plan, does nothing
 //   npm run setup                                         # interactive (asks for what is missing)
 //
-// Flags: --config <file>, --ref <git tag>, --dry-run, --help. Config: scripts/setup/install.example.json.
+// Flags: --config <file>, --ref <git tag>, --lang <code>, --dry-run, --help. Config: scripts/setup/install.example.json.
 // Secrets are only read from the environment (or hidden prompts) and are never printed or saved,
 // except in a temporary file with mode 600 that is deleted. The script can be rerun: finished steps
 // are skipped. Exit 0 = done, 1 = a step failed, 2 = wrong usage or configuration.
@@ -16,16 +16,17 @@
 import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildPlan, EXPERIMENTAL_WARNING, fillConfigInteractively, parseInstallArgs, validateConfig } from './install-lib.mjs';
-import { packChoices } from '../lang/lib.mjs';
+import { buildPlan, EXPERIMENTAL_WARNING, fillConfigInteractively, onlyLanguageNotes, parseInstallArgs, unknownLanguage, validateConfig } from './install-lib.mjs';
+import { legalLanguages, packChoices } from '../lang/lib.mjs';
 import { manualSteps, runInstall } from './install-run.mjs';
 import { createAsk, realDeps } from './install-node.mjs';
 
 const HELP = `${EXPERIMENTAL_WARNING}
 
-Usage: npm run setup -- [--config <file>] [--ref <tag>] [--dry-run]
+Usage: npm run setup -- [--config <file>] [--ref <tag>] [--lang <code>] [--dry-run]
   --config <file> install configuration (JSON), see scripts/setup/install.example.json
   --ref <tag>     git tag to install (otherwise the current checkout, with a warning)
+  --lang <code>   a site in this language only, e.g. sv (it is also the default language)
   --dry-run       print the plan without doing anything
 Environment: SUPABASE_ACCESS_TOKEN, VERCEL_TOKEN, SUPABASE_DB_PASSWORD (+ optional RESEND_API_KEY or BREVO_API_KEY with MAIL_PROVIDER=brevo, STRIPE_*, TURNSTILE_SECRET_KEY with VITE_TURNSTILE_SITE_KEY)
   Stripe via a platform: "payments": { "mode": "platform", "platform": { "url", "installationId" } } in the configuration
@@ -58,13 +59,31 @@ if (args.config) {
   process.exit(2);
 }
 if (args.ref) raw.ref = args.ref;
-if (interactive) raw = await fillConfigInteractively(raw, ask, { availableLanguages: packChoices(root) });
+const packs = packChoices(root);
+function checkLanguage(code) {
+  const problem = code ? unknownLanguage(code, packs) : null;
+  if (!problem) return;
+  console.error(problem);
+  process.exit(2);
+}
+if (args.lang) {
+  // The flag decides over the file's languages
+  raw.onlyLanguage = args.lang.toLowerCase();
+  delete raw.languages;
+}
+// Before any question, so that nobody answers them all for a language that does not exist
+checkLanguage(raw.onlyLanguage);
+if (interactive) raw = await fillConfigInteractively(raw, ask, { availableLanguages: packs });
 
 const { config, errors, warnings } = validateConfig(raw);
 if (errors.length) {
   console.error(`The configuration has errors:\n- ${errors.join('\n- ')}`);
   process.exit(2);
 }
+warnings.push(...onlyLanguageNotes(config, {
+  pageLanguages: JSON.parse(readFileSync(resolve(root, 'scripts/setup/system-pages.json'), 'utf8')).pages.map((p) => p.lang),
+  legalLanguages: legalLanguages(root),
+}));
 for (const w of warnings) console.error(`Warning: ${w}`);
 
 const env = { ...process.env };

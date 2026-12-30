@@ -15,7 +15,7 @@ import {
   isValidDbPassword, isValidRef, makeAdminSql, nodeMajor, normalizeCronRows, normalizeVaultRows, parseDeployUrl,
   pickKeys, projectRefOf, classifyStripeKey, STRIPE_SECRET_KEY_WARNING, projectUrlFor, stripeWebhookUrl, vaultSecretsSql, vercelProjectBody, writeSecretFile,
   mailKeyWarning, mailProviderProblem, mailProviderRow,
-  interpretPing, platformPingHeaders, requirePlatformSecret, turnstileProblem, fillSystemPages, stepDescription, systemPagesSql,
+  interpretPing, platformPingHeaders, requirePlatformSecret, turnstileProblem, fillSystemPages, onlyLanguageSql, stepDescription, systemPagesSql,
   CRON_SECRET_RE, VERCEL_CLI_SPEC, MIN_VERCEL_CLI, cliVersionAtLeast, baseCliEnv, isSecretEdgeVar, pickProductionUrl, supabaseCliMajor, supabaseTargetArgs,
 } from './install-lib.mjs';
 import { classifyCronJobs, classifyVault, parseCronJobs } from './verify-lib.mjs';
@@ -117,7 +117,9 @@ export async function runInstall({ config, env, deps, ctxOverride = {} }) {
     async languages() {
       const file = join(ctx.workdir, 'languages.json');
       const script = join(ctx.workdir, 'scripts/lang/lang.mjs');
-      if (!fsx.existsSync(file) || !fsx.existsSync(script)) return { status: 'skipped', detail: 'this release has no language packs; it contains English and Swedish' };
+      const noPacks = !fsx.existsSync(file) || !fsx.existsSync(script);
+      if (noPacks && config.onlyLanguage) throw new StepError('This release has no language packs, so it cannot be installed in one language.');
+      if (noPacks) return { status: 'skipped', detail: 'this release has no language packs; it contains English and Swedish' };
       const read = () => JSON.parse(fsx.readFileSync(file, 'utf8')).installed ?? [];
       const wanted = config.languages;
       if (!wanted || (wanted.length === read().length && wanted.every((l) => read().includes(l)))) {
@@ -268,7 +270,15 @@ export async function runInstall({ config, env, deps, ctxOverride = {} }) {
       await projectApi().insertSettingsIfMissing(buildSettingsRows(config));
       const mailRow = mailProviderRow(env);
       if (mailRow) await projectApi().setSetting(mailRow);
-      return { status: 'done', detail: `only missing settings were added${mailRow ? `; mail_provider = ${mailRow.value}` : ''}` };
+      let languageNote = '';
+      if (config.onlyLanguage) {
+        const changed = await sb().query(ctx.ref, onlyLanguageSql(config.onlyLanguage));
+        ctx.languageSet = Array.isArray(changed) && changed.length > 0;
+        languageNote = ctx.languageSet
+          ? `; the only language is ${config.onlyLanguage}`
+          : '; the site already has an admin, so its language settings were left as they are (Admin → Settings)';
+      }
+      return { status: 'done', detail: `only missing settings were added${languageNote}${mailRow ? `; mail_provider = ${mailRow.value}` : ''}` };
     },
 
     // ── 10b ── system pages in block form, after settings so the owner's name is known
@@ -278,7 +288,8 @@ export async function runInstall({ config, env, deps, ctxOverride = {} }) {
       if (!fsx.existsSync(path)) return { status: 'skipped', detail: 'this release has no system pages in block form' };
       const file = JSON.parse(fsx.readFileSync(path, 'utf8'));
       const pages = fillSystemPages(file, config.site.ownerName || config.site.name)
-        .filter((p) => p.lang === 'en' || !ctx.languages || ctx.languages.includes(p.lang));
+        .filter((p) => (config.onlyLanguage ? p.lang === config.onlyLanguage : p.lang === 'en' || !ctx.languages || ctx.languages.includes(p.lang)));
+      if (!pages.length) return { status: 'skipped', detail: `there are no ready-made pages in ${config.onlyLanguage}; the built-in pages are shown` };
       const inserted = await sb().query(ctx.ref, systemPagesSql(pages));
       const n = Array.isArray(inserted) ? inserted.length : 0;
       if (n === 0) return { status: 'skipped', detail: 'the system pages already exist' };
@@ -309,7 +320,12 @@ export async function runInstall({ config, env, deps, ctxOverride = {} }) {
       } else {
         project = await api.createProject(vercelProjectBody(config));
       }
-      await api.upsertEnv(project.id, buildVercelEnv({ supabaseUrl: ctx.projectUrl, anonKey: ctx.anonKey, config, turnstileSiteKey: env.VITE_TURNSTILE_SITE_KEY }));
+      const vars = buildVercelEnv({ supabaseUrl: ctx.projectUrl, anonKey: ctx.anonKey, config, turnstileSiteKey: env.VITE_TURNSTILE_SITE_KEY });
+      // Goes with the setting above: not when that was left as the admin has it, nor over a value that is already there
+      if (ctx.languageSet && (created || !(await api.listEnv(project.id)).some((e) => e.key === 'VITE_DEFAULT_LANGUAGE'))) {
+        vars.push({ ...vars[0], key: 'VITE_DEFAULT_LANGUAGE', value: config.onlyLanguage });
+      }
+      await api.upsertEnv(project.id, vars);
       let domainNote = '';
       if (config.vercel.domain) {
         const d = await api.addDomain(project.id, config.vercel.domain);

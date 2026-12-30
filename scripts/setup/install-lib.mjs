@@ -123,13 +123,13 @@ export const STRIPE_WEBHOOK_EVENTS = [
 // ── Arguments ───────────────────────────────────────────────────────────────
 
 export function parseInstallArgs(argv) {
-  const out = { config: undefined, ref: undefined, dryRun: false, help: false, yes: false, confirm: undefined, unknown: [] };
+  const out = { config: undefined, ref: undefined, lang: undefined, dryRun: false, help: false, yes: false, confirm: undefined, unknown: [] };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--dry-run') out.dryRun = true;
     else if (a === '--help' || a === '-h') out.help = true;
     else if (a === '--yes') out.yes = true;
-    else if (a === '--config' || a === '--ref' || a === '--confirm') {
+    else if (a === '--config' || a === '--ref' || a === '--lang' || a === '--confirm') {
       const v = argv[i + 1];
       if (v === undefined || v.startsWith('--')) out.unknown.push(`${a} (missing value)`);
       else {
@@ -239,6 +239,14 @@ export function validateConfig(input) {
     if (!Array.isArray(c.languages) || c.languages.some((l) => typeof l !== 'string' || !/^[a-z]{2}$/.test(l))) errors.push('languages must be a list of two-letter codes, e.g. ["sv"] ([] = English only)');
     else languages = [...new Set(c.languages)].filter((l) => l !== 'en');
   }
+  // A site in one language: that pack and no other is installed, and visitors are offered no other language.
+  const onlyLanguage = c.onlyLanguage == null || c.onlyLanguage === '' ? null : c.onlyLanguage;
+  if (onlyLanguage !== null) {
+    const pack = onlyLanguage === 'en' ? [] : [onlyLanguage];
+    if (typeof onlyLanguage !== 'string' || !/^[a-z]{2}$/.test(onlyLanguage)) errors.push('onlyLanguage (--lang) must be a two-letter code, e.g. "sv"');
+    else if (languages?.some((l) => l !== onlyLanguage)) errors.push('languages names more languages than onlyLanguage. Leave one of them out.');
+    else languages = pack;
+  }
 
   let modules = null;
   if (c.modules != null) {
@@ -314,6 +322,7 @@ export function validateConfig(input) {
     },
     vercel: { projectName: vcName, team, domain, deploy: vc.deploy !== false },
     languages,
+    onlyLanguage,
     modules,
     tax,
     integrations: { stripeWebhook: integ.stripeWebhook === true },
@@ -364,6 +373,37 @@ export async function askLanguages(ask, packs, { installed = [] } = {}) {
   }
 }
 
+// Asked first: with one language only there is nothing more to ask. Enter = no. Returns a code or null.
+export async function askOnlyLanguage(ask, packs) {
+  const list = [...packs.map((p) => `${p.code} = ${p.name}`), 'en = English'].join(', ');
+  let question = `Should the site be in one language only? (${list}; Enter = no)`;
+  for (;;) {
+    const word = (await ask(question, { fallback: '' })).trim().toLowerCase();
+    if (!word || word === 'no') return null;
+    const code = word === 'english' ? 'en' : packs.find((p) => p.name.toLowerCase() === word)?.code ?? word;
+    if (!unknownLanguage(code, packs)) return code;
+    question = `There is no language pack for ${word}. Choose one of ${list}, or Enter for more than one language`;
+  }
+}
+
+// The problem with a language that has no pack, or null. English is built in.
+export function unknownLanguage(code, packs) {
+  if (code === 'en' || packs.some((p) => p.code === code)) return null;
+  return `There is no language pack for "${code}". The languages are: ${['en', ...packs.map((p) => p.code)].join(', ')}.`;
+}
+
+// What stays in English on a site in one language. Said before anything is installed.
+export function onlyLanguageNotes(config, { pageLanguages, legalLanguages }) {
+  const code = config.onlyLanguage;
+  if (!code || code === 'en') return [];
+  const notes = [];
+  if (!pageLanguages.includes(code)) notes.push(`There are no ready-made block pages in "${code}". The built-in pages are shown instead, in that language, until you make your own in Admin → Pages.`);
+  if (!legalLanguages.includes(code)) notes.push(`The templates for the privacy policy, the terms and the accessibility statement are not translated to "${code}" and are shown in English. Write your own in Admin → Pages.`);
+  if (code !== 'sv') notes.push('What a buyer reads about the right of withdrawal, and the details about the seller in receipts, are in English.');
+  if (config.supabase.seed) notes.push('The example course and the example page are in English.');
+  return notes;
+}
+
 export async function fillConfigInteractively(raw, ask, { availableLanguages = [] } = {}) {
   const c = structuredClone(raw ?? {});
   c.site ??= {};
@@ -387,8 +427,9 @@ export async function fillConfigInteractively(raw, ask, { availableLanguages = [
     await need(c.supabase, 'region', 'Supabase region (e.g. eu-north-1)', 'eu-north-1');
   }
   await need(c.vercel, 'projectName', 'Vercel project name', slugify(c.site.name || 'openloam'));
-  if (c.languages === undefined && availableLanguages.length) {
-    c.languages = await askLanguages(ask, availableLanguages);
+  if (c.languages === undefined && !c.onlyLanguage && availableLanguages.length) {
+    if (c.onlyLanguage === undefined) c.onlyLanguage = await askOnlyLanguage(ask, availableLanguages);
+    if (!c.onlyLanguage) c.languages = await askLanguages(ask, availableLanguages);
   }
   if (c.ref === undefined) c.ref = (await ask('Release (git tag, Enter = current checkout)', { fallback: '' })).trim() || null;
   return c;
@@ -643,6 +684,18 @@ export function buildSettingsRows(config) {
   return rows;
 }
 
+// The language settings of a site in one language. A migration has already saved default_language = 'en', so the
+// value must be replaced, but never one that somebody has chosen: only an admin can, so it is written only while
+// there is no admin (the first one is created in a later step). No row back ⇒ nothing was changed.
+export function onlyLanguageSql(code) {
+  if (!/^[a-z]{2}$/.test(code ?? '')) throw new Error('invalid language code');
+  return `INSERT INTO public.admin_settings (key, value)
+SELECT v.key, v.value FROM (VALUES ('default_language', '${code}'), ('languages', '${JSON.stringify({ v: 1, enabled: [code] })}')) AS v(key, value)
+WHERE NOT EXISTS (SELECT 1 FROM public.profiles WHERE is_admin)
+ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()
+RETURNING key;`;
+}
+
 // ── System pages in block form ───────────────────────────────────────
 
 const escapeHtmlText = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -853,7 +906,7 @@ export function buildPlan(config, { env = {} } = {}) {
     'Token: SUPABASE_ACCESS_TOKEN' + (config.vercel.deploy ? ', VERCEL_TOKEN' : '') + ', SUPABASE_DB_PASSWORD (environment or prompt)',
   ]);
   add('source', config.ref ? `Fetch release ${config.ref}` : 'Use the current checkout', config.ref ? ['git clone --depth 1 --branch <ref> into a temporary directory'] : ['Warning: no release chosen (--ref)']);
-  add('languages', config.languages ? `Languages: ${['en', ...config.languages].join(', ')}` : 'Languages: as in the code', ['Writes languages.json and the generated language files' + (config.ref ? ' in the fetched release' : ' in the current checkout')]);
+  add('languages', config.onlyLanguage ? `Language: only ${config.onlyLanguage}` : config.languages ? `Languages: ${['en', ...config.languages].join(', ')}` : 'Languages: as in the code', ['Writes languages.json and the generated language files' + (config.ref ? ' in the fetched release' : ' in the current checkout')]);
   add('project', sb.projectRef ? `Use the Supabase project ${sb.projectRef}` : `Create or reuse the Supabase project "${sb.projectName}"`, [
     ...(sb.projectRef ? [] : [`Organization ${sb.organization}, region ${sb.region}`, 'Checks the Free limit of two active projects per user (all organizations)']),
     'Fetches the API keys (anon, service_role) into memory',
@@ -863,8 +916,8 @@ export function buildPlan(config, { env = {} } = {}) {
   add('secrets', 'Edge function secrets', ['CRON_SECRET is generated (64 hex characters), SITE_URL + optional secrets from the environment', 'Written to a temporary file (600) that is deleted', 'Only those that differ are set (compared by digest)']);
   add('functions', 'Deploy edge functions', ['supabase functions deploy --yes (verify_jwt per function from supabase/config.toml)']);
   add('cron', 'Vault and cron jobs', ['cron_secret and project_url in Vault', 'scripts/setup/cron.sql (+ cron-discord.sql if Discord is configured)', 'The fingerprint is printed, never the value']);
-  add('settings', 'Site settings in admin_settings', ['Only sets what is missing: ' + buildSettingsRows(config).map((r) => r.key).join(', '), ...(mailProviderRow(env) ? ['mail_provider follows MAIL_PROVIDER'] : [])]);
-  add('pages', 'System pages in block form', ['Start page, module pages and legal pages (English, and Swedish if installed), published from scripts/setup/system-pages.json', 'Pages that already exist are left alone']);
+  add('settings', 'Site settings in admin_settings', ['Only sets what is missing: ' + buildSettingsRows(config).map((r) => r.key).join(', '), ...(mailProviderRow(env) ? ['mail_provider follows MAIL_PROVIDER'] : []), ...(config.onlyLanguage ? [`default_language and languages: only ${config.onlyLanguage} (not if the site already has an admin)`] : [])]);
+  add('pages', 'System pages in block form', [`Start page, module pages and legal pages (${config.onlyLanguage ? `only in ${config.onlyLanguage}, if they exist` : 'English, and Swedish if installed'}), published from scripts/setup/system-pages.json`, 'Pages that already exist are left alone']);
   if (config.vercel.deploy) {
     add('vercel', `The Vercel project "${config.vercel.projectName}"`, [
       'Creates the project (Vite) if missing, environment variables for Production (VITE_*, no secrets)',

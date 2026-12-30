@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { packChoices, readInstalled } from '../lang/lib.mjs';
-import { askLanguages, askOwnerName } from './install-lib.mjs';
+import { askLanguages, askOnlyLanguage, askOwnerName } from './install-lib.mjs';
 import { createAsk } from './install-node.mjs';
 
 const file = process.argv[2];
@@ -28,7 +28,15 @@ if (!config.site.ownerName) {
   console.log(`Site owner: ${config.site.ownerName}. Saved in ${file}.`);
 }
 const packs = packChoices(root);
-if (config.languages === undefined && packs.length) {
+if (config.languages === undefined && config.onlyLanguage === undefined && packs.length) {
+  const only = await askOnlyLanguage(ask, packs);
+  if (only) {
+    config.onlyLanguage = only;
+    save();
+    console.log(`The only language: ${only}. Saved in ${file}.`);
+  }
+}
+if (config.languages === undefined && !config.onlyLanguage && packs.length) {
   config.languages = await askLanguages(ask, packs, { installed: readInstalled(root) });
   save();
   console.log(`Languages: ${['en', ...config.languages].join(', ')}. Saved in ${file}.`);

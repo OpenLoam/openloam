@@ -100,6 +100,13 @@ function world() {
           return json(201, []);
         }
         if (q.includes('make_admin')) return json(201, [{ admin_id: 'uuid' }]);
+        if (q.includes("'default_language'")) {
+          // As the query says: written only while there is no admin
+          const code = /'default_language', '([a-z]{2})'/.exec(q)![1];
+          if (!q.includes('NOT EXISTS (SELECT 1 FROM public.profiles WHERE is_admin)') || st.users.size) return json(201, []);
+          st.settings.set('default_language', code).set('languages', /'languages', '([^']+)'/.exec(q)![1]);
+          return json(201, [{ key: 'default_language' }, { key: 'languages' }]);
+        }
         if (q.includes('jsonb_to_recordset')) {
           st.pagesSql.push(q);
           return json(201, st.pagesSql.length === 1 ? [{ system_key: 'start', lang: 'en' }] : []);
@@ -681,5 +688,61 @@ describe('runTeardown', () => {
     const empty = world();
     const r2 = await runTeardown({ config: config(), env: env(), deps: empty.deps, confirm: 'x' });
     expect(r2.removed).toEqual([]);
+  });
+});
+
+describe('a site in one language', () => {
+  const envKeys = (vars: unknown) => (vars as { key: string; value: string }[]).filter((v) => v.key === 'VITE_DEFAULT_LANGUAGE').map((v) => v.value);
+
+  it('gets only that language: pack, settings, pages and the build variable', async () => {
+    const { st, deps } = world();
+    st.settings.set('default_language', 'en'); // as the migration leaves it
+    const r = await runInstall({ config: config({ onlyLanguage: 'sv' }), env: env(), deps });
+    expect(r.ok, st.log.join('\n')).toBe(true);
+    expect(st.settings.get('default_language')).toBe('sv');
+    expect(JSON.parse(st.settings.get('languages')!)).toEqual({ v: 1, enabled: ['sv'] });
+    expect(st.pagesSql[0]).toContain('"lang":"sv"');
+    expect(st.pagesSql[0]).not.toContain('"lang":"en"');
+    expect(envKeys(st.vercelEnv)).toEqual(['sv']);
+  });
+
+  it('a second run changes nothing that the admin has chosen since', async () => {
+    const { st, deps } = world();
+    await runInstall({ config: config({ onlyLanguage: 'sv' }), env: env(), deps });
+    st.settings.set('default_language', 'en').set('languages', '{"v":1,"enabled":["sv","en"]}');
+    st.vercelExistingEnv = [
+      { id: 'e1', key: 'VITE_SUPABASE_URL', value: `https://${REF}.supabase.co` }, { id: 'e2', key: 'VITE_DEFAULT_LANGUAGE', value: 'en' },
+    ] as typeof st.vercelExistingEnv;
+    const r = await runInstall({ config: config({ onlyLanguage: 'sv' }), env: env(), deps });
+    expect(r.ok, st.log.join('\n')).toBe(true);
+    expect(st.settings.get('default_language')).toBe('en');
+    expect(st.settings.get('languages')).toContain('"en"');
+    expect(envKeys(st.vercelEnv)).toEqual([]);
+  });
+
+  it('a site that already has an admin keeps its language, also in the build', async () => {
+    const { st, deps } = world();
+    await runInstall({ config: config(), env: env(), deps });
+    st.vercelExistingEnv = [{ id: 'e1', key: 'VITE_SUPABASE_URL', value: `https://${REF}.supabase.co` }] as typeof st.vercelExistingEnv;
+    const r = await runInstall({ config: config({ onlyLanguage: 'sv' }), env: env(), deps });
+    expect(r.ok, st.log.join('\n')).toBe(true);
+    expect(st.settings.has('languages')).toBe(false);
+    expect(envKeys(st.vercelEnv)).toEqual([]);
+  });
+
+  it('a language without ready-made pages gets none, not the English ones', async () => {
+    const { st, deps } = world();
+    const r = await runInstall({ config: config({ onlyLanguage: 'de' }), env: env(), deps });
+    expect(r.ok, st.log.join('\n')).toBe(true);
+    expect(st.pagesSql).toEqual([]);
+    expect(st.execs.some((e) => e.args.slice(1).join(' ') === 'set de')).toBe(true);
+  });
+
+  it('without the option nothing about languages is written', async () => {
+    const { st, deps } = world();
+    await runInstall({ config: config(), env: env(), deps });
+    expect(st.settings.has('languages')).toBe(false);
+    expect(envKeys(st.vercelEnv)).toEqual([]);
+    expect(st.pagesSql[0]).toContain('"lang":"en"');
   });
 });
