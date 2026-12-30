@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { ImageMetadataError, stripImageMetadataBytes } from '../stripImageMetadata';
 import { MEDIA_UPLOAD_OPTIONS } from '../mediaFolders';
+import { isMissingColumn } from '@/lib/campaignPagesAdmin';
 import { prepareImageBytes, withExtension, type ImageConverter } from '../prepareImage';
 import { supabase } from '@/integrations/supabase/client';
 import {
@@ -203,7 +204,11 @@ export async function fetchTakenSlugs(table: 'courses' | 'lessons'): Promise<Set
 
 export type ImportProgress = { step: 'upload' | 'write'; done: number; total: number };
 
-export type ImportResult = { courseId: string; title: string; slug: string; skippedLessons: number };
+export type ImportResult = {
+  courseId: string; title: string; slug: string; skippedLessons: number;
+  /** The file had captions, but the site's database can't store them yet. */
+  captionsLeftOut: boolean;
+};
 
 /** Columns outside the export format that the duplication sets on the new course. */
 export type CourseInsertExtras = { source_course_id?: string | null; listed?: boolean };
@@ -220,12 +225,19 @@ function randomSlugSuffix(): string {
  * `fetchTakenSlugs` can miss a taken slug; the uniqueness error (23505) then gives a new
  * attempt with a random suffix instead of the duplication failing.
  */
-async function insertCourseRow(row: Record<string, unknown>): Promise<{ id: string; slug: string }> {
+async function insertCourseRow(row: Record<string, unknown>): Promise<{ id: string; slug: string; captionsLeftOut: boolean }> {
   const base = row.slug as string;
+  let captionsLeftOut = false;
   for (let attempt = 0; ; attempt++) {
     const slug = attempt === 0 ? base : `${base}-${randomSlugSuffix()}`;
     const { data, error } = await db.from('courses').insert({ ...row, slug }).select('id').single();
-    if (!error) return { id: data.id as string, slug };
+    if (!error) return { id: data.id as string, slug, captionsLeftOut };
+    // The site's database lacks the column: the course is worth more than its captions
+    if (row.trailer_captions && isMissingColumn(error)) {
+      delete row.trailer_captions;
+      captionsLeftOut = true;
+      continue;
+    }
     const slugTaken = error.code === '23505' && /slug/.test(`${error.message} ${error.details ?? ''}`);
     if (!slugTaken || attempt >= SLUG_RETRIES) throw error;
   }
@@ -241,7 +253,7 @@ export async function insertCourseDoc(
   doc: CourseDoc,
   onProgress?: (p: ImportProgress) => void,
   extras: CourseInsertExtras = {},
-): Promise<{ courseId: string; slug: string }> {
+): Promise<{ courseId: string; slug: string; captionsLeftOut: boolean }> {
   const resolved = structuredClone(doc);
   const [courseSlugs, lessonSlugs] = await Promise.all([
     fetchTakenSlugs('courses'),
@@ -253,11 +265,14 @@ export async function insertCourseDoc(
   }
 
   const rows = exportToRows(resolved);
+  // Only sent when there are any, so that an import also works before the column exists
+  const { trailer_captions, ...rest } = rows.course;
+  const courseRow = trailer_captions ? rows.course : rest;
   const totalWrites = 1 + rows.modules.length;
   let courseId: string | null = null;
   try {
     onProgress?.({ step: 'write', done: 0, total: totalWrites });
-    const course = await insertCourseRow({ ...rows.course, ...extras });
+    const course = await insertCourseRow({ ...courseRow, ...extras });
     courseId = course.id;
     resolved.slug = course.slug;
     onProgress?.({ step: 'write', done: 1, total: totalWrites });
@@ -278,7 +293,7 @@ export async function insertCourseDoc(
       }
       onProgress?.({ step: 'write', done: i + 2, total: totalWrites });
     }
-    return { courseId, slug: resolved.slug };
+    return { courseId, slug: resolved.slug, captionsLeftOut: course.captionsLeftOut };
   } catch (e) {
     if (courseId) {
       const { error } = await db.from('courses').delete().eq('id', courseId);
@@ -386,6 +401,7 @@ export async function importCourse(
       courseId: written.courseId,
       title: resolved.title,
       slug: written.slug,
+      captionsLeftOut: written.captionsLeftOut,
       skippedLessons: parsed.skippedLessons.length,
     };
   } catch (e) {

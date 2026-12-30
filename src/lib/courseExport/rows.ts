@@ -43,6 +43,7 @@ export const COURSE_COLUMNS = {
   updated_at: 'exclude',
   language: 'export',
   trailer_url: 'export',
+  trailer_captions: 'export',
   certificate_mode: 'exclude', // an imported course starts without certificates
   course_goal_enabled: 'export',
   coaching_price_cents: 'export',

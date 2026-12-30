@@ -1,3 +1,4 @@
+import { captionsToJson, parseTrailerCaptions } from '@/lib/trailerCaptions';
 import {
   CURRENT_VERSION,
   FORMAT_NAME,
@@ -108,6 +109,7 @@ export function rowsToExport(
     description: course.description,
     coverImage: course.cover_image_url,
     trailerUrl: plainUrl(course.trailer_url),
+    trailerCaptions: parseTrailerCaptions(course.trailer_captions),
     courseGoalEnabled: course.course_goal_enabled,
     pricing: {
       isFree: course.is_free,
@@ -205,6 +207,7 @@ export function exportToRows(doc: CourseDoc): RowsFromDoc {
       is_published: false,
       language: doc.language,
       trailer_url: doc.trailerUrl ?? null,
+      trailer_captions: captionsToJson(parseTrailerCaptions(doc.trailerCaptions)),
       course_goal_enabled: doc.courseGoalEnabled,
       coaching_price_cents: doc.pricing.coachingPriceCents,
       coaching_cal_url: doc.pricing.coachingCalUrl,

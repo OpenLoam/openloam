@@ -12,6 +12,12 @@ export const HIDDEN_LINK_COLUMNS = {
   courses: ['coaching_cal_url'],
 } as const;
 
+/**
+ * Readable, but not in the list below: it can be long, only a few courses have it, and a list with a column that the
+ * site's database lacks would stop every course from loading. Read with `fetchTrailerCaptions`.
+ */
+export const COURSE_SEPARATE_COLUMN = 'trailer_captions';
+
 export const EVENT_COLUMNS =
   'id, title, title_en, description, description_en, translations, event_type, recurrence_rule, recurrence_day, recurrence_count, recurrence_until, start_time, end_time, duration_minutes, location_type, location_name, max_participants, price_type, price_cents, currency, donation_url, is_published, discord_scheduled_event_id, created_at, updated_at';
 

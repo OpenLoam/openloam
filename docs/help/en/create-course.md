@@ -16,6 +16,15 @@ Tips:
 - Paid video should come from a service that can limit playback to your own domain. YouTube is only suitable for open material.
 - **Attachments are not locked.** Only people who can open the lesson see them there, but anyone who gets the link to a file can open it without logging in, for example if a participant shares it. Do not attach files that must stay behind a purchase.
 
+## Captions for the trailer
+
+A film with speech needs captions, for people who cannot hear it and for those who watch without sound.
+
+- **The trailer is on a video service** (Bunny, Vimeo or YouTube): add the captions there.
+- **The trailer is a link to a video file:** a field for captions appears under the link. Choose a .vtt file (WebVTT) and its language, and save the course. The captions are switched on from the start, and visitors can turn them off in the player.
+
+The captions are saved with the course and follow along when you export or duplicate it. If you change the link to another film, choose a caption file for that one. If the field does not appear for a video file, the site's database needs to be updated first.
+
 Related: "Cohorts and drip", "Remove participants", "Export and import a course".
 
 ## Delete a course

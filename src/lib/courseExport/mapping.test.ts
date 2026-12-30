@@ -19,6 +19,7 @@ const course: CourseRow = {
   updated_at: '2026-01-02T00:00:00Z',
   language: 'en',
   trailer_url: 'https://iframe.mediadelivery.net/embed/1/2',
+  trailer_captions: { lang: 'en', vtt: 'WEBVTT\n\n00:00.000 --> 00:02.000\nHello\n' },
   course_goal_enabled: true,
   certificate_mode: 'lessons',
   coaching_price_cents: 5000,
