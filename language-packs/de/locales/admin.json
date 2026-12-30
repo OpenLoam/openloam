@@ -386,7 +386,7 @@
     "coverUrl": "Titelbild (URL)",
     "trailer": "Kurstrailer (URL)",
     "trailerPlaceholder": "Link von Bunny, Vimeo oder YouTube oder direkte Video-URL",
-    "trailerHint": "Wird auf der Seite des Kurses angezeigt. Unterstützt Links von Bunny, Vimeo und YouTube sowie direkte Videodateien (mp4 usw.). Eine Videodatei kann hier keine Untertitel haben. Wird im Film gesprochen, ist ein Link zu einem Dienst besser, bei dem du Untertitel hinzufügen kannst.",
+    "trailerHint": "Wird auf der Seite des Kurses angezeigt. Unterstützt Links von Bunny, Vimeo und YouTube sowie direkte Videodateien (mp4 usw.). Wird im Film gesprochen, braucht er Untertitel: Füge sie bei einer Videodatei unten hinzu, sonst beim Videodienst.",
     "language": "Kurssprache",
     "languageHint": "Der Kurs wird nur Besuchern angezeigt, die diese Sprache der Oberfläche verwenden.",
     "free": "Kostenloser Kurs",
