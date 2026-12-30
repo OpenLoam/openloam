@@ -105,7 +105,11 @@ describe('MenuSettings', () => {
     const about = within(screen.getByTestId('menu-4'));
     fireEvent.keyDown(about.getByLabelText('Mål'), { key: 'Enter' });
     expect(await screen.findByRole('option', { name: 'Planen (Utkast)' })).toBeInTheDocument();
-    fireEvent.keyDown(screen.getByRole('option', { name: 'More about us' }), { key: 'Enter' });
+    fireEvent.keyDown(screen.getByRole('option', { name: 'Planen (Utkast)' }), { key: 'Enter' });
+    expect(await about.findByText(i18n.t('admin:menu.pageHiddenHint'))).toBeInTheDocument();
+    fireEvent.keyDown(about.getByLabelText('Mål'), { key: 'Enter' });
+    fireEvent.keyDown(await screen.findByRole('option', { name: 'More about us' }), { key: 'Enter' });
+    await vi.waitFor(() => expect(about.queryByText(i18n.t('admin:menu.pageHiddenHint'))).toBeNull());
     await vi.waitFor(() => expect(about.getByLabelText('Etikett (English)')).toHaveValue('More about us'));
     await vi.waitFor(() => expect(save).not.toBeDisabled());
     fireEvent.click(save);

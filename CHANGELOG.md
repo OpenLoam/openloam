@@ -23,6 +23,8 @@ What counts as a breaking change for this project is described in
 - The logo no longer shows in a larger size for a moment when changing page.
 - A refunded payment for an event keeps the event's name in Admin → Payments
   when the same date has been bought again.
+- A menu item for one of the site's own pages is hidden while the page is a draft
+  or deleted, instead of leading visitors to a page that is not there.
 
 ## [0.1.0] - 2026-12-30
 

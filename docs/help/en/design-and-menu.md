@@ -17,7 +17,7 @@ The menu lists the choices in the site header, in the order shown. Each choice p
 
 Choices that point to a module you have switched off are hidden automatically. The menu has its own save button. Links must start with https:// or be a path on your own site.
 
-Your own pages can be picked too: choose the type **Page**. The page's title becomes the label, and visitors get the address in their own language. A page marked as a draft cannot be opened by visitors, but its menu choice is shown. The same goes for a page you have deleted, so remove its menu choice too.
+Your own pages can be picked too: choose the type **Page**. The page's title becomes the label, and visitors get the address in their own language. While a page is a draft, its menu choice is hidden from visitors, and it comes back when you publish the page. The choice for a page you have deleted is hidden too, until you remove it from the menu.
 
 For a **Custom link** and for the menu's contact button you can type an address or use **Choose a page** to pick a page, course, service, blog post or active campaign. These have one address for all visitors, in the site's default language. You get a warning if visitors cannot open the page.
 

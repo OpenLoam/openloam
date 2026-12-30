@@ -91,6 +91,11 @@ export function MenuSettings() {
   const [pagesWanted, setPagesWanted] = useState(false);
   const hasOwnPage = form.items.some((i) => [i, ...(i.children ?? [])].some((x) => x.type === 'page' && blockPageSlug(x.target)));
   const { lists: { page: ownPages } } = useLinkTargets(pagesWanted || hasOwnPage ? ['page'] : []);
+  /** Known only once the pages have been read. */
+  const isHiddenPage = (item: NavItem) => {
+    const slug = item.type === 'page' && blockPageSlug(item.target);
+    return !!slug && !!ownPages && !ownPages.some((p) => p.id === slug && p.state === 'public');
+  };
   const ownPageLabel = (target: string): NavItem['label'] => {
     const page = ownPages?.find((p) => p.id === blockPageSlug(target));
     const titles = Object.entries(page?.titles ?? {}).map(([lang, title]) => [lang, (title ?? '').slice(0, MAX_LABEL_LENGTH)]);
@@ -292,6 +297,7 @@ export function MenuSettings() {
           ))}
         </div>
         {campaignsOff && <p className="text-xs text-amber-800">{t('menu.moduleOffHint')}</p>}
+        {isHiddenPage(item) && <p className="text-xs text-amber-800">{t('menu.pageHiddenHint')}</p>}
         {item.type === 'module' && enabled[item.target as ModuleId] === false && (
           <p className="text-xs text-amber-800">{t('menu.moduleOffHint')}</p>
         )}

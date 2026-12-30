@@ -6,6 +6,7 @@ import { allEnabled } from '@/modules/settings';
 const content = (): HeaderContent => ({
   navigation: { v: 1, items: [{ type: 'page', target: 'about', label: { sv: 'Lärande', en: 'Learning' } }] },
   enabled: { ...allEnabled(), blog: false },
+  menuPages: { more: true, plan: false },
   settings: { siteName: 'Site', logoUrl: 'https://cdn.example/logo.png', navCtaEnabled: false, navCtaLabels: { en: 'Contact', sv: 'Kontakt' }, navCtaHref: '/sv/contact' },
   design: { style: 'dark', layout: 'logoCenter', linkStyle: 'pill' },
 });
@@ -42,7 +43,7 @@ describe('header cache', () => {
       user: { email: 'kim@example.com' },
     } as Partial<HeaderContent>);
     const saved = JSON.parse(stored()!);
-    expect(Object.keys(saved).sort()).toEqual(['design', 'modules', 'navigation', 'settings', 'v']);
+    expect(Object.keys(saved).sort()).toEqual(['design', 'menuPages', 'modules', 'navigation', 'settings', 'v']);
     expect(Object.keys(saved.settings).sort()).toEqual(['logoUrl', 'navCtaEnabled', 'navCtaHref', 'navCtaLabels', 'siteName']);
     expect(Object.keys(saved.design).sort()).toEqual(['layout', 'linkStyle', 'style']);
     expect(stored()).not.toMatch(/kim|secret/i);
