@@ -5,7 +5,7 @@ import * as fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   CRON_SECRET_RE, EXPERIMENTAL_WARNING, MODULE_IDS, OPTIONAL_EDGE_SECRETS, STEP_DESCRIPTIONS, buildAuthConfig, buildCaptchaConfig, buildEdgeSecrets, buildPlan,
-  buildSettingsRows, buildVercelEnv, checkProjectLimit, freeLimitMessage, createRedactor, diffSecrets, envFileContent, fillConfigInteractively, askLanguages, askOwnerName, askOnlyLanguage, onlyLanguageNotes, onlyLanguageSql, unknownLanguage, parseLanguageAnswer,
+  buildSettingsRows, buildVercelEnv, checkProjectLimit, freeLimitMessage, createRedactor, diffSecrets, envFileContent, fillConfigInteractively, askLanguages, askOwnerName, askDiscordKeys, askOnlyLanguage, onlyLanguageNotes, onlyLanguageSql, unknownLanguage, parseLanguageAnswer,
   fingerprint, generateCronSecret, isValidRef, makeAdminSql, mergeAllowList, nodeMajor, parseDeployUrl, parseInstallArgs,
   mailKeyWarning, mailProviderProblem, mailProviderRow,
   classifyStripeKey, fillSystemPages, pickKeys, sha256Hex, systemPagesSql, validateConfig, vaultSecretsSql, writeSecretFile,
@@ -539,5 +539,19 @@ describe('a site in one language', () => {
 
   it('the settings query refuses anything but a language code', () => {
     expect(() => onlyLanguageSql("sv'; --")).toThrow();
+  });
+});
+
+describe('the questions about Discord', () => {
+  it('asks only for what is missing, hides the secrets and asks again for a wrong value', async () => {
+    const token = `${'a'.repeat(24)}.abcdef.${'b'.repeat(30)}`;
+    const answers = ['12', '1'.repeat(18), 'c'.repeat(32), token];
+    const asked: boolean[] = [];
+    const said: string[] = [];
+    const ask = async (_q: string, o: { secret?: boolean }) => { asked.push(Boolean(o.secret)); return answers.shift()!; };
+    const got = await askDiscordKeys({ DISCORD_GUILD_ID: '2'.repeat(18) }, ask, (m: string) => said.push(m));
+    expect(got).toEqual({ DISCORD_CLIENT_ID: '1'.repeat(18), DISCORD_CLIENT_SECRET: 'c'.repeat(32), DISCORD_BOT_TOKEN: token });
+    expect(asked).toEqual([false, false, true, true]);
+    expect(said).toEqual(['DISCORD_CLIENT_ID has the wrong format (17-20 digits). Try again.']);
   });
 });

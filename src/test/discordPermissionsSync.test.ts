@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { DISCORD_BOT_PERMISSIONS } from '../../scripts/setup/install-lib.mjs';
 import { REQUIRED_BOT_PERMISSIONS } from '../../supabase/functions/_shared/discordPermissions';
 
 // The admin's Discord check must ask for the same permissions as the guide tells people to give.
@@ -18,6 +19,7 @@ describe('the bot permissions match the Discord guide', () => {
 
     const inviteBits = Number(/scope=bot&permissions=(\d+)/.exec(text)?.[1]);
     expect(REQUIRED_BOT_PERMISSIONS.reduce((sum, p) => sum + p.bit, 0)).toBe(inviteBits);
+    expect(DISCORD_BOT_PERMISSIONS).toBe(String(inviteBits)); // the link the setup script prints
   });
 
   it('every permission is one exact bit', () => {

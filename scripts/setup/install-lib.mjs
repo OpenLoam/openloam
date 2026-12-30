@@ -103,7 +103,7 @@ export const OPTIONAL_EDGE_SECRETS = [
   'RESEND_API_KEY', 'BREVO_API_KEY', 'MAIL_PROVIDER', 'FROM_EMAIL', 'SENDER_NAME',
   'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'CAL_WEBHOOK_SECRET',
   'DISCORD_BOT_TOKEN', 'DISCORD_GUILD_ID', 'DISCORD_CLIENT_ID', 'DISCORD_CLIENT_SECRET',
-  'DISCORD_INVITE_URL', 'DISCORD_VOICE_URL',
+  'DISCORD_INVITE_URL', 'DISCORD_VOICE_URL', 'DISCORD_MEMBER_ROLE_ID',
   // Protects the form for free downloads (claim-campaign-freebie). Auth gets the same key in its own step.
   'TURNSTILE_SECRET_KEY',
   // Course certificates as Open Badges, made by scripts/setup/badge-key.mjs.
@@ -112,6 +112,66 @@ export const OPTIONAL_EDGE_SECRETS = [
   // and installation id come from the configuration (payments.platform), see buildEdgeSecrets.
   'STRIPE_PLATFORM_SECRET', 'STRIPE_PLATFORM_SECRET_NEXT',
 ];
+
+// ── Discord ─────────────────────────────────────────────────────────────────
+
+// What integrations.discord needs, in the order the script asks. The two ids are not secret.
+export const DISCORD_KEYS = [
+  { name: 'DISCORD_GUILD_ID', question: 'Discord server id (right-click the server with Developer Mode on -> Copy Server ID)', secret: false, re: /^\d{17,20}$/, form: '17-20 digits' },
+  { name: 'DISCORD_CLIENT_ID', question: 'Discord client id (Developer Portal -> the app -> OAuth2)', secret: false, re: /^\d{17,20}$/, form: '17-20 digits' },
+  { name: 'DISCORD_CLIENT_SECRET', question: 'Discord client secret (the same page)', secret: true, re: /^[A-Za-z0-9_-]{20,100}$/, form: 'letters, digits, _ and -' },
+  { name: 'DISCORD_BOT_TOKEN', question: 'Discord bot token (Developer Portal -> the app -> Bot)', secret: true, re: /^[A-Za-z0-9_-]{18,}\.[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]{20,}$/, form: 'three parts with a dot between them' },
+];
+
+// The first problem with a value, or null. Never contains the value.
+function discordKeyProblem({ name, re, form }, value) {
+  const v = String(value ?? '').trim();
+  if (!v) return `${name} is missing`;
+  return re.test(v) ? null : `${name} has the wrong format (${form})`;
+}
+
+export function discordProblem(env) {
+  const problems = DISCORD_KEYS.map((k) => discordKeyProblem(k, env[k.name])).filter(Boolean);
+  return problems.length ? `integrations.discord is on, but: ${problems.join('; ')}. Correct them in the environment, or unset them and run the script in a terminal: it asks for what is missing.` : null;
+}
+
+// Asks for what the environment lacks, and again for a value in the wrong form. Returns the values asked for.
+export async function askDiscordKeys(env, ask, say = () => {}) {
+  const out = {};
+  for (const key of DISCORD_KEYS) {
+    if (String(env[key.name] ?? '').trim()) continue;
+    for (;;) {
+      const v = (await ask(key.question, { secret: key.secret })).trim();
+      const problem = discordKeyProblem(key, v);
+      if (!problem) {
+        out[key.name] = v;
+        break;
+      }
+      say(`${problem}. Try again.`);
+    }
+  }
+  return out;
+}
+
+// The same permissions as in docs/help/en/discord.md and discord-check (discordPermissionsSync.test.ts compares them)
+export const DISCORD_BOT_PERMISSIONS = '326685953040';
+export const discordInviteUrl = (clientId) => `https://discord.com/oauth2/authorize?client_id=${clientId}&scope=bot&permissions=${DISCORD_BOT_PERMISSIONS}`;
+export const discordRedirectUrl = (projectUrl) => `${projectUrl}/functions/v1/discord-link`;
+
+// What the functions under /api read. Server-side only, so never with a VITE_ prefix.
+const DISCORD_VERCEL_VARS = ['DISCORD_BOT_TOKEN', 'DISCORD_GUILD_ID', 'DISCORD_MEMBER_ROLE_ID', 'DISCORD_FORUM_CHANNEL_ID', 'DISCORD_VOICE_CHANNEL_ID'];
+// Not asked for, since the site works without them. Named at the end when they are missing, with what they turn on.
+const DISCORD_OPTIONAL = {
+  DISCORD_MEMBER_ROLE_ID: 'the role a member gets when linking a Discord account',
+  DISCORD_FORUM_CHANNEL_ID: 'the forum channel for blog posts and newsletters',
+  DISCORD_VOICE_CHANNEL_ID: 'the voice channel for events',
+};
+export const missingDiscordOptions = (env) => Object.entries(DISCORD_OPTIONAL)
+  .filter(([key]) => !String(env[key] ?? '').trim()).map(([key, use]) => `${key} (${use})`);
+export function buildDiscordVercelEnv(env) {
+  return DISCORD_VERCEL_VARS.filter((key) => String(env[key] ?? '').trim())
+    .map((key) => ({ key, value: env[key].trim(), type: 'encrypted', target: ['production'] }));
+}
 
 // Stripe events that stripe-webhook handles (see SESSION_EVENTS and the refund branch in the function)
 export const STRIPE_WEBHOOK_EVENTS = [
@@ -325,7 +385,7 @@ export function validateConfig(input) {
     onlyLanguage,
     modules,
     tax,
-    integrations: { stripeWebhook: integ.stripeWebhook === true },
+    integrations: { stripeWebhook: integ.stripeWebhook === true, discord: integ.discord === true },
     payments,
   };
   if (config.site.contactEmail && !EMAIL_RE.test(config.site.contactEmail)) errors.push('site.contactEmail is not an email address');
@@ -430,6 +490,10 @@ export async function fillConfigInteractively(raw, ask, { availableLanguages = [
   if (c.languages === undefined && !c.onlyLanguage && availableLanguages.length) {
     if (c.onlyLanguage === undefined) c.onlyLanguage = await askOnlyLanguage(ask, availableLanguages);
     if (!c.onlyLanguage) c.languages = await askLanguages(ask, availableLanguages);
+  }
+  if (c.integrations?.discord === undefined) {
+    const answer = (await ask('Set up Discord? You need an app with a bot in the Discord Developer Portal (y/N)', { fallback: '' })).trim();
+    c.integrations = { ...c.integrations, discord: /^y(es)?$/i.test(answer) };
   }
   if (c.ref === undefined) c.ref = (await ask('Release (git tag, Enter = current checkout)', { fallback: '' })).trim() || null;
   return c;
@@ -887,6 +951,7 @@ export const STEP_DESCRIPTIONS = Object.freeze({
   admin: 'Creating the first admin account and emailing a link to choose a password.',
   captcha: 'Turning on the bot check (Cloudflare Turnstile) for sign-up, login and password reset.',
   stripe: 'Connecting payments: a webhook in Stripe, or a check against the payment platform.',
+  discord: 'Connecting Discord: its keys are saved in the steps above, and two things are left for you in Discord.',
   verify: 'Checking the installation: that nothing private can be read without logging in, that the functions start and that the nightly jobs exist.',
   manual: 'Things the script cannot do for you; they are listed at the end.',
 });
@@ -920,7 +985,7 @@ export function buildPlan(config, { env = {} } = {}) {
   add('pages', 'System pages in block form', [`Start page, module pages and legal pages (${config.onlyLanguage ? `only in ${config.onlyLanguage}, if they exist` : 'English, and Swedish if installed'}), published from scripts/setup/system-pages.json`, 'Pages that already exist are left alone']);
   if (config.vercel.deploy) {
     add('vercel', `The Vercel project "${config.vercel.projectName}"`, [
-      'Creates the project (Vite) if missing, environment variables for Production (VITE_*, no secrets)',
+      'Creates the project (Vite) if missing, environment variables for Production (VITE_*, no secrets' + (config.integrations.discord ? ', and the Discord values for the site\'s own server functions, stored encrypted)' : ')'),
       config.vercel.domain ? `Domain ${config.vercel.domain}` : 'No custom domain (the vercel.app address is used)',
       'vercel deploy --prod',
     ]);
@@ -934,7 +999,8 @@ export function buildPlan(config, { env = {} } = {}) {
       'Then connect Stripe in Admin → Payments → Payment settings',
     ]);
   } else if (config.integrations.stripeWebhook) add('stripe', 'Stripe webhook', ['Creates a webhook to stripe-webhook if missing; Stripe shows the signing secret only when it is created']);
+  if (config.integrations.discord) add('discord', 'Discord', ['Bot token, client id, client secret and server id from the environment or a prompt (the secrets are hidden)', 'Stored with the edge function secrets' + (config.vercel.deploy ? ', and for the site\'s own server functions in Vercel (without VITE_)' : ''), 'The redirect address and the link that invites the bot are printed at the end']);
   add('verify', 'Check', ['Leak test, edge functions start, schema_version, cron jobs and Vault (scripts/setup/verify-install.mjs + database queries)']);
-  add('manual', 'Printed as manual steps', ['DNS, email service (Resend or Brevo: account, domain, key), Discord app and bot, Stripe account/keys']);
+  add('manual', 'Printed as manual steps', ['DNS, email service (Resend or Brevo: account, domain, key), ' + (config.integrations.discord ? 'the redirect address and the bot invitation in Discord' : 'Discord app and bot') + ', Stripe account/keys']);
   return steps;
 }
