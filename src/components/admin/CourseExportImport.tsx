@@ -162,6 +162,7 @@ export function ImportCourseButton() {
       const res = await untilDone(importCourse(parsed.cartridge ? withCourseLanguage(parsed, courseLang) : parsed, setProgress, mediaUploadPrefix({ isAdmin, userId: user?.id ?? null })));
       await queryClient.invalidateQueries({ queryKey: ['admin-courses'] });
       toast.success(t('courseExport.imported', { title: res.title }));
+      if (res.captionsLeftOut) toast.warning(t('courseExport.captionsLeftOut'));
       setParsed(null);
     } catch (err) {
       console.error(err);

@@ -9,7 +9,7 @@ import { Check, Loader2, Image as ImageIcon, Target } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Switch } from '@/components/ui/switch';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { TablesUpdate } from '@/integrations/supabase/types';
 import { useTranslation } from 'react-i18next';
@@ -18,7 +18,15 @@ import { useUnsavedForm } from '@/hooks/useUnsavedForm';
 import { useDefaultLanguage } from '@/hooks/useDefaultLanguage';
 import { useLanguages } from '@/hooks/useLanguages';
 import { languageName, pageLanguages, type AppLanguage } from '@/lib/languages';
+import { TrailerCaptionsField } from '@/components/admin/courses/TrailerCaptionsField';
+import { captionsToJson, fetchTrailerCaptions, type TrailerCaptions } from '@/lib/trailerCaptions';
+import { toEmbedUrl } from '@/lib/videoEmbed';
 import { CERTIFICATE_MODES, parseCertificateMode, type CertificateMode } from '@/lib/certificates/store';
+
+/** Matches no course: asks only whether the site can store captions. */
+const NO_COURSE = '00000000-0000-0000-0000-000000000000';
+
+const isVideoFileUrl = (url: string) => !!url.trim() && !toEmbedUrl(url);
 
 function slugify(text: string) {
   return text
@@ -65,9 +73,23 @@ export function CourseDialog({
   const [error, setError] = useState('');
   const [mediaPickerOpen, setMediaPickerOpen] = useState(false);
 
+  // Undefined until they are changed here, so that nothing is sent when they aren't.
+  const [newCaptions, setNewCaptions] = useState<TrailerCaptions | null>();
+  const isVideoFile = isVideoFileUrl(trailerUrl);
+  const savedTrailer = course?.trailer_url ?? '';
+  const { data: savedCaptions } = useQuery({
+    queryKey: ['trailer-captions', course?.id ?? NO_COURSE],
+    queryFn: () => fetchTrailerCaptions(course?.id ?? NO_COURSE),
+    enabled: open && (isVideoFile || isVideoFileUrl(savedTrailer)),
+  });
+  // Captions belong to one film: another address starts without them, unless a file is chosen for it.
+  const captions = newCaptions !== undefined ? newCaptions
+    : trailerUrl.trim() === savedTrailer.trim() ? savedCaptions?.captions ?? null : null;
+  const captionsChanged = newCaptions !== undefined || (!!savedCaptions?.captions && !captions);
+
   const { guard, loaded } = useUnsavedForm({
     title, description, coverUrl, isFree, isPublished, listed, price, priceCompany, coachingPrice, coachingCalUrl,
-    trailerUrl, courseGoalEnabled, language, certificateMode,
+    trailerUrl, newCaptions, courseGoalEnabled, language, certificateMode,
   }, { open });
 
   // Reset when dialog opens or course changes
@@ -84,6 +106,7 @@ export function CourseDialog({
       setCoachingPrice(course ? ((course.coaching_price_cents ?? 0) / 100).toString() : '0');
       setCoachingCalUrl(course?.coaching_cal_url ?? '');
       setTrailerUrl(course?.trailer_url ?? '');
+      setNewCaptions(undefined);
       setCourseGoalEnabled(course?.course_goal_enabled ?? false);
       setLanguage(course?.language ?? defaultLanguage);
       setCertificateMode(parseCertificateMode(course?.certificate_mode));
@@ -112,6 +135,7 @@ export function CourseDialog({
       description: description.trim() || null,
       cover_image_url: coverUrl.trim() || null,
       trailer_url: trailerUrl.trim() || null,
+      ...(captionsChanged ? { trailer_captions: captionsToJson(captions) } : {}),
       course_goal_enabled: courseGoalEnabled,
       ...commerce,
       coaching_cal_url:     isFree ? '' : coachingCalUrl.trim(),
@@ -144,6 +168,7 @@ export function CourseDialog({
     if (err) { setError(err.message); return; }
     queryClient.invalidateQueries({ queryKey: ['admin-courses'] });
     queryClient.invalidateQueries({ queryKey: ['courses'] });
+    if (captionsChanged) queryClient.invalidateQueries({ queryKey: ['trailer-captions'] });
     onClose();
   };
 
@@ -208,6 +233,15 @@ export function CourseDialog({
               {t('courseDialog.trailerHint')}
             </p>
           </div>
+          {/* Hidden while the site's database lacks the column */}
+          {isVideoFile && savedCaptions?.available && (
+            <TrailerCaptionsField
+              value={captions}
+              onChange={setNewCaptions}
+              languages={pageLanguages(enabledLanguages, [language])}
+              defaultLanguage={language}
+            />
+          )}
 
           <div className="space-y-1.5">
             <Label htmlFor="course-language">{t('courseDialog.language')}</Label>

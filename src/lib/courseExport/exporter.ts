@@ -18,6 +18,7 @@ import type { CourseDoc } from './schema';
 import { siteConfig } from '@/config/site';
 import { fetchMeetingLink } from '@/lib/meetingLinks';
 import { COURSE_COLUMNS } from '@/lib/publicColumns';
+import { captionsToJson, fetchTrailerCaptions } from '@/lib/trailerCaptions';
 
 // types.ts is empty (not generated) ⇒ untyped client until it is regenerated.
 const db = supabase as unknown as SupabaseClient;
@@ -69,7 +70,8 @@ export async function fetchCourseRows(courseId: string) {
     if (lErr) throw lErr;
     lessons = (data ?? []) as LessonRow[];
   }
-  return { course: { ...(course as object), coaching_cal_url: coachingUrl } as CourseRow, modules: (modules ?? []) as ModuleRow[], lessons };
+  const { captions } = await fetchTrailerCaptions(courseId);
+  return { course: { ...(course as object), coaching_cal_url: coachingUrl, trailer_captions: captionsToJson(captions) } as CourseRow, modules: (modules ?? []) as ModuleRow[], lessons };
 }
 
 export async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {

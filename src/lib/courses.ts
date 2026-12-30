@@ -5,8 +5,8 @@ import type { CatalogCohort } from '@/lib/courseCatalog';
 import { COURSE_COLUMNS } from '@/lib/publicColumns';
 import { isMissingColumn } from '@/lib/campaignPagesAdmin';
 
-/** The coaching calendar is not readable here (src/lib/publicColumns.ts). */
-type CourseRow = Omit<Tables<'courses'>, 'coaching_cal_url'>;
+/** The coaching calendar is not readable here, and the captions are read by themselves (src/lib/publicColumns.ts). */
+type CourseRow = Omit<Tables<'courses'>, 'coaching_cal_url' | 'trailer_captions'>;
 
 /**
  * The catalogue query with the `listed` filter. Vercel deploys before the manual

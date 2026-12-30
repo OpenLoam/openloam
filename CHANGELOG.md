@@ -22,6 +22,7 @@ What counts as a breaking change for this project is described in
 - A site that takes payments through a platform can ask it for a payment's status,
   so an unfinished payment of instructor fees can be continued. The platform needs
   the new optional call in `docs/stripe-platform-contract.md`.
+- Captions for a course trailer that is a video file. Needs a database migration.
 
 ### Changed
 - A change only needs its texts in English. The language packs are completed

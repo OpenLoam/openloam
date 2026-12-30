@@ -44,6 +44,7 @@ import { StatusMessage } from '@/components/StatusMessage';
 import { fieldErrorProps, useErrorFocus } from '@/hooks/useErrorFocus';
 import { isInvoicePendingError, isPlatformCheckoutError } from '@/lib/checkoutErrors';
 import { useTaxProfile } from '@/hooks/useTaxProfile';
+import { TrailerVideo } from '@/components/TrailerVideo';
 import { taxApplies, taxName, type PriceBasis } from '@/lib/taxProfile';
 import { couponDisplayFinalCents } from '@/lib/couponPrice';
 import { useTextLang } from '@/hooks/useTextLang';
@@ -764,13 +765,7 @@ export default function CoursePage() {
                       />
                     </EmbedGate>
                   ) : (
-                    <video
-                      src={trailerUrl}
-                      aria-label={course.title}
-                      controls
-                      className="w-full h-full"
-                      poster={course.cover_image_url ?? undefined}
-                    />
+                    <TrailerVideo courseId={course.id} src={trailerUrl} title={course.title} poster={course.cover_image_url ?? undefined} />
                   )
                 ) : course.cover_image_url ? (
                   <img src={course.cover_image_url} alt={course.title} lang={courseLang} className="w-full h-full object-cover" />

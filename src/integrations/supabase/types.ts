@@ -863,6 +863,7 @@ export type Database = {
           slug: string;
           source_course_id: string | null;
           title: string;
+          trailer_captions: Json | null;
           trailer_url: string | null;
           updated_at: string;
         };
@@ -889,6 +890,7 @@ export type Database = {
           slug: string;
           source_course_id?: string | null;
           title: string;
+          trailer_captions?: Json | null;
           trailer_url?: string | null;
           updated_at?: string;
         };
@@ -914,6 +916,7 @@ export type Database = {
           slug?: string;
           source_course_id?: string | null;
           title?: string;
+          trailer_captions?: Json | null;
           trailer_url?: string | null;
           updated_at?: string;
         };

@@ -1,3 +1,4 @@
+import { parseTrailerCaptions } from '@/lib/trailerCaptions';
 import { z } from 'zod';
 
 /**
@@ -93,6 +94,9 @@ export const courseV1 = z.object({
   description: z.string().max(100_000).nullable().optional(),
   coverImage: fileRef.nullable().optional(),
   trailerUrl: optUrl,
+  /** Captions for a trailer that is a video file, as WebVTT. */
+  trailerCaptions: z.object({ lang: z.string(), vtt: z.string() })
+    .refine((c) => parseTrailerCaptions(c) !== null, '[invalidCaptions]').nullable().optional(),
   courseGoalEnabled: z.boolean().default(false),
   pricing: z
     .object({

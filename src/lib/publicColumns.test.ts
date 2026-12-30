@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { COURSE_COLUMNS, EVENT_COLUMNS, HIDDEN_LINK_COLUMNS, SERVICE_COLUMNS, SERVICE_COMPUTED_COLUMN } from './publicColumns';
+import { COURSE_COLUMNS, COURSE_SEPARATE_COLUMN, EVENT_COLUMNS, HIDDEN_LINK_COLUMNS, SERVICE_COLUMNS, SERVICE_COMPUTED_COLUMN } from './publicColumns';
 
 const root = resolve(__dirname, '../..');
 const read = (path: string) => readFileSync(resolve(root, path), 'utf8');
@@ -18,7 +18,7 @@ function columnsInTypes(table: string): string[] {
 describe('the columns the browser reads', () => {
   it.each(tables)('%s: every column is either read or a hidden link', (table) => {
     const chosen = lists[table].split(', ');
-    const computed = table === 'services' ? [SERVICE_COMPUTED_COLUMN] : [];
+    const computed = table === 'services' ? [SERVICE_COMPUTED_COLUMN] : table === 'courses' ? [COURSE_SEPARATE_COLUMN] : [];
     expect([...chosen, ...computed, ...HIDDEN_LINK_COLUMNS[table]].sort()).toEqual(columnsInTypes(table).sort());
   });
 

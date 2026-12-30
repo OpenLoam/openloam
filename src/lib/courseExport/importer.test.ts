@@ -6,18 +6,26 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 const fake = vi.hoisted(() => ({
   lessonInserts: [] as Record<string, unknown>[][],
   uploads: [] as { target: string; contentType?: string }[],
+  courseInserts: [] as Record<string, unknown>[],
+  captionsColumn: true,
 }));
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (table: string) => {
+      let refused = false;
       const chain: Record<string, unknown> = {
         select: () => chain,
         range: () => Promise.resolve({ data: [], error: null }),
         insert: (rows: Record<string, unknown>[]) => {
           if (table === 'lessons') fake.lessonInserts.push(rows);
+          if (table === 'courses') {
+            const row = { ...(rows as unknown as Record<string, unknown>) };
+            refused = !fake.captionsColumn && 'trailer_captions' in row;
+            if (!refused) fake.courseInserts.push(row);
+          }
           return chain;
         },
-        single: () => Promise.resolve({ data: { id: `${table}-id` }, error: null }),
+        single: () => Promise.resolve(refused ? { data: null, error: { code: 'PGRST204', message: '' } } : { data: { id: `${table}-id` }, error: null }),
       };
       return chain;
     },
@@ -133,6 +141,21 @@ describe('parseCourseFile', () => {
     expect(att).toMatchObject({ name: 'foto.jpg', mime: 'image/jpeg', size: jpeg.byteLength });
     expect(att.url).toMatch(/\.jpg$/);
     expect(fake.uploads[0].contentType).toBe('image/jpeg');
+  });
+
+  it('imports the captions of the trailer, and the course without them while the database lacks the column', async () => {
+    const trailerCaptions = { lang: 'en', vtt: 'WEBVTT\n\n00:00.000 --> 00:02.000\nHello\n' };
+    const course = { title: 'T', slug: 't', trailerUrl: 'https://x.test/a.mp4', trailerCaptions, modules: [] };
+    for (const column of [true, false]) {
+      fake.captionsColumn = column;
+      fake.courseInserts.length = 0;
+      const result = await importCourse(await parseCourseFile(asFile(await makeZip({ course }))));
+      expect(result.captionsLeftOut).toBe(!column);
+      expect(fake.courseInserts).toHaveLength(1);
+      expect(fake.courseInserts[0].trailer_captions).toEqual(column ? trailerCaptions : undefined);
+    }
+    fake.captionsColumn = true;
+    await expect(parseCourseFile(asFile(await makeZip({ course: { ...course, trailerCaptions: { lang: 'en', vtt: '<script>' } } })))).rejects.toBeInstanceOf(ImportError);
   });
 
   it.each([
