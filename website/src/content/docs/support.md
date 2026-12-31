@@ -15,7 +15,7 @@ Report them in [GitHub Issues](https://github.com/OpenLoam/openloam/issues). Say
 
 ## Security problems
 
-Never report them in public. Use [private vulnerability reporting](https://github.com/OpenLoam/openloam/security/advisories/new) on GitHub, or write to [security@openloam.org](mailto:security@openloam.org). The [security policy](https://github.com/OpenLoam/openloam/blob/main/SECURITY.md) says what to include and what happens next.
+Never report them in public. Use [private vulnerability reporting](https://github.com/OpenLoam/openloam/security/advisories/new) on GitHub. The [security policy](https://github.com/OpenLoam/openloam/blob/main/SECURITY.md) has an email address for those who cannot use GitHub, and says what to include and what happens next.
 
 ## If you would rather not run it yourself
 
