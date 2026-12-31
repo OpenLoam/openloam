@@ -1,0 +1,54 @@
+---
+title: Kom igång
+description: Prova OpenLoam på din egen dator eller installera det på riktigt.
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+import { version } from '../../../generated.json';
+
+{version ? <p>Den senaste versionen är <strong>{version}</strong>. Se <a href="/sv/changelog/">vad som har ändrats</a> (på engelska) eller ladda ner den från <a href="https://github.com/OpenLoam/openloam/releases">GitHub Releases</a>.</p> : null}
+
+## Installera på riktigt
+
+En installation är en webbplats. Du behöver:
+
+- ett [Supabase](https://supabase.com)-projekt, för databas, inloggning och filer
+- ett [Vercel](https://vercel.com)-projekt, för själva webbplatsen. Gratisplanen Hobby får inte användas kommersiellt
+- ett domännamn
+- Node.js och Supabase CLI på din dator
+
+Mejl, betalningar, Discord och skydd mot skräppost är valfritt och kan läggas till senare.
+
+**Följ [guiden för egen drift](/sv/self-hosting/) steg för steg** (på engelska). Det finns också ett installationsskript som gör de flesta stegen med ett kommando. Det är [experimentellt](/sv/self-hosting/#quick-install-with-the-setup-script-experimental), så ha guiden till hands.
+
+## Prova på din egen dator
+
+Du behöver Node.js 22.12 eller senare, [Supabase CLI](https://supabase.com/docs/guides/local-development) och Docker.
+
+```bash
+git clone https://github.com/OpenLoam/openloam.git
+cd openloam
+npm ci
+supabase start
+cp .env.example .env
+```
+
+Öppna `.env` och sätt `VITE_SUPABASE_URL` och `VITE_SUPABASE_ANON_KEY` till värdena som `supabase start` skrev ut. Starta sedan webbplatsen:
+
+```bash
+npm run dev
+```
+
+Skapa ett konto på webbplatsen och gör det till admin:
+
+```bash
+bash scripts/make-admin.sh you@example.com
+```
+
+## Nästa steg
+
+<CardGrid>
+  <LinkCard title="Skapa en kurs" href="/sv/help/create-course/" description="Moduler, lektioner, pris och publicering." />
+  <LinkCard title="Design och meny" href="/sv/help/design-and-menu/" description="Färger, typsnitt, sidhuvud och meny." />
+  <LinkCard title="Få hjälp" href="/sv/support/" description="Var du kan fråga och hur du rapporterar ett fel." />
+</CardGrid>

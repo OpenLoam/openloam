@@ -15,7 +15,7 @@ export default defineConfig({
       logo: { light: './src/assets/generated/openloam-logo-color.svg', dark: './src/assets/generated/openloam-logo-dark.svg', replacesTitle: true },
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/OpenLoam/openloam' }],
       customCss: ['./src/styles/site.css'],
-      // Only the admin help is translated; other pages are shown in English with a note.
+      // The front page, Get started, Support and the admin help are translated; other pages are shown in English with a note.
       defaultLocale: 'root',
       locales: {
         root: { label: 'English', lang: 'en' },

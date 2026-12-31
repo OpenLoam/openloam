@@ -1,0 +1,54 @@
+---
+title: Commencer
+description: Essayez OpenLoam sur votre propre ordinateur, ou installez-le pour de bon.
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+import { version } from '../../../generated.json';
+
+{version ? <p>La dernière version est la <strong>{version}</strong>. Voyez <a href="/fr/changelog/">ce qui a changé</a> (en anglais) ou téléchargez-la depuis <a href="https://github.com/OpenLoam/openloam/releases">GitHub Releases</a>.</p> : null}
+
+## L’installer pour de bon
+
+Une installation correspond à un site. Il vous faut :
+
+- un projet [Supabase](https://supabase.com), pour la base de données, la connexion et les fichiers
+- un projet [Vercel](https://vercel.com), pour le site lui-même. L’offre gratuite Hobby n’est pas destinée à un usage commercial
+- un nom de domaine
+- Node.js et la CLI Supabase sur votre ordinateur
+
+L’e-mail, les paiements, Discord et la protection antispam sont facultatifs et peuvent être ajoutés plus tard.
+
+**Suivez le [guide d’auto-hébergement](/fr/self-hosting/) étape par étape** (en anglais). Il existe aussi un script d’installation qui effectue la plupart des étapes en une commande. Il est [expérimental](/fr/self-hosting/#quick-install-with-the-setup-script-experimental) : gardez donc le guide à portée de main.
+
+## L’essayer sur votre propre ordinateur
+
+Il vous faut Node.js 22.12 ou une version ultérieure, la [CLI Supabase](https://supabase.com/docs/guides/local-development) et Docker.
+
+```bash
+git clone https://github.com/OpenLoam/openloam.git
+cd openloam
+npm ci
+supabase start
+cp .env.example .env
+```
+
+Ouvrez `.env` et donnez à `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` les valeurs affichées par `supabase start`. Démarrez ensuite le site :
+
+```bash
+npm run dev
+```
+
+Créez un compte sur le site et donnez-lui le rôle d’admin :
+
+```bash
+bash scripts/make-admin.sh you@example.com
+```
+
+## Et ensuite
+
+<CardGrid>
+  <LinkCard title="Créer un cours" href="/fr/help/create-course/" description="Modules, leçons, prix et publication." />
+  <LinkCard title="Design et menu" href="/fr/help/design-and-menu/" description="Couleurs, polices, en-tête et menu." />
+  <LinkCard title="Obtenir de l’aide" href="/fr/support/" description="Où poser vos questions et comment signaler un bug." />
+</CardGrid>

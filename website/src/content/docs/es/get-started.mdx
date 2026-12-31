@@ -1,0 +1,54 @@
+---
+title: Empezar
+description: Prueba OpenLoam en tu propio ordenador o instálalo de verdad.
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+import { version } from '../../../generated.json';
+
+{version ? <p>La última versión es la <strong>{version}</strong>. Mira <a href="/es/changelog/">qué ha cambiado</a> (en inglés) o descárgala desde <a href="https://github.com/OpenLoam/openloam/releases">GitHub Releases</a>.</p> : null}
+
+## Instalarlo de verdad
+
+Una instalación es un sitio. Necesitas:
+
+- un proyecto de [Supabase](https://supabase.com), para la base de datos, el inicio de sesión y los archivos
+- un proyecto de [Vercel](https://vercel.com), para el sitio en sí. El plan gratuito Hobby no es para uso comercial
+- un nombre de dominio
+- Node.js y la CLI de Supabase en tu ordenador
+
+El correo, los pagos, Discord y la protección contra el spam son opcionales y se pueden añadir más adelante.
+
+**Sigue la [guía para alojarlo por tu cuenta](/es/self-hosting/) paso a paso** (en inglés). También hay un script de instalación que hace la mayoría de los pasos con un solo comando. Es [experimental](/es/self-hosting/#quick-install-with-the-setup-script-experimental), así que ten la guía a mano.
+
+## Probarlo en tu propio ordenador
+
+Necesitas Node.js 22.12 o posterior, la [CLI de Supabase](https://supabase.com/docs/guides/local-development) y Docker.
+
+```bash
+git clone https://github.com/OpenLoam/openloam.git
+cd openloam
+npm ci
+supabase start
+cp .env.example .env
+```
+
+Abre `.env` y pon en `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` los valores que mostró `supabase start`. Después, inicia el sitio:
+
+```bash
+npm run dev
+```
+
+Crea una cuenta en el sitio y conviértela en administradora:
+
+```bash
+bash scripts/make-admin.sh you@example.com
+```
+
+## Siguientes pasos
+
+<CardGrid>
+  <LinkCard title="Crear un curso" href="/es/help/create-course/" description="Módulos, lecciones, precio y publicación." />
+  <LinkCard title="Diseño y menú" href="/es/help/design-and-menu/" description="Colores, tipos de letra, cabecera y menú." />
+  <LinkCard title="Obtener ayuda" href="/es/support/" description="Dónde preguntar y cómo informar de un error." />
+</CardGrid>

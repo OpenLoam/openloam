@@ -9,6 +9,8 @@ OpenLoam is maintained by one person. Replies can take a few weeks.
 
 Ask in [GitHub Discussions](https://github.com/OpenLoam/openloam/discussions). Search first: someone may have had the same question. The [help for admins](/help/create-course/) covers the most common tasks.
 
+If you are interested in contributing, read [CONTRIBUTING.md](https://github.com/OpenLoam/openloam/blob/main/CONTRIBUTING.md) in the GitHub repo.
+
 ## Bugs
 
 Report them in [GitHub Issues](https://github.com/OpenLoam/openloam/issues). Say which version you run, what you did, what happened and what you expected. Leave out names, email addresses and keys: issues are public.

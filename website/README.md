@@ -16,7 +16,7 @@ It needs a newer Node.js 22 than the app: see `engines` in `package.json`.
 
 | Page | Source |
 | --- | --- |
-| Front page, Get started, Support | `src/content/docs/` here |
+| Front page, Get started, Support | `src/content/docs/` here, and `src/content/docs/<code>/` for the other languages |
 | Self-hosting guide, Releasing, Changelog | `docs/self-hosting.md`, `docs/releasing.md`, `CHANGELOG.md` |
 | Help for admins | `docs/help/en/` and `language-packs/<code>/help/` |
 
