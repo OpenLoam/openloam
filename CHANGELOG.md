@@ -50,6 +50,9 @@ What counts as a breaking change for this project is described in
   language of the admin's emails. It was always the Swedish one.
 
 ### Fixed
+- Removing an answer in the quiz editor no longer moves the mark for the correct answer to
+  another one. **Check your quizzes** if you have removed answers from a question: the wrong
+  one may be marked. Answers left empty are not shown to participants.
 - The logo no longer shows in a larger size for a moment when changing page.
 - A refunded payment for an event keeps the event's name in Admin → Payments
   when the same date has been bought again.
