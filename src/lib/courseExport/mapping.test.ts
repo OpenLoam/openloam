@@ -51,7 +51,9 @@ const lesson = (over: Partial<LessonRow>): LessonRow => ({
   discord_thread_enabled: false, ...over,
 });
 
-const quiz = { questions: [{ id: 'q1', question: 'Fråga?', options: ['a', 'b'], correctIndex: 1, explanation: 'För att' }] };
+const quiz = { questions: [{ id: 'q1', question: 'Fråga?', options: ['a', 'b'], correctIndex: 1, explanation: 'För att' },
+  { id: 'q2', question: 'Två?', options: ['a', 'b', 'c', 'd'], correctIndex: 2, explanation: '', shuffle: true, showCount: 3 },
+] };
 
 const lessons: LessonRow[] = [
   lesson({

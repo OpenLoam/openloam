@@ -41,6 +41,9 @@ What counts as a breaking change for this project is described in
   so an unfinished payment of instructor fees can be continued. The platform needs
   the new optional call in `docs/stripe-platform-contract.md`.
 - Captions for a course trailer that is a video file. Needs a database migration.
+- Quiz questions can have up to 20 answers and show each participant a chosen number
+  of them: the correct one and others picked at random, new ones at every try. The
+  order can be random too. Existing quizzes are shown as before.
 
 ### Changed
 - A change only needs its texts in English. The language packs are completed

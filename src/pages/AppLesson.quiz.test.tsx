@@ -63,3 +63,27 @@ it('leaves out what was never filled in, so that the quiz can be handed in', asy
   expect(screen.getByRole('status')).toHaveTextContent('1/1');
   cleanup();
 });
+
+it('shows a selection that stays while answering and in the result, and a new one at the next try', async () => {
+  await i18n.changeLanguage('en');
+  const options = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'right', 'i'];
+  const json = JSON.stringify({ questions: [{ id: 'q', question: 'Q?', options, correctIndex: 7, showCount: 4 }] });
+  const { rerender } = render(<QuizRenderer questionsJson={json} />);
+  const shown = () => screen.getAllByRole('radio').map((r) => r.closest('label')!.querySelector('span')!.textContent);
+  const seen = new Set<string>();
+  for (let i = 0; i < 12; i++) {
+    const first = shown();
+    expect(first).toHaveLength(4);
+    expect(first).toContain('right');
+    seen.add(first.join());
+    fireEvent.click(option('right'));
+    rerender(<QuizRenderer questionsJson={json} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Check my answers' }));
+    expect(shown()).toEqual(first);
+    expect(option(/^right\s*Your answer · Correct answer$/)).toBeChecked();
+    expect(screen.getByRole('status')).toHaveTextContent('1/1');
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+  }
+  expect(seen.size).toBeGreaterThan(1);
+  cleanup();
+});

@@ -216,7 +216,7 @@ Deno.test('campaign pages are not part of the area, not even with the checkbox',
 });
 
 Deno.test('no price, person, address or other hidden column leaves the function', async () => {
-  const quiz = lesson(2, { content_type: 'quiz', content: JSON.stringify({ questions: [{ question: 'Q?', options: ['A', 'B'], correctIndex: 1, explanation: 'SECRET' }] }) });
+  const quiz = lesson(2, { content_type: 'quiz', content: JSON.stringify({ questions: [{ question: 'Q?', options: ['A', 'B'], correctIndex: 1, explanation: 'SECRET' }, { question: 'R?', options: ['A', 'B', 'C'], correctIndex: 1, shuffle: true, showCount: 2 }] }) });
   const s = setup({ courses: 'read', blog: 'read', pages: 'read', unpublished: true }, {
     courses: [course(1)], lessons: [lesson(1), quiz, lesson(3, { content_type: 'quiz', content: '{' })], posts: [post(1)],
     pages: [page(1, { blocks: { v: 2, blocks: [
@@ -232,7 +232,7 @@ Deno.test('no price, person, address or other hidden column leaves the function'
   assertEquals(Object.keys((await s.call('list_courses')).data.items[0]), ['id', 'slug', 'language', 'title', 'description', 'published', 'listed', 'updatedAt']);
   assertEquals(Object.keys((await s.call('list_blog_posts')).data.items[0]), ['id', 'slug', 'language', 'title', 'excerpt', 'published', 'publishedAt', 'updatedAt']);
   assertEquals(Object.keys((await s.call('list_pages')).data.items[0]), ['id', 'slug', 'language', 'title', 'systemPage', 'published', 'publishedAt', 'updatedAt', 'seoTitle', 'seoDescription']);
-  assertEquals((await s.call('get_lesson', { id: id(2) })).texts[1], '[{"question":"Q?","options":["A","B"]}]');
+  assertEquals((await s.call('get_lesson', { id: id(2) })).texts[1], '[{"question":"Q?","options":["A","B"]},{"question":"R?","options":["A","B","C"],"optionsShown":2}]');
   assertEquals(JSON.parse((await s.call('get_page', { id: id(1) })).texts[1]).map((b: Row) => b.type), ['video', 'hero', 'unknown', 'constructor', 'faq']);
 });
 

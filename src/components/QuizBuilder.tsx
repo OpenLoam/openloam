@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
+import { Checkbox } from '@/components/ui/checkbox';
+import { MAX_OPTIONS, quizSelection } from '@/lib/quizOptions';
 import { Plus, Trash2, GripVertical, Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -13,6 +15,10 @@ export type QuizQuestion = {
   options: string[];
   correctIndex: number;
   explanation: string;
+  /** Random order. Missing = as written. */
+  shuffle?: boolean;
+  /** How many options each participant sees, the right one included. Missing = all. */
+  showCount?: number;
 };
 
 interface QuizBuilderProps {
@@ -144,7 +150,7 @@ export function QuizBuilder({ questions, onChange }: QuizBuilderProps) {
                     )}
                   </div>
                 ))}
-                {q.options.length < 6 && (
+                {q.options.length < MAX_OPTIONS && (
                   <Button
                     type="button"
                     variant="ghost"
@@ -163,6 +169,8 @@ export function QuizBuilder({ questions, onChange }: QuizBuilderProps) {
                   {t(q.options[q.correctIndex]?.trim() ? 'quiz.incomplete' : 'quiz.correctEmpty')}
                 </p>
               )}
+
+              <OptionSelection q={q} onChange={(patch) => update(qi, patch)} />
 
               {/* Explanation */}
               <div className="space-y-1">
@@ -193,6 +201,48 @@ export function QuizBuilder({ questions, onChange }: QuizBuilderProps) {
         <Plus className="w-3.5 h-3.5" />
         {t('quiz.addQuestion')}
       </Button>
+    </div>
+  );
+}
+
+/** How many of the options each participant sees, and in which order. */
+function OptionSelection({ q, onChange }: { q: QuizQuestion; onChange: (patch: Partial<QuizQuestion>) => void }) {
+  const { t } = useTranslation('admin');
+  const { shown, of, random } = quizSelection(q);
+  const fewer = shown < of;
+  // A saved number stays in the list also when options have been removed, so that the choice is never blank.
+  const highest = Math.max(q.options.length, q.showCount ?? 0);
+  return (
+    <div className="space-y-2">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <div className="flex items-center gap-2">
+          <Label htmlFor={`quiz-${q.id}-count`} className="text-xs text-muted-foreground">{t('quiz.showCount')}</Label>
+          <select
+            id={`quiz-${q.id}-count`}
+            value={q.showCount ?? ''}
+            onChange={(e) => onChange({ showCount: e.target.value ? Number(e.target.value) : undefined })}
+            className="h-8 rounded-md border border-input bg-background px-2 text-sm"
+          >
+            <option value="">{t('quiz.showAll')}</option>
+            {Array.from({ length: highest - 1 }, (_, i) => i + 2).map((n) => <option key={n} value={n}>{n}</option>)}
+          </select>
+        </div>
+        <div className="flex items-center gap-2">
+          <Checkbox
+            id={`quiz-${q.id}-shuffle`}
+            checked={random}
+            disabled={fewer}
+            onCheckedChange={(v) => onChange({ shuffle: v === true ? true : undefined })}
+          />
+          <Label htmlFor={`quiz-${q.id}-shuffle`} className="text-xs text-muted-foreground">{t('quiz.shuffle')}</Label>
+        </div>
+      </div>
+      {(random || q.showCount !== undefined) && (
+        <p className="text-xs text-muted-foreground">
+          {fewer ? t('quiz.showsSome', { shown, of, count: shown - 1 }) : t(random ? 'quiz.showsAllRandom' : 'quiz.showsAll', { of })}
+          {random && ` ${t('quiz.randomHint')}`}
+        </p>
+      )}
     </div>
   );
 }
