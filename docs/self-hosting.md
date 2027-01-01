@@ -68,6 +68,19 @@ Open points: the Management API's field names and the Auth settings that can be 
 
 Recommended: require email confirmation, enable leaked password protection, set sensible rate limits, enable MFA on your Supabase account, enforce SSL, keep OTP expiry at 3600 s or less. Set the Auth Site URL and redirect URLs to your site's domain (password reset links depend on it). For CAPTCHA see [Turnstile](#10-optional-integrations).
 
+### Two-step login for admins and instructors
+
+Admins and instructors can turn on two-step login under **My profile**: after the password they enter a code from an authenticator app. It uses Supabase's TOTP factors, which are on by default in hosted projects (**Authentication -> Sign In / Providers -> Multi-Factor**) and work on Supabase Free. Nobody is required to use it.
+
+Ask everyone who turns it on, and yourself first, to add a second authenticator on another device. There are no recovery codes.
+
+**Somebody has lost their authenticator.** Make sure that it really is them, and not someone who has their password. Then run this in the SQL Editor with their address. Two-step login is then off for that account, and they log in with the password and can turn it on again:
+
+```sql
+DELETE FROM auth.mfa_factors
+WHERE user_id = (SELECT id FROM auth.users WHERE email = 'name@example.com');
+```
+
 ### Auth email templates (links on your own domain)
 
 Supabase's default mails link to `<project-ref>.supabase.co/auth/v1/verify?token=...` while the sender is your own domain. Corporate mail filters (for example Microsoft 365) often treat that mismatch as phishing, and link scanners can "click" the link and use up the one-time token. The templates in `supabase/templates/` link to your own site instead: `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=<type>&next=<path>`. The page asks the visitor to press a button before the token is verified, so scanners cannot consume it.

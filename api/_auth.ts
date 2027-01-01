@@ -2,9 +2,13 @@
 //
 // Verifies the signed-in user's Supabase JWT (sent as
 // "Authorization: Bearer <access_token>") with a user-scoped anon client.
-// is_admin and discord_user_id are read through the same client: the RLS policy
+// discord_user_id is read through the same client: the RLS policy
 // "Användare ser sin egen profil" lets the user read their own row,
 // so no service role key needs to be exposed in the Vercel environment.
+//
+// The rights come from my_access(), which follows the same rule as RLS: an account with an authenticator has
+// none until the session is confirmed with a code. Before migration 20270101100000 the roles are read from
+// the profile instead.
 //
 // isInstructor = active instructor role (profiles.is_instructor). It grants NO access here: no
 // /api endpoint is open to instructors, so endpoints must
@@ -51,11 +55,14 @@ export async function authenticate(req: VercelRequest): Promise<AuthContext | nu
     .eq('id', user.id)
     .maybeSingle();
 
+  const { data: access, error: accessError } = await supabase.rpc('my_access');
+  const roles = accessError?.code === 'PGRST202' ? profile : accessError ? null : access;
+
   return {
     userId: user.id,
     email: user.email ?? null,
-    isAdmin: !!profile?.is_admin,
-    isInstructor: !!profile?.is_instructor,
+    isAdmin: roles?.is_admin === true,
+    isInstructor: roles?.is_instructor === true,
     discordUserId: (profile?.discord_user_id as string | null) ?? null,
   };
 }

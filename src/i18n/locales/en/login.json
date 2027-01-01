@@ -8,5 +8,23 @@
   "forgotPassword": "Forgot password?",
   "logIn": "Log in",
   "noAccount": "No account?",
-  "createFreeAccount": "Create a free account"
+  "createFreeAccount": "Create a free account",
+  "twoStep": {
+    "title": "Enter your code",
+    "intro": "Open your authenticator app and enter the six digits it shows for this site.",
+    "code": "Code from the app",
+    "which": "Which authenticator do you have with you?",
+    "unnamed": "Authenticator app",
+    "continue": "Continue",
+    "tryAgain": "Try again",
+    "logOut": "Log out",
+    "lost": "No access to your app? Use another authenticator if you have added one. Otherwise contact whoever runs this site.",
+    "errorLength": "The code has six digits.",
+    "errorWrongCode": "That code is not right. Codes change every 30 seconds, so try the one shown now.",
+    "errorExpired": "It took too long. Enter a new code.",
+    "errorTooMany": "Too many attempts. Wait a while and try again.",
+    "errorNameTaken": "You already have an authenticator with that name.",
+    "errorOff": "Two-step login is turned off for this site's login service.",
+    "errorGeneral": "Something went wrong. Please try again."
+  }
 }

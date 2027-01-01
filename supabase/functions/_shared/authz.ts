@@ -10,7 +10,9 @@
 //
 // Calls go directly to Supabase REST/Auth with `fetch` (no dependencies, easy to mock):
 //  * the token is verified against /auth/v1/user with the caller's own JWT,
-//  * roles are read with service role (profiles is not always readable by the caller).
+//  * the rights come from the database function my_access(), called with the caller's JWT, so they follow the
+//    same rule as RLS: an account with an authenticator has no admin or instructor rights until the session
+//    is confirmed with a code. Before migration 20270101100000 the roles are read from profiles instead.
 // Env is read at call time, not at top level. Missing SUPABASE_URL/keys throw an error
 // (just as createClient did), so the function's own try/catch gives 500.
 //
@@ -62,6 +64,31 @@ async function restRows(env: Env, path: string): Promise<Record<string, unknown>
   }
 }
 
+interface Roles { isAdmin: boolean; isInstructor: boolean }
+const NO_ROLES: Roles = { isAdmin: false, isInstructor: false };
+
+/** The caller's rights in this session. Any error ⇒ none. */
+async function readRoles(env: Env, authHeader: string, userId: string): Promise<Roles> {
+  try {
+    const res = await fetch(`${env.url}/rest/v1/rpc/my_access`, {
+      method: 'POST',
+      headers: { apikey: env.anonKey, Authorization: authHeader, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: '{}',
+    });
+    if (res.ok) {
+      const access = await res.json();
+      return { isAdmin: access?.is_admin === true, isInstructor: access?.is_instructor === true };
+    }
+    await res.body?.cancel();
+    if (res.status !== 404) return NO_ROLES;
+  } catch {
+    return NO_ROLES;
+  }
+  // 404 = the function does not exist yet (the migration has not been run).
+  const profile = (await restRows(env, `profiles?id=eq.${encodeURIComponent(userId)}&select=is_admin,is_instructor`))?.[0];
+  return { isAdmin: profile?.is_admin === true, isInstructor: profile?.is_instructor === true };
+}
+
 /** Verifies the JWT and reads the roles. Common base for both checks. */
 async function authenticateCaller(req: Request, env: Env): Promise<AuthzResult> {
   const authHeader = req.headers.get('Authorization') ?? '';
@@ -78,15 +105,7 @@ async function authenticateCaller(req: Request, env: Env): Promise<AuthzResult> 
   }
   if (!user?.id) return { ok: false, reason: 'invalid_session' };
 
-  const rows = await restRows(env, `profiles?id=eq.${encodeURIComponent(user.id)}&select=is_admin,is_instructor`);
-  const profile = rows?.[0];
-  return {
-    ok: true,
-    userId: user.id,
-    email: user.email ?? null,
-    isAdmin: profile?.is_admin === true,
-    isInstructor: profile?.is_instructor === true,
-  };
+  return { ok: true, userId: user.id, email: user.email ?? null, ...(await readRoles(env, authHeader, user.id)) };
 }
 
 /** Admin only. `forbidden` also when the profile could not be read (fails closed when uncertain). */

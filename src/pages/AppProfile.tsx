@@ -26,6 +26,7 @@ import { useCurrencyPrefs } from '@/hooks/useCurrencyPrefs';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { defaultEmailOptIn } from '@/lib/emailCategories';
 import { OwnInstructorPage } from '@/components/instructors/OwnInstructorPage';
+import { TwoStepLogin } from '@/components/TwoStepLogin';
 import { StatusMessage } from '@/components/StatusMessage';
 import { fieldErrorProps, useErrorFocus } from '@/hooks/useErrorFocus';
 import { PageTitle } from '@/components/PageTitle';
@@ -378,6 +379,8 @@ function ProfileContent() {
             )}
           </div>
         </Section>
+
+        <TwoStepLogin />
 
         {/* ── 2. Discord ──────────────────────────────────────────────────── */}
         <Section icon={<DiscordIcon className="w-4 h-4" />} title={t('sectionDiscord')}>

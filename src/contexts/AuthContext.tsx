@@ -1,50 +1,47 @@
-import { useEffect, useState, ReactNode } from 'react';
+import { useEffect, useRef, useState, ReactNode } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import { AuthContext } from '@/contexts/authContextValue';
+import { NO_ACCESS, fetchAccess, type Access } from '@/lib/access';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
-  const [isAdmin, setIsAdmin] = useState(false);
-  const [isInstructor, setIsInstructor] = useState(false);
+  const [access, setAccess] = useState<Access>(NO_ACCESS);
   const [signedOutByChoice, setSignedOutByChoice] = useState(false);
-
-  // The roles are read in the same call. Permission is enforced by RLS; the flags only control the UI.
-  const fetchAdmin = async (userId: string) => {
-    const { data } = await supabase
-      .from('profiles')
-      .select('is_admin, is_instructor')
-      .eq('id', userId)
-      .single();
-    setIsAdmin(data?.is_admin ?? false);
-    setIsInstructor(data?.is_instructor ?? false);
-    setLoading(false);
-  };
+  const accessFor = useRef<string | null>(null);
+  const latest = useRef(0);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
+    // Permission is enforced by RLS; the flags only control the UI. Only the latest answer counts: one from
+    // before the login code may arrive after the one from after it.
+    const follow = (session: Session | null) => {
       setSession(session);
       setUser(session?.user ?? null);
-      if (session?.user) {
-        fetchAdmin(session.user.id); // setLoading(false) happens inside fetchAdmin
-      } else {
+      const request = ++latest.current;
+      if (!session?.user) {
+        accessFor.current = null;
+        setAccess(NO_ACCESS);
         setLoading(false);
+        return;
       }
-    });
+      const { id } = session.user;
+      // Somebody else than before: nothing protected is shown until it is known what they may see.
+      if (accessFor.current !== id) setLoading(true);
+      fetchAccess(id).catch(() => NO_ACCESS).then((next) => {
+        if (request !== latest.current) return;
+        accessFor.current = id;
+        setAccess(next);
+        setLoading(false);
+      });
+    };
+
+    supabase.auth.getSession().then(({ data: { session } }) => follow(session));
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === 'SIGNED_IN') setSignedOutByChoice(false);
-      setSession(session);
-      setUser(session?.user ?? null);
-      if (session?.user) {
-        fetchAdmin(session.user.id); // setLoading(false) happens inside fetchAdmin
-      } else {
-        setIsAdmin(false);
-        setIsInstructor(false);
-        setLoading(false);
-      }
+      follow(session);
     });
 
     return () => subscription.unsubscribe();
@@ -58,7 +55,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, session, loading, isAdmin, isInstructor, canManageCourses: isAdmin || isInstructor, signOut, signedOutByChoice }}>
+    <AuthContext.Provider value={{ user, session, loading, ...access, canManageCourses: access.isAdmin || access.isInstructor, signOut, signedOutByChoice }}>
       {children}
     </AuthContext.Provider>
   );

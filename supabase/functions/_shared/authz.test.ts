@@ -11,6 +11,8 @@ interface World {
   tokens: Record<string, { id: string; email?: string }>;
   profiles: Record<string, { is_admin: boolean; is_instructor: boolean }>;
   links: { course_id: string; user_id: string }[];
+  /** token -> what my_access() answers. Left out ⇒ the function does not exist (before the migration). */
+  access?: Record<string, { is_admin: boolean; is_instructor: boolean; code_needed: boolean }>;
 }
 
 const calls: string[] = [];
@@ -33,6 +35,13 @@ async function withWorld(world: World, fn: () => Promise<void>) {
     if (url.pathname === '/auth/v1/user') {
       const user = world.tokens[(headers.get('Authorization') ?? '').replace('Bearer ', '')];
       return user ? json(user) : json({ msg: 'invalid JWT' }, 401);
+    }
+    if (url.pathname === '/rest/v1/rpc/my_access') {
+      if (!world.access) return json({ code: 'PGRST202' }, 404);
+      // Asked as the caller, never with the service role: the answer depends on the caller's session.
+      if (headers.get('apikey') !== 'anon') return json({ message: 'nej' }, 401);
+      const a = world.access[(headers.get('Authorization') ?? '').replace('Bearer ', '')];
+      return a ? json(a) : json({ message: 'nej' }, 401);
     }
     // PostgREST requires service role
     if (headers.get('apikey') !== 'service') return json({ message: 'nej' }, 401);
@@ -121,6 +130,30 @@ Deno.test('requireAdmin: error reading the profile fails closed (403, not 200)',
     globalThis.fetch = ((i: Request | URL | string, init?: RequestInit) =>
       String(i).includes('/rest/v1/') ? Promise.reject(new Error('nät')) : real(i, init)) as typeof fetch;
     assertEquals(await requireAdmin(req('adm')), { ok: false, reason: 'forbidden' });
+  });
+});
+
+Deno.test('the rights in the session decide, not the role in the profile', async () => {
+  const w = world();
+  w.access = {
+    adm: { is_admin: false, is_instructor: false, code_needed: true }, // an authenticator, no code entered
+    adminOchUtb: { is_admin: true, is_instructor: true, code_needed: false },
+    instr: { is_admin: false, is_instructor: false, code_needed: true },
+  };
+  await withWorld(w, async () => {
+    assertEquals(await requireAdmin(req('adm')), { ok: false, reason: 'forbidden' });
+    assertEquals((await requireAdmin(req('adminOchUtb'))).ok, true);
+    assertEquals(await requireCourseOwnerOrAdmin(req('instr'), COURSE), { ok: false, reason: 'forbidden' });
+    assertEquals(calls.includes('/rest/v1/profiles'), false, 'the profile is not asked when my_access() answers');
+  });
+});
+
+Deno.test('requireAdmin: my_access() fails ⇒ forbidden, without falling back to the profile', async () => {
+  const w = world();
+  w.access = {}; // answers 401 for everyone
+  await withWorld(w, async () => {
+    assertEquals(await requireAdmin(req('adm')), { ok: false, reason: 'forbidden' });
+    assertEquals(calls.includes('/rest/v1/profiles'), false);
   });
 });
 

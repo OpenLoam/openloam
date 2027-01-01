@@ -47,6 +47,15 @@ serve(async (req) => {
     );
   }
 
+  // An account with an authenticator is not deleted with the password alone. PGRST202 = before the migration.
+  const { data: access, error: accessErr } = await anonClient.rpc('my_access');
+  if (accessErr ? accessErr.code !== 'PGRST202' : access?.code_needed !== false) {
+    return new Response(
+      JSON.stringify({ error: accessErr ? 'account_deletion_failed' : 'login_code_needed' }),
+      { status: accessErr ? 500 : 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+    );
+  }
+
   const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
   // Discord is optional: without bot token and guild id the role removal is skipped.
