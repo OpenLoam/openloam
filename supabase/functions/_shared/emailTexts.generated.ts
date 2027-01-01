@@ -57,6 +57,17 @@ export const EMAIL_EN = {
     "emailSettings": "Email settings",
     "fallbackName": "there"
   },
+  "twoStepReset": {
+    "subject": "Two-step login has been reset – {{site}}",
+    "heading": "Two-step login has been reset",
+    "hi": "Hi {{name}},",
+    "hiNoName": "Hi,",
+    "what": "An administrator of {{site}} has removed the authenticators from your account and logged you out everywhere. Until you set up a new one, your password is enough to log in.",
+    "next": "Log in and set up two-step login again, under My profile or when you are asked to.",
+    "link": "Go to My profile",
+    "notYou": "Did you not ask for this? Change your password at once.",
+    "contact": "Then write to {{mailLink}}."
+  },
   "freebie": {
     "greetingNamed": "Hi {{name}}!",
     "greeting": "Hi!",

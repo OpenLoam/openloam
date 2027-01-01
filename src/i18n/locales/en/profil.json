@@ -84,10 +84,11 @@
   "vatInfo": "About prices and {{tax}}",
   "twoStep": {
     "title": "Two-step login",
-    "intro": "After your password you also enter a code from an app on your phone or computer. Someone who gets hold of your password still cannot reach the admin.",
+    "intro": "After your password you also enter a code from an app on your phone or computer. It protects your account if somebody gets hold of your password.",
     "turnOn": "Turn on two-step login",
     "addAnother": "Add another authenticator",
     "addSpare": "Add a second authenticator, for example on another device. It is your way back in if you lose the first one.",
+    "addSpareRequired": "Add a second authenticator, for example on another device. It is your way back in if you lose the first one. Your role requires two-step login, so you can only remove this one after you have added another.",
     "name": "Name of this authenticator",
     "namePlaceholder": "For example: My phone",
     "nameMissing": "Give it a name, so that you recognise it when you log in.",

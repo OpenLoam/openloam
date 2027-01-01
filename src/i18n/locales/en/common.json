@@ -130,6 +130,8 @@
     "retry": "Try again"
   },
   "functionErrors": {
+    "two_step_own_reset": "You change your own authenticators under My profile.",
+    "two_step_nothing": "This person has no authenticator to reset.",
     "login_code_needed": "Log out and in again, and enter the code from your authenticator app.",
     "session_expired": "Your session has expired. Please log out and in again.",
     "forbidden": "You do not have permission to do this.",

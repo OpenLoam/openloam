@@ -70,11 +70,13 @@ Recommended: require email confirmation, enable leaked password protection, set 
 
 ### Two-step login for admins and instructors
 
-Admins and instructors can turn on two-step login under **My profile**: after the password they enter a code from an authenticator app. It uses Supabase's TOTP factors, which are on by default in hosted projects (**Authentication -> Sign In / Providers -> Multi-Factor**) and work on Supabase Free. Nobody is required to use it.
+Admins and instructors can turn on two-step login under **My profile**: after the password they enter a code from an authenticator app. It uses Supabase's TOTP factors, which are on by default in hosted projects (**Authentication -> Sign In / Providers -> Multi-Factor**) and work on Supabase Free. Under **Admin -> Settings -> Two-step login** you choose for each role whether it is off, optional or required. The default is optional for admins and instructors and off for participants. You can only require it of a role you have yourself after logging in with a code.
 
 Ask everyone who turns it on, and yourself first, to add a second authenticator on another device. There are no recovery codes.
 
-**Somebody has lost their authenticator.** Make sure that it really is them, and not someone who has their password. Then run this in the SQL Editor with their address. Two-step login is then off for that account, and they log in with the password and can turn it on again:
+**Somebody has lost their authenticator.** Make sure that it really is them, and not someone who has their password. Then choose **Reset** next to their name in the same place. They are logged out everywhere, get an email about it, and log in with only the password until they have set it up again.
+
+**The only admin has lost theirs.** Nobody else can reset it on the site. Run this in the SQL Editor with your address, then log in and set it up again:
 
 ```sql
 DELETE FROM auth.mfa_factors

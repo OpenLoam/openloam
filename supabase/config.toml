@@ -431,6 +431,9 @@ verify_jwt = false
 [functions.create-invoice-order]
 verify_jwt = false
 
+[functions.reset-two-step-login]
+verify_jwt = false
+
 [functions.enroll-participants]
 verify_jwt = false
 

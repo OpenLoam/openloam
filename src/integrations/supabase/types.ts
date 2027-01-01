@@ -2848,6 +2848,51 @@ export type Database = {
         };
         Relationships: [];
       };
+      two_step_policy: {
+        Row: {
+          admin: string;
+          id: boolean;
+          instructor: string;
+          participant: string;
+          updated_at: string;
+        };
+        Insert: {
+          admin?: string;
+          id?: boolean;
+          instructor?: string;
+          participant?: string;
+          updated_at?: string;
+        };
+        Update: {
+          admin?: string;
+          id?: boolean;
+          instructor?: string;
+          participant?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      two_step_resets: {
+        Row: {
+          created_at: string;
+          id: string;
+          reset_by: string | null;
+          user_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          id?: string;
+          reset_by?: string | null;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          reset_by?: string | null;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       invoice_orders: {
@@ -3250,6 +3295,19 @@ export type Database = {
           visibility: string;
         }[];
       };
+      get_two_step_status: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          authenticators: number;
+          email: string;
+          is_admin: boolean;
+          is_instructor: boolean;
+          last_reset_at: string;
+          last_reset_by: string;
+          name: string;
+          user_id: string;
+        }[];
+      };
       hide_instructor_page: { Args: { p_user: string }; Returns: undefined };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_instructor: { Args: Record<PropertyKey, never>; Returns: boolean };
@@ -3304,6 +3362,7 @@ export type Database = {
         Returns: string;
       };
       reset_coupon_uses: { Args: { p_id: string }; Returns: undefined };
+      reset_two_step_login: { Args: { p_by: string; p_target: string }; Returns: number };
       restore_enrollment: { Args: { p_course: string; p_user: string }; Returns: undefined };
       restore_enrollments: {
         Args: { p_course: string; p_users: string[] };
@@ -3314,6 +3373,10 @@ export type Database = {
       };
       set_instructor: { Args: { p_user: string; p_value: boolean }; Returns: undefined };
       set_instructor_fee: { Args: { p_fee_cents: number; p_user: string }; Returns: undefined };
+      set_two_step_policy: {
+        Args: { p_admin: string; p_instructor: string; p_participant: string };
+        Returns: undefined;
+      };
       sign_up_again: { Args: { p_date: string; p_event: string }; Returns: boolean };
       sync_campaign_emails: { Args: { p_campaign_id: string; p_emails: Json }; Returns: undefined };
       sync_campaign_items: { Args: { p_campaign_id: string; p_items: Json }; Returns: undefined };

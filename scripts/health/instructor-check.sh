@@ -59,7 +59,7 @@ SELECT 'pre_courses|' || count(*) FROM public.course_instructors WHERE user_id =
 
 -- As the test instructor (authenticated + JWT claims, just like PostgREST)
 SET LOCAL ROLE authenticated;
-SELECT set_config('request.jwt.claims', json_build_object('sub', :'id', 'role', 'authenticated')::text, true) \gset
+SELECT set_config('request.jwt.claims', json_build_object('sub', :'id', 'role', 'authenticated', 'aal', 'aal2')::text, true) \gset
 SELECT 'u_is_admin|' || public.is_admin();
 SELECT 'u_is_instructor|' || public.is_instructor();
 ROLLBACK;
@@ -114,7 +114,7 @@ SELECT set_config('health.foreign_course', :'foreign_course', true),
 
 -- ── As the test instructor (authenticated + JWT claims, just like PostgREST) ───
 SET LOCAL ROLE authenticated;
-SELECT set_config('request.jwt.claims', json_build_object('sub', :'id', 'role', 'authenticated')::text, true) \gset
+SELECT set_config('request.jwt.claims', json_build_object('sub', :'id', 'role', 'authenticated', 'aal', 'aal2')::text, true) \gset
 
 -- Own courses = the answer key saved as postgres (health.own_courses), not my_course_ids(), which is part of what is being tested.
 -- Rows owned by the test account (as a participant) do not count.

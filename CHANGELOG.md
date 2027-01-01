@@ -18,6 +18,10 @@ What counts as a breaking change for this project is described in
   it is on, the database gives the account no admin or instructor rights until the
   code has been entered. Needs a database migration. `docs/self-hosting.md` says what
   to do when somebody has lost their authenticator.
+- Admin → Settings → Two-step login: choose for which roles it is off, optional or
+  required, see who uses it, and reset it for somebody who has lost their
+  authenticator. The person is logged out everywhere and told by email. Needs a
+  database migration.
 - The lesson editors and the help page say that anyone who has the link to an
   attached file can open it.
 - `npm run setup -- --lang <code>` installs a site in one language only.
