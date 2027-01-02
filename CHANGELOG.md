@@ -9,6 +9,13 @@ What counts as a breaking change for this project is described in
 
 ## [Unreleased]
 
+## [0.2.0] - 2027-01-02
+
+There are three new database migrations, for the trailer captions and two-step login:
+run `supabase db push` and deploy the edge functions from this version when you upgrade.
+No other step is needed. Two-step login stays optional until you choose otherwise. Check
+your quizzes if you have removed answers from a question (see Fixed).
+
 ### Added
 - The source of the project site, in `website/`. The help pages will be at
   `https://openloam.org/help` once the site is open; that is the value for
@@ -176,5 +183,6 @@ point; it is not a complete history of earlier, unversioned work.
 - Self-hosting guide (`docs/self-hosting.md`) and a release process
   (`docs/releasing.md`). Building needs Node.js 22.12 or later.
 
-[Unreleased]: https://github.com/openloam/openloam/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/openloam/openloam/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/openloam/openloam/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/openloam/openloam/releases/tag/v0.1.0
