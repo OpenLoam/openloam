@@ -1,5 +1,5 @@
 import { EmbedGate } from '@/components/EmbedGate';
-import React, { Suspense, useState, useRef, useEffect, useId } from 'react';
+import React, { Suspense, useState, useRef, useEffect, useId, useMemo } from 'react';
 import { Link, Navigate, useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { cohortDripBase } from '@/lib/cohorts';
@@ -15,6 +15,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import type { QuizQuestion } from '@/components/QuizBuilder';
+import { pickOptions } from '@/lib/quizOptions';
 import { formatBytes, type Attachment, type LessonData, type SidebarModuleData } from '@/components/lesson/lessonData';
 import { lazyPart } from '@/lib/lazyPage';
 import { useUnsavedChanges } from '@/hooks/useUnsavedChanges';
@@ -40,12 +41,17 @@ const EditLessonDialog = lazyPart(() => import('@/components/lesson/EditLessonDi
 // Exported for the test (src/test/unsavedParts.test.tsx).
 export function QuizRenderer({ questionsJson, lang }: { questionsJson: string; lang?: string }) {
   const { t } = useTranslation('lektion');
-  const questions: QuizQuestion[] = (() => {
+  const [attempt, setAttempt] = useState(0);
+  // The options are picked once per attempt, so that they stay the same while answering and in the result.
+  const questions = useMemo(() => {
+    void attempt;
     try {
       // A question that was added but never filled in can't be answered, and would stop the whole quiz.
-      return ((JSON.parse(questionsJson)?.questions ?? []) as QuizQuestion[]).filter((q) => q.options.some((o) => o.trim()));
+      return ((JSON.parse(questionsJson)?.questions ?? []) as QuizQuestion[])
+        .filter((q) => q.options.some((o) => o.trim()))
+        .map((q) => ({ ...q, shown: pickOptions(q) }));
     } catch { return []; }
-  })();
+  }, [questionsJson, attempt]);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [submitted, setSubmitted] = useState(false);
   const groupId = useId();
@@ -69,8 +75,7 @@ export function QuizRenderer({ questionsJson, lang }: { questionsJson: string; l
               <span lang={lang}>{q.question}</span>
             </legend>
             <div className="space-y-2">
-              {q.options.map((opt, oi) => {
-                if (!opt.trim() && oi !== q.correctIndex) return null; // left empty in the editor
+              {q.shown.map((oi) => {
                 let cls = 'border-border hover:border-accent/50 cursor-pointer';
                 if (submitted) {
                   if (oi === q.correctIndex) cls = 'border-success bg-success/10 text-success cursor-default';
@@ -96,7 +101,7 @@ export function QuizRenderer({ questionsJson, lang }: { questionsJson: string; l
                       onChange={() => setAnswers(prev => ({ ...prev, [q.id]: oi }))}
                       className="w-4 h-4 flex-shrink-0 accent-accent focus:outline-none"
                     />
-                    <span lang={lang} className="min-w-0">{opt}</span>
+                    <span lang={lang} className="min-w-0">{q.options[oi]}</span>
                     {marks.length > 0 && <span className="ml-auto text-right text-xs font-semibold flex-shrink-0">{marks.join(' · ')}</span>}
                   </label>
                 );
@@ -138,7 +143,7 @@ export function QuizRenderer({ questionsJson, lang }: { questionsJson: string; l
                 : t('quizKeepPracticing')}
             </p>
           </StatusMessage>
-          <Button variant="outline" size="sm" className="mt-3" onClick={() => { setAnswers({}); setSubmitted(false); }}>
+          <Button variant="outline" size="sm" className="mt-3" onClick={() => { setAnswers({}); setSubmitted(false); setAttempt((n) => n + 1); }}>
             {t('quizRetry')}
           </Button>
         </div>

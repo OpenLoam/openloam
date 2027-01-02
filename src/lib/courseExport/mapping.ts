@@ -147,6 +147,8 @@ export function lessonToRow(l: LessonDocV1, position: number): LessonInsert {
               options: q.options,
               correctIndex: q.correctIndex,
               explanation: q.explanation ?? '',
+              shuffle: q.shuffle,
+              showCount: q.showCount,
             })),
           })
         : null

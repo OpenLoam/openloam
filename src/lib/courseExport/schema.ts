@@ -42,6 +42,8 @@ export const quizQuestionV1 = z
     options: z.array(z.string().max(1000)).min(1).max(20),
     correctIndex: z.number().int().min(0).max(19),
     explanation: z.string().max(4000).default(''),
+    shuffle: z.boolean().optional(),
+    showCount: z.number().int().min(2).max(20).optional(),
   })
   .refine((q) => q.correctIndex < q.options.length, '[correctIndex]');
 

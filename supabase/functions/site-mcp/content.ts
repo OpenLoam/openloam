@@ -79,16 +79,20 @@ export const lessonItem = (l: Row, m: Row, c: Row) => ({
   id: l.id, title: short(l.title), type: l.content_type ?? 'text', freePreview: l.is_free_preview === true,
   module: short(m.title), course: { id: c.id, title: short(c.title), language: c.language },
 });
-/** The text of a lesson. A quiz gives its questions and options, not which one is right. */
+/**
+ * The text of a lesson. A quiz gives its questions and options, not which one is right. `optionsShown`: each
+ * participant sees only so many of them, picked at random.
+ */
 export function lessonBody(l: Row): string {
   if (l.content_type !== 'quiz') return readableHtml(l.content_html);
   try {
     const questions = JSON.parse(String(l.content))?.questions;
     if (!Array.isArray(questions)) return '';
-    return JSON.stringify(questions.map((q: Row) => ({
-      question: String(q?.question ?? ''),
-      options: Array.isArray(q?.options) ? q.options.map(String) : [],
-    })));
+    return JSON.stringify(questions.map((q: Row) => {
+      const options = Array.isArray(q?.options) ? q.options.map(String) : [];
+      const shown = Number.isInteger(q?.showCount) ? Number(q.showCount) : 0;
+      return { question: String(q?.question ?? ''), options, ...(shown >= 2 && shown < options.length ? { optionsShown: shown } : {}) };
+    }));
   } catch {
     return '';
   }

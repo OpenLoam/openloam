@@ -63,7 +63,7 @@ const AREA_TOOLS: Record<'courses' | 'blog' | 'pages', Tool[]> = {
   courses: [
     list('list_courses', 'List courses', 'The courses on the site.'),
     get('get_course', 'Read a course', 'The description of a course, and its modules and lesson titles. `readable` says whether get_lesson may give the lesson.'),
-    get('get_lesson', 'Read a lesson', 'The text of a lesson as HTML, or the questions of a quiz without the answers. Not video addresses or attachments.'),
+    get('get_lesson', 'Read a lesson', 'The text of a lesson as HTML, or the questions of a quiz without the answers (optionsShown: each participant sees only that many of the options, at random). Not video addresses or attachments.'),
   ],
   blog: [
     list('list_blog_posts', 'List blog posts', 'The blog posts on the site, latest first.'),
