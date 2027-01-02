@@ -41,7 +41,10 @@ const EditLessonDialog = lazyPart(() => import('@/components/lesson/EditLessonDi
 export function QuizRenderer({ questionsJson, lang }: { questionsJson: string; lang?: string }) {
   const { t } = useTranslation('lektion');
   const questions: QuizQuestion[] = (() => {
-    try { return JSON.parse(questionsJson)?.questions ?? []; } catch { return []; }
+    try {
+      // A question that was added but never filled in can't be answered, and would stop the whole quiz.
+      return ((JSON.parse(questionsJson)?.questions ?? []) as QuizQuestion[]).filter((q) => q.options.some((o) => o.trim()));
+    } catch { return []; }
   })();
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [submitted, setSubmitted] = useState(false);
@@ -67,6 +70,7 @@ export function QuizRenderer({ questionsJson, lang }: { questionsJson: string; l
             </legend>
             <div className="space-y-2">
               {q.options.map((opt, oi) => {
+                if (!opt.trim() && oi !== q.correctIndex) return null; // left empty in the editor
                 let cls = 'border-border hover:border-accent/50 cursor-pointer';
                 if (submitted) {
                   if (oi === q.correctIndex) cls = 'border-success bg-success/10 text-success cursor-default';

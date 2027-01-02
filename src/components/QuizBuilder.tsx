@@ -53,7 +53,8 @@ export function QuizBuilder({ questions, onChange }: QuizBuilderProps) {
     const correct = questions[qIndex].correctIndex;
     update(qIndex, {
       options: opts,
-      correctIndex: correct >= opts.length ? Math.max(0, opts.length - 1) : correct,
+      // The mark stays on the same answer. The correct one itself can't be removed (its button is disabled).
+      correctIndex: oIndex < correct ? correct - 1 : correct,
     });
   };
 
@@ -129,7 +130,9 @@ export function QuizBuilder({ questions, onChange }: QuizBuilderProps) {
                     />
                     {q.options.length > 2 && (
                       <Button
-                        aria-label={`${t('common.remove')}: ${opt || t('quiz.optionN', { n: oi + 1 })}`} title={t('common.remove')}
+                        aria-label={`${t('common.remove')}: ${opt || t('quiz.optionN', { n: oi + 1 })}`}
+                        title={q.correctIndex === oi ? t('quiz.correctNotRemovable') : t('common.remove')}
+                        disabled={q.correctIndex === oi}
                         type="button"
                         variant="ghost"
                         size="sm"
@@ -154,6 +157,12 @@ export function QuizBuilder({ questions, onChange }: QuizBuilderProps) {
                   </Button>
                 )}
               </div>
+
+              {q.options.some((o) => !o.trim()) && (
+                <p className="text-xs text-muted-foreground">
+                  {t(q.options[q.correctIndex]?.trim() ? 'quiz.incomplete' : 'quiz.correctEmpty')}
+                </p>
+              )}
 
               {/* Explanation */}
               <div className="space-y-1">

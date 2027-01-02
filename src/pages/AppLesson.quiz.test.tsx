@@ -50,3 +50,16 @@ describe('quiz', () => {
     expect(screen.queryByRole('status')).toBeNull();
   });
 });
+
+it('leaves out what was never filled in, so that the quiz can be handed in', async () => {
+  await i18n.changeLanguage('en');
+  render(<QuizRenderer questionsJson={JSON.stringify({ questions: [
+    { id: 'q1', question: 'Capital of Sweden?', options: ['', 'Gothenburg', 'Stockholm'], correctIndex: 2 },
+    { id: 'q2', question: '', options: ['', ''], correctIndex: 0 },
+  ] })} />);
+  expect(screen.getAllByRole('radio')).toHaveLength(2);
+  fireEvent.click(option('Stockholm'));
+  fireEvent.click(screen.getByRole('button', { name: 'Check my answers' }));
+  expect(screen.getByRole('status')).toHaveTextContent('1/1');
+  cleanup();
+});
