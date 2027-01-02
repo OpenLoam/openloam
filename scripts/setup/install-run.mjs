@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { createSupabaseApi, createProjectApi, createVercelApi, createStripeApi } from './install-api.mjs';
 import {
   CRON_JOBS_SQL, MIN_NODE_MAJOR, SCHEMA_EXISTS_SQL, SCHEMA_VERSION_SQL, STRIPE_WEBHOOK_EVENTS, VAULT_SQL,
-  buildAuthConfig, buildCaptchaConfig, buildEdgeSecrets, buildSettingsRows, buildVercelEnv, checkProjectLimit, freeLimitMessage,
+  buildAccountSecurity, buildAuthConfig, buildCaptchaConfig, buildEdgeSecrets, buildSettingsRows, buildVercelEnv, checkProjectLimit, freeLimitMessage,
   createProjectBody, createRedactor, diffSecrets, envFileContent, findProject, fingerprint, generateCronSecret,
   isValidDbPassword, isValidRef, makeAdminSql, nodeMajor, normalizeCronRows, normalizeVaultRows, parseDeployUrl,
   pickKeys, projectRefOf, classifyStripeKey, STRIPE_SECRET_KEY_WARNING, projectUrlFor, stripeWebhookUrl, vaultSecretsSql, vercelProjectBody, writeSecretFile,
@@ -197,10 +197,25 @@ export async function runInstall({ config, env, deps, ctxOverride = {} }) {
     // ── 5 ──
     async auth() {
       const api = sb();
-      const existing = await api.getAuthConfig(ctx.ref).catch(() => ({}));
+      const current = await api.getAuthConfig(ctx.ref).catch(() => null);
       const allow = [`${config.site.url}/**`];
-      await api.patchAuthConfig(ctx.ref, buildAuthConfig({ siteUrl: config.site.url, allowList: allow, existingAllowList: existing?.uri_allow_list }));
-      return { status: 'done', detail: 'site_url, redirect URLs, email confirmation on' };
+      await api.patchAuthConfig(ctx.ref, buildAuthConfig({ siteUrl: config.site.url, allowList: allow, existingAllowList: current?.uri_allow_list }));
+      const done = ['site_url', 'redirect URLs', 'email confirmation on'];
+      // Never worth stopping an install for: the site works without them, and they can be set by hand
+      const byHand = 'Set it in the Supabase dashboard (docs/self-hosting.md, "Auth settings").';
+      if (!current) {
+        say(`WARNING: the current Auth settings could not be read, so password rules and security emails were not changed. ${byHand}`);
+        return { status: 'done', detail: done.join(', ') };
+      }
+      for (const { name, body } of buildAccountSecurity(current)) {
+        try {
+          if (Object.keys(body).length) await api.patchAuthConfig(ctx.ref, body);
+          done.push(name);
+        } catch (e) {
+          say(`WARNING: Supabase did not accept the ${name} (${e.message}). ${byHand}`);
+        }
+      }
+      return { status: 'done', detail: done.join(', ') };
     },
 
     // ── 6 ──
@@ -481,6 +496,7 @@ export function manualSteps(config, result) {
     for (const v of result.ctx.domainVerification ?? []) lines.push(`  Verification: ${v.type} ${v.domain} -> ${v.value}`);
   }
   lines.push('- Email: create an account with Resend or Brevo, verify your sending domain (docs/self-hosting.md section 7) and set the secrets (supabase secrets set): RESEND_API_KEY, or BREVO_API_KEY together with MAIL_PROVIDER=brevo. Without a key no email is sent.');
+  lines.push('- Login emails: Supabase sends these itself (confirm your address, new password, security emails), and its built-in service only reaches members of your Supabase organization. Set up custom SMTP in Supabase before participants sign up (docs/self-hosting.md section 7).');
   lines.push('  If you set the Brevo secrets by hand, also choose Brevo in Admin → Connections → Integrations, so the admin names the right service.');
   if (result.ctx.discordClientId) {
     lines.push(`- Discord, 1: in the Developer Portal -> the app -> OAuth2 -> Redirects, add ${discordRedirectUrl(result.ctx.projectUrl)}`);

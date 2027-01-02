@@ -9,7 +9,7 @@
   "emailLinked": "Linked to your account",
   "changePassword": "Change password",
   "newPassword": "New password",
-  "newPasswordHint": "At least 6 characters",
+  "newPasswordHint": "At least 8 characters, letters and digits",
   "confirmPassword": "Confirm password",
   "confirmPasswordPlaceholder": "Enter password again",
   "updatePassword": "Update password",

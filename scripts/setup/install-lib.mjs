@@ -707,14 +707,43 @@ export function mergeAllowList(existing, wanted) {
 }
 
 // TODO(uncertain): which fields PATCH /v1/projects/{ref}/config/auth accepts may vary by
-// plan. We only set site_url, uri_allow_list and mailer_autoconfirm (email confirmation on).
-// "Leaked password protection" (password_hibp_enabled) is a Pro feature and is not set here.
+// plan. This one holds what the site cannot do without: site_url, uri_allow_list and
+// mailer_autoconfirm (email confirmation on). Passwords and security emails: buildAccountSecurity.
 export function buildAuthConfig({ siteUrl, allowList, existingAllowList }) {
   return {
     site_url: siteUrl,
     uri_allow_list: mergeAllowList(existingAllowList, allowList),
     mailer_autoconfirm: false,
   };
+}
+
+// The same rule as the site's own forms (src/lib/password.ts; installLib.test.ts compares them).
+// The string is Supabase's own value for "Letters and digits"; the API accepts only its fixed choices.
+export const PASSWORD_MIN_LENGTH = 8;
+export const PASSWORD_LETTERS_AND_DIGITS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ:0123456789';
+
+// Emails from Supabase Auth to the account's owner. Phone and linked sign-in methods are not used by the site.
+export const SECURITY_EMAIL_FIELDS = Object.freeze([
+  'mailer_notifications_password_changed_enabled',
+  'mailer_notifications_email_changed_enabled',
+  'mailer_notifications_mfa_factor_enrolled_enabled',
+  'mailer_notifications_mfa_factor_unenrolled_enabled',
+]);
+
+/**
+ * Password rules and security emails, as separate changes, so that one Supabase refuses does not stop the other.
+ * Holds only what is missing: a stricter password rule is never weakened. Not here: the texts of the emails
+ * (refused on Free without custom SMTP) and leaked password protection (password_hibp_enabled, needs Pro).
+ */
+export function buildAccountSecurity(existing) {
+  const password = {};
+  if (!(Number(existing.password_min_length) >= PASSWORD_MIN_LENGTH)) password.password_min_length = PASSWORD_MIN_LENGTH;
+  if (!existing.password_required_characters) password.password_required_characters = PASSWORD_LETTERS_AND_DIGITS;
+  const emails = Object.fromEntries(SECURITY_EMAIL_FIELDS.filter((f) => existing[f] !== true).map((f) => [f, true]));
+  return [
+    { name: 'password rules', body: password },
+    { name: 'security emails', body: emails },
+  ];
 }
 
 // Turnstile: the secret key goes into Supabase Auth, the site key into Vercel (VITE_TURNSTILE_SITE_KEY)
@@ -942,7 +971,7 @@ export const STEP_DESCRIPTIONS = Object.freeze({
   languages: 'Choosing which languages the site has. English is always included; others come from the language-packs folder.',
   project: 'Creating the Supabase project (database, login and file storage) or finding the one you named. A new project can take a few minutes to start.',
   schema: 'Creating the database tables, security rules and, if you asked for it, the example course. This takes a minute or two.',
-  auth: 'Setting the site address and the login rules (email confirmation on) in Supabase Auth.',
+  auth: 'Setting the site address and the login rules in Supabase Auth: email confirmation, password rules and security emails.',
   secrets: 'Saving the server settings the backend functions need, such as the site address and a generated cron secret. Only changed values are written.',
   functions: 'Uploading the backend functions (payments, email, reminders and more) to Supabase. This takes a few minutes.',
   cron: 'Scheduling the nightly jobs (course reminders and event reminders) and storing their secret in the Supabase Vault.',
@@ -978,7 +1007,7 @@ export function buildPlan(config, { env = {} } = {}) {
     'Fetches the API keys (anon, service_role) into memory',
   ]);
   add('schema', 'Database schema', ['supabase link + supabase db push' + (sb.seed ? ' --include-seed (only if the schema is missing)' : ''), 'Skipped if admin_settings.schema_version is already the latest migration']);
-  add('auth', 'Auth settings', ['site_url and redirect URLs, email confirmation on']);
+  add('auth', 'Auth settings', ['site_url and redirect URLs, email confirmation on', `Passwords: at least ${PASSWORD_MIN_LENGTH} characters with letters and digits (a stricter rule is kept)`, 'Security emails on: password or email address changed, authenticator added or removed']);
   add('secrets', 'Edge function secrets', ['CRON_SECRET is generated (64 hex characters), SITE_URL + optional secrets from the environment', 'Written to a temporary file (600) that is deleted', 'Only those that differ are set (compared by digest)']);
   add('functions', 'Deploy edge functions', ['supabase functions deploy --yes (verify_jwt per function from supabase/config.toml)']);
   add('cron', 'Vault and cron jobs', ['cron_secret and project_url in Vault', 'scripts/setup/cron.sql (+ cron-discord.sql if Discord is configured)', 'The fingerprint is printed, never the value']);

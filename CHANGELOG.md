@@ -22,6 +22,10 @@ What counts as a breaking change for this project is described in
   required, see who uses it, and reset it for somebody who has lost their
   authenticator. The person is logged out everywhere and told by email. Needs a
   database migration.
+- The setup script sets password rules (at least 8 characters with letters and
+  digits, as in the site's forms) and turns on Supabase's security emails: password or
+  email address changed, authenticator added or removed. Sites that are already
+  installed are not changed; `docs/self-hosting.md` says how to set it by hand.
 - The lesson editors and the help page say that anyone who has the link to an
   attached file can open it.
 - `npm run setup -- --lang <code>` installs a site in one language only.

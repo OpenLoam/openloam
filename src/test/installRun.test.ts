@@ -43,7 +43,9 @@ function world() {
     vault: {} as Record<string, string>,
     users: new Set<string>(),
     settings: new Map<string, string>(),
-    authConfig: { uri_allow_list: '' } as Record<string, unknown>,
+    authConfig: { uri_allow_list: '', password_min_length: 6, password_required_characters: '' } as Record<string, unknown>,
+    authRefuses: /^$/,
+    authUnreadable: false,
     vercelProject: null as null | { id: string; name: string; accountId: string; targets?: unknown },
     vercelExistingEnv: [] as Array<{ key: string; value: string; id?: string }>,
     vercelDecrypted: {} as Record<string, string>,
@@ -84,6 +86,10 @@ function world() {
       if (path === `/v1/projects/${REF}` && method === 'GET') return json(200, { ...st.projects[0], status: 'ACTIVE_HEALTHY' });
       if (path === `/v1/projects/${REF}/api-keys`) return json(200, [{ name: 'anon', api_key: 'anon-public' }, { name: 'service_role', api_key: SERVICE_KEY }]);
       if (path === `/v1/projects/${REF}/config/auth`) {
+        if (method === 'GET' && st.authUnreadable) return json(500, { message: 'unavailable' });
+        // Like Supabase: a refused field refuses the whole change
+        const refused = method === 'PATCH' && Object.keys(body).find((k) => st.authRefuses.test(k));
+        if (refused) return json(400, { message: `${refused} is not available` });
         if (method === 'PATCH') Object.assign(st.authConfig, body);
         return json(200, st.authConfig);
       }
@@ -553,8 +559,49 @@ describe('runInstall', () => {
     expect(text).toMatch(/DNS/);
     expect(text).toMatch(/RESEND_API_KEY/);
     expect(text).toMatch(/BREVO_API_KEY together with MAIL_PROVIDER=brevo/);
+    expect(text).toMatch(/Login emails: .*custom SMTP.*docs\/self-hosting\.md section 7/);
     expect(text).toMatch(/Backup: .*docs\/self-hosting\.md section 9/);
     expect(text).toMatch(/Verification: TXT/);
+  });
+});
+
+describe('runInstall: password rules and security emails', () => {
+  const EMAILS_ON = {
+    mailer_notifications_password_changed_enabled: true, mailer_notifications_email_changed_enabled: true,
+    mailer_notifications_mfa_factor_enrolled_enabled: true, mailer_notifications_mfa_factor_unenrolled_enabled: true,
+  };
+  const install = async (change: (st: ReturnType<typeof world>['st']) => void = () => {}) => {
+    const { st, deps } = world();
+    change(st);
+    const r = await runInstall({ config: config(), env: env(), deps });
+    expect(r.ok, st.log.join('\n')).toBe(true);
+    return { st, log: st.log.join('\n') };
+  };
+
+  it('are set on a new project, without touching what needs Pro or custom SMTP', async () => {
+    const { st, log } = await install();
+    expect(st.authConfig).toMatchObject({ ...EMAILS_ON, password_min_length: 8, mailer_autoconfirm: false });
+    expect(st.authConfig.password_required_characters).toMatch(/^[a-zA-Z]{52}:0123456789$/);
+    expect(Object.keys(st.authConfig).filter((k) => /hibp|templates|subjects/.test(k))).toEqual([]);
+    expect(log).not.toContain('WARNING: Supabase did not accept');
+  });
+  it('a stricter password rule is kept', async () => {
+    const { st } = await install((w) => { w.authConfig.password_min_length = 14; });
+    expect(st.authConfig.password_min_length).toBe(14);
+  });
+  it('one that Supabase refuses gives a warning, and the other is still set', async () => {
+    const { st, log } = await install((w) => { w.authRefuses = /^mailer_notifications_/; });
+    expect(log).toContain('WARNING: Supabase did not accept the security emails');
+    expect(st.authConfig.password_min_length).toBe(8);
+    const second = await install((w) => { w.authRefuses = /^password_/; });
+    expect(second.log).toContain('WARNING: Supabase did not accept the password rules');
+    expect(second.st.authConfig).toMatchObject(EMAILS_ON);
+  });
+  it('are left alone with a warning when the current settings cannot be read', async () => {
+    const { st, log } = await install((w) => { w.authUnreadable = true; w.authConfig.password_min_length = 14; });
+    expect(log).toContain('the current Auth settings could not be read');
+    expect(st.authConfig.password_min_length).toBe(14);
+    expect(st.authConfig.site_url).toBe('https://kurser.example.com');
   });
 });
 
