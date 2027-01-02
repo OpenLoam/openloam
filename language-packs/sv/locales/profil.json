@@ -9,7 +9,7 @@
   "emailLinked": "Kopplad till ditt konto",
   "changePassword": "Byt lösenord",
   "newPassword": "Nytt lösenord",
-  "newPasswordHint": "Minst 6 tecken",
+  "newPasswordHint": "Minst 8 tecken, bokstäver och siffror",
   "confirmPassword": "Bekräfta lösenord",
   "confirmPasswordPlaceholder": "Skriv lösenordet igen",
   "updatePassword": "Uppdatera lösenord",

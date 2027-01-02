@@ -48,7 +48,7 @@ npm run setup -- --config install.json --ref v1.0.0
 
 **Tearing down a test installation:** `npm run setup:teardown -- --config install.json --dry-run` lists what would be deleted. Without `--dry-run` it deletes the Supabase project and the Vercel project named in the config after you type the Supabase project name (or pass `--confirm <name>`). This cannot be undone.
 
-Open points: the Management API's field names and the Auth settings that can be changed may differ by plan or version. `supabase db push` needs a network path to the database (on Free the direct host is IPv6 only; the CLI uses the pooler when the project is linked). "Leaked password protection" is a Pro feature and is not set.
+Open points: the Management API's field names and the Auth settings that can be changed may differ by plan or version. `supabase db push` needs a network path to the database (on Free the direct host is IPv6 only; the CLI uses the pooler when the project is linked). "Leaked password protection" is a Pro feature and is not set. If Supabase refuses the password rules or the security emails, the script prints a warning and goes on: set them by hand as in [Auth settings](#auth-settings-dashboard-not-sql).
 
 ## 2. Supabase project and database
 
@@ -66,7 +66,29 @@ Open points: the Management API's field names and the Auth settings that can be 
 
 ### Auth settings (dashboard, not SQL)
 
-Recommended: require email confirmation, enable leaked password protection, set sensible rate limits, enable MFA on your Supabase account, enforce SSL, keep OTP expiry at 3600 s or less. Set the Auth Site URL and redirect URLs to your site's domain (password reset links depend on it). For CAPTCHA see [Turnstile](#10-optional-integrations).
+Set the Auth Site URL and redirect URLs to your site's domain (password reset links depend on it). For CAPTCHA see [Turnstile](#10-optional-integrations).
+
+`npm run setup` turns on the first three of these. On a site installed by hand, or before the script did this, set them yourself:
+
+| Setting | Choose | Where in the dashboard |
+|---|---|---|
+| Email confirmation | On | Authentication -> Sign In / Providers -> Email |
+| Password rules | At least 8 characters, **Letters and digits**. The site's own forms ask for the same. | Same place |
+| Security emails | On for **Password changed**, **Email address changed**, and **Verification method added** and **removed** | Authentication -> Email Templates, under the security notifications |
+| Leaked password protection | On, if you have Supabase Pro | Authentication -> Sign In / Providers -> Email |
+| Email OTP expiry | 3600 s or less | Same place |
+| Rate limits | Sensible for your number of participants | Authentication -> Rate Limits |
+
+Also turn on MFA for your own Supabase account and enforce SSL for the database.
+
+**Stricter password rules on a site that is already running:** people with a weaker password can still log in with it. The rule applies the next time they choose one.
+
+**Security emails** tell the owner of an account that something important was changed, so that they can react if it was not them. Two things to know:
+
+- Supabase's built-in email service only sends to members of your Supabase organization. Participants get these emails, like the other login emails, only when you have set up [your own email service for Supabase Auth](#7-email) (custom SMTP).
+- The texts are Supabase's own, in English. You can change them under Authentication -> Email Templates. On Supabase Free, projects created on or after 3 June 2026 need custom SMTP for that too.
+
+When you run the script again it turns the security emails back on if you have turned them off. It never weakens a stricter password rule.
 
 ### Two-step login for admins and instructors
 
@@ -352,7 +374,7 @@ Also set `SITE_URL` and `FROM_EMAIL` (or the sender settings in the admin). The 
 
 **Tell the site which service you use.** The browser cannot read the secrets, so the admin takes the name from `admin_settings.mail_provider` (`resend` or `brevo`; missing or invalid means `resend`). The setup script writes it when `MAIL_PROVIDER` is set. Otherwise choose it in Admin -> Connections -> **Integrations**. The built-in privacy page also names the service you choose here. The choice is only information: it does not switch service.
 
-**Supabase Auth's own mail** (email confirmation, password reset) does not go through these functions. You can send it through Brevo's SMTP relay (`smtp-relay.brevo.com`, port 587) with the custom SMTP settings under Authentication in the Supabase dashboard. It then shares Brevo's daily limit with all other mail.
+**Supabase Auth's own mail** (email confirmation, password reset, security emails) does not go through these functions. Supabase's built-in service only sends to members of your Supabase organization, so set up custom SMTP before participants sign up. You can send it through Brevo's SMTP relay (`smtp-relay.brevo.com`, port 587) with the custom SMTP settings under Authentication in the Supabase dashboard. It then shares Brevo's daily limit with all other mail.
 
 **Known gaps with Brevo:**
 

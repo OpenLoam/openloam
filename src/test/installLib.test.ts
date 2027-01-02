@@ -1,10 +1,11 @@
+import { PASSWORD_MIN_LENGTH as FORM_MIN_LENGTH } from '@/lib/password';
 import { readFileSync, statSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import * as fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
-  CRON_SECRET_RE, EXPERIMENTAL_WARNING, MODULE_IDS, OPTIONAL_EDGE_SECRETS, STEP_DESCRIPTIONS, buildAuthConfig, buildCaptchaConfig, buildEdgeSecrets, buildPlan,
+  CRON_SECRET_RE, EXPERIMENTAL_WARNING, MODULE_IDS, OPTIONAL_EDGE_SECRETS, PASSWORD_LETTERS_AND_DIGITS, PASSWORD_MIN_LENGTH, SECURITY_EMAIL_FIELDS, STEP_DESCRIPTIONS, buildAccountSecurity, buildAuthConfig, buildCaptchaConfig, buildEdgeSecrets, buildPlan,
   buildSettingsRows, buildVercelEnv, checkProjectLimit, freeLimitMessage, createRedactor, diffSecrets, envFileContent, fillConfigInteractively, askLanguages, askOwnerName, askDiscordKeys, askOnlyLanguage, onlyLanguageNotes, onlyLanguageSql, unknownLanguage, parseLanguageAnswer,
   fingerprint, generateCronSecret, isValidRef, makeAdminSql, mergeAllowList, nodeMajor, parseDeployUrl, parseInstallArgs,
   mailKeyWarning, mailProviderProblem, mailProviderRow,
@@ -253,6 +254,18 @@ describe('Supabase', () => {
     expect(c.uri_allow_list.split(',')).toEqual(['https://x.se/**', 'http://localhost:5173/**', 'https://p.vercel.app/**']);
     expect(c.mailer_autoconfirm).toBe(false);
     expect(mergeAllowList(undefined, ['a'])).toBe('a');
+  });
+  it('password rules and security emails: a new project gets all of them, the same rule as the forms', () => {
+    const [password, emails] = buildAccountSecurity({ password_min_length: 6, password_required_characters: '' });
+    expect(password.body).toEqual({ password_min_length: 8, password_required_characters: PASSWORD_LETTERS_AND_DIGITS });
+    expect(Object.keys(emails.body)).toEqual(SECURITY_EMAIL_FIELDS);
+    expect(Object.values(emails.body).every((v) => v === true)).toBe(true);
+    expect(PASSWORD_MIN_LENGTH).toBe(FORM_MIN_LENGTH);
+  });
+  it('password rules: a stricter rule is kept, and what is already set is not sent', () => {
+    const on = Object.fromEntries(SECURITY_EMAIL_FIELDS.map((f: string) => [f, true]));
+    const strict = { password_min_length: 12, password_required_characters: 'abcdefghijklmnopqrstuvwxyz:ABCDEFGHIJKLMNOPQRSTUVWXYZ:0123456789' };
+    expect(buildAccountSecurity({ ...strict, ...on }).map((p: { body: object }) => p.body)).toEqual([{}, {}]);
   });
   it('captcha config uses Turnstile', () => {
     expect(buildCaptchaConfig('s')).toMatchObject({ security_captcha_enabled: true, security_captcha_provider: 'turnstile' });
