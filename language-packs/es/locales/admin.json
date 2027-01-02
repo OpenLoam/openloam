@@ -1021,6 +1021,44 @@
       "message": "Mensaje ({{language}})"
     }
   },
+  "twoStep": {
+    "title": "Verificación en dos pasos",
+    "intro": "Después de la contraseña, la persona introduce también un código de una aplicación de autenticación.",
+    "own": "Actívala para ti en Mi perfil.",
+    "roles": {
+      "admin": "Administradores",
+      "instructor": "Instructores",
+      "participant": "Participantes"
+    },
+    "role": {
+      "admin": "administrador",
+      "instructor": "instructor"
+    },
+    "levels": {
+      "off": "Desactivada",
+      "optional": "Opcional",
+      "required": "Obligatoria"
+    },
+    "hint": "A quien tiene varios roles se le aplica el más estricto. «Desactivada» solo impide nuevas activaciones: quienes ya la usan la conservan. Cuando es obligatoria, cada persona la configura la próxima vez que abre una página que requiere iniciar sesión.",
+    "missing": "Aún no la han configurado y con esta opción es obligatoria: {{names}}. No podrán usar su rol hasta que la configuren.",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "ownFirst": "Activa primero la verificación en dos pasos para ti e inicia sesión con un código. De lo contrario, te quedarías sin acceso.",
+    "loadFailed": "No se han podido cargar los ajustes de la verificación en dos pasos. Vuelve a cargar la página e inténtalo de nuevo.",
+    "people": "Quién la usa",
+    "on_one": "Activada, {{count}} aplicación de autenticación",
+    "on_other": "Activada, {{count}} aplicaciones de autenticación",
+    "off": "Sin activar",
+    "lastReset": "Restablecida el {{date}}",
+    "lastResetBy": "Restablecida el {{date}} por {{name}}",
+    "reset": "Restablecer",
+    "cancel": "Cancelar",
+    "resetTitle": "¿Restablecer la verificación en dos pasos de {{name}}?",
+    "resetText": "Hazlo cuando alguien haya perdido su aplicación de autenticación. Asegúrate antes de que es realmente esa persona quien lo pide, por ejemplo llamándola por teléfono. Se cerrará su sesión en todos los dispositivos, podrá iniciar sesión solo con la contraseña y recibirá un correo al respecto.",
+    "resetDone": "Se ha restablecido la verificación en dos pasos. Se ha avisado a {{name}} por correo.",
+    "resetNoMail": "Se ha restablecido la verificación en dos pasos, pero no se ha podido enviar el correo a {{email}}. Avisa tú a {{name}}.",
+    "resetFailed": "No se ha podido restablecer. Inténtalo de nuevo."
+  },
   "settings": {
     "oldData": {
       "title": "Datos antiguos",
@@ -2002,9 +2040,20 @@
     "questionN": "Pregunta {{n}}",
     "questionPlaceholder": "Escribe aquí la pregunta...",
     "optionsLabel": "Opciones de respuesta: haz clic en ✓ para marcar la correcta",
+    "correctNotRemovable": "Esta es la respuesta correcta. Marca otra primero para poder quitarla.",
+    "incomplete": "Las respuestas vacías y las preguntas sin respuestas no se muestran a los participantes.",
+    "correctEmpty": "La respuesta marcada como correcta está vacía.",
     "markCorrect": "Marcar como respuesta correcta",
     "optionN": "Opción {{n}}",
     "addOption": "Añadir opción",
+    "showCount": "Número de opciones que se muestran",
+    "showAll": "Todas",
+    "shuffle": "Mostrar en orden aleatorio",
+    "showsSome_one": "Muestra {{shown}} de {{of}}: la respuesta correcta y {{count}} más al azar.",
+    "showsSome_other": "Muestra {{shown}} de {{of}}: la respuesta correcta y {{count}} más al azar.",
+    "showsAll": "Muestra las {{of}}, en el orden en que las escribiste.",
+    "showsAllRandom": "Muestra las {{of}} en orden aleatorio.",
+    "randomHint": "Evita respuestas que dependan de las demás, como «Ninguna de las anteriores».",
     "explanation": "Explicación (se muestra después de responder, opcional)",
     "explanationPlaceholder": "p. ej. La respuesta correcta es B porque...",
     "addQuestion": "Añadir pregunta"

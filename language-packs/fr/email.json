@@ -54,6 +54,17 @@
     "emailSettings": "Paramètres e-mail",
     "fallbackName": "à vous"
   },
+  "twoStepReset": {
+    "subject": "La connexion en deux étapes a été réinitialisée – {{site}}",
+    "heading": "La connexion en deux étapes a été réinitialisée",
+    "hi": "Bonjour {{name}},",
+    "hiNoName": "Bonjour,",
+    "what": "Un administrateur de {{site}} a supprimé les applications d’authentification de votre compte et vous a déconnecté partout. Tant que vous n’en avez pas configuré une nouvelle, votre mot de passe suffit pour vous connecter.",
+    "next": "Connectez-vous et configurez à nouveau la connexion en deux étapes, sous Mon profil ou quand on vous le demande.",
+    "link": "Aller à Mon profil",
+    "notYou": "Vous n’avez pas demandé cela ? Changez immédiatement votre mot de passe.",
+    "contact": "Écrivez ensuite à {{mailLink}}."
+  },
   "freebie": {
     "greetingNamed": "Bonjour {{name}} !",
     "greeting": "Bonjour !",

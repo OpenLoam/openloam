@@ -81,5 +81,30 @@
   "instructorPageDeleteDesc": "Se eliminan el texto, los enlaces y la foto. Esta acción no se puede deshacer.",
   "instructorPageDeleted": "Tu página de instructor se ha eliminado.",
   "instructorPageDeleteFailed": "No se ha podido eliminar la página. Inténtalo de nuevo dentro de un momento.",
-  "vatInfo": "Sobre los precios y {{tax}}"
+  "vatInfo": "Sobre los precios y {{tax}}",
+  "twoStep": {
+    "title": "Verificación en dos pasos",
+    "intro": "Después de la contraseña introduces también un código de una aplicación en tu móvil u ordenador. Protege tu cuenta si alguien consigue tu contraseña.",
+    "turnOn": "Activar la verificación en dos pasos",
+    "addAnother": "Añadir otra aplicación de autenticación",
+    "addSpare": "Añade una segunda aplicación de autenticación, por ejemplo en otro dispositivo. Te permitirá entrar si pierdes la primera.",
+    "addSpareRequired": "Añade una segunda aplicación de autenticación, por ejemplo en otro dispositivo. Te permitirá entrar si pierdes la primera. Tu rol requiere la verificación en dos pasos, así que solo podrás quitar esta cuando hayas añadido otra.",
+    "name": "Nombre de esta aplicación de autenticación",
+    "namePlaceholder": "Por ejemplo: Mi móvil",
+    "nameMissing": "Ponle un nombre para reconocerla al iniciar sesión.",
+    "scan": "Escanea el código con una aplicación de autenticación, como la de tu gestor de contraseñas. Después introduce los seis dígitos que muestra.",
+    "qrAlt": "Código QR para tu aplicación de autenticación. La clave de abajo da el mismo resultado.",
+    "manual": "¿No puedes escanearlo? Introduce esta clave en la aplicación:",
+    "confirm": "Confirmar",
+    "cancel": "Cancelar",
+    "turnedOn": "La verificación en dos pasos está activada. Se ha cerrado la sesión en los demás dispositivos.",
+    "added": "Se ha añadido la aplicación de autenticación.",
+    "addedOn": "Añadida el {{date}}",
+    "remove": "Quitar",
+    "removed": "Se ha quitado la aplicación de autenticación.",
+    "removeTitle": "¿Quitar {{name}}?",
+    "removeLast": "Es tu única aplicación de autenticación. La verificación en dos pasos se desactivará y bastará con la contraseña para iniciar sesión.",
+    "removeOne": "Ya no podrás iniciar sesión con sus códigos. Tus otras aplicaciones de autenticación siguen funcionando.",
+    "loadFailed": "No se han podido cargar tus aplicaciones de autenticación. Vuelve a cargar la página para intentarlo de nuevo."
+  }
 }

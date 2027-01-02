@@ -8,5 +8,25 @@
   "forgotPassword": "¿Has olvidado la contraseña?",
   "logIn": "Iniciar sesión",
   "noAccount": "¿No tienes cuenta?",
-  "createFreeAccount": "Crea una cuenta gratis"
+  "createFreeAccount": "Crea una cuenta gratis",
+  "twoStep": {
+    "title": "Introduce tu código",
+    "intro": "Abre tu aplicación de autenticación e introduce los seis dígitos que muestra para este sitio.",
+    "code": "Código de la aplicación",
+    "which": "¿Qué aplicación de autenticación tienes a mano?",
+    "unnamed": "Aplicación de autenticación",
+    "continue": "Continuar",
+    "tryAgain": "Volver a intentarlo",
+    "logOut": "Cerrar sesión",
+    "lost": "¿No tienes acceso a tu aplicación? Usa otra aplicación de autenticación si has añadido una. Si no, contacta con quien gestiona este sitio.",
+    "setupTitle": "Configura la verificación en dos pasos",
+    "setupIntro": "Tu rol en este sitio requiere un código de una aplicación de autenticación al iniciar sesión. Se tarda un minuto y solo se hace una vez.",
+    "errorLength": "El código tiene seis dígitos.",
+    "errorWrongCode": "El código no es correcto. Cambia cada 30 segundos, así que prueba con el que se muestra ahora.",
+    "errorExpired": "Ha pasado demasiado tiempo. Introduce un código nuevo.",
+    "errorTooMany": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
+    "errorNameTaken": "Ya tienes una aplicación de autenticación con ese nombre.",
+    "errorOff": "La verificación en dos pasos está desactivada en el servicio de inicio de sesión de este sitio.",
+    "errorGeneral": "Algo ha ido mal. Inténtalo de nuevo."
+  }
 }

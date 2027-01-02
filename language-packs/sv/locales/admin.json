@@ -988,6 +988,44 @@
       "message": "Meddelande ({{language}})"
     }
   },
+  "twoStep": {
+    "title": "Tvåstegsinloggning",
+    "intro": "Efter lösenordet skriver personen också in en kod från en autentiseringsapp.",
+    "own": "Du slår på det för dig själv under Min profil.",
+    "roles": {
+      "admin": "Administratörer",
+      "instructor": "Utbildare",
+      "participant": "Deltagare"
+    },
+    "role": {
+      "admin": "administratör",
+      "instructor": "utbildare"
+    },
+    "levels": {
+      "off": "Av",
+      "optional": "Valfritt",
+      "required": "Krävs"
+    },
+    "hint": "Den som har flera roller följer den strängaste. Av stoppar bara nya: de som redan använder det har det kvar. När det krävs får man ställa in det nästa gång man öppnar en sida som kräver inloggning.",
+    "missing": "Har inte ställt in det än, och det krävs med det här valet: {{names}}. De kan inte använda sin roll förrän de har ställt in det.",
+    "save": "Spara",
+    "saved": "Sparat",
+    "ownFirst": "Slå först på tvåstegsinloggning för dig själv och logga in med en kod. Annars skulle du låsa ute dig själv.",
+    "loadFailed": "Inställningarna för tvåstegsinloggning kunde inte hämtas. Ladda om sidan och försök igen.",
+    "people": "Vilka som använder det",
+    "on_one": "På, {{count}} autentiseringsapp",
+    "on_other": "På, {{count}} autentiseringsappar",
+    "off": "Inte på",
+    "lastReset": "Återställd {{date}}",
+    "lastResetBy": "Återställd {{date}} av {{name}}",
+    "reset": "Återställ",
+    "cancel": "Avbryt",
+    "resetTitle": "Återställa tvåstegsinloggning för {{name}}?",
+    "resetText": "Gör det här när någon har förlorat sin autentiseringsapp. Kontrollera först att det verkligen är personen själv som ber om det, till exempel genom att ringa. Personen loggas ut överallt, kan logga in med bara lösenordet och får ett mejl om det.",
+    "resetDone": "Tvåstegsinloggningen är återställd. {{name}} har fått ett mejl om det.",
+    "resetNoMail": "Tvåstegsinloggningen är återställd, men mejlet till {{email}} kunde inte skickas. Meddela {{name}} själv.",
+    "resetFailed": "Det gick inte att återställa. Försök igen."
+  },
   "settings": {
     "oldData": {"title": "Gamla uppgifter", "intro": "Vad som raderas automatiskt, och efter hur lång tid."},
     "notify": {
@@ -1941,9 +1979,20 @@
     "questionN": "Fråga {{n}}",
     "questionPlaceholder": "Skriv din fråga här...",
     "optionsLabel": "Svarsalternativ — klicka på ✓ för att markera rätt svar",
+    "correctNotRemovable": "Det här är rätt svar. Markera ett annat först om du vill ta bort det.",
+    "incomplete": "Tomma svar och frågor utan svar visas inte för deltagarna.",
+    "correctEmpty": "Svaret som är markerat som rätt är tomt.",
     "markCorrect": "Markera som rätt svar",
     "optionN": "Alternativ {{n}}",
     "addOption": "Lägg till alternativ",
+    "showCount": "Antal alternativ som visas",
+    "showAll": "Alla",
+    "shuffle": "Visa i slumpad ordning",
+    "showsSome_one": "Visar {{shown}} av {{of}}: rätt svar och {{count}} annat som slumpas fram.",
+    "showsSome_other": "Visar {{shown}} av {{of}}: rätt svar och {{count}} andra som slumpas fram.",
+    "showsAll": "Visar alla {{of}}, i den ordning du skrev dem.",
+    "showsAllRandom": "Visar alla {{of}} i slumpad ordning.",
+    "randomHint": "Undvik svar som hänger ihop med de andra, till exempel \"Inget av ovanstående\".",
     "explanation": "Förklaring (visas efter svar, valfri)",
     "explanationPlaceholder": "t.ex. Rätt svar är B eftersom...",
     "addQuestion": "Lägg till fråga"

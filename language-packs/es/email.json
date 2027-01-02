@@ -54,6 +54,17 @@
     "emailSettings": "Ajustes de correo",
     "fallbackName": "qué tal"
   },
+  "twoStepReset": {
+    "subject": "Se ha restablecido la verificación en dos pasos – {{site}}",
+    "heading": "Se ha restablecido la verificación en dos pasos",
+    "hi": "Hola, {{name}}:",
+    "hiNoName": "Hola:",
+    "what": "Un administrador de {{site}} ha quitado las aplicaciones de autenticación de tu cuenta y ha cerrado tu sesión en todos los dispositivos. Hasta que configures una nueva, basta con la contraseña para iniciar sesión.",
+    "next": "Inicia sesión y vuelve a configurar la verificación en dos pasos, en Mi perfil o cuando se te pida.",
+    "link": "Ir a Mi perfil",
+    "notYou": "¿No lo has pedido tú? Cambia tu contraseña de inmediato.",
+    "contact": "Después escribe a {{mailLink}}."
+  },
   "freebie": {
     "greetingNamed": "¡Hola, {{name}}!",
     "greeting": "¡Hola!",

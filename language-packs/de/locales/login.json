@@ -8,5 +8,25 @@
   "forgotPassword": "Passwort vergessen?",
   "logIn": "Einloggen",
   "noAccount": "Noch kein Konto?",
-  "createFreeAccount": "Kostenloses Konto erstellen"
+  "createFreeAccount": "Kostenloses Konto erstellen",
+  "twoStep": {
+    "title": "Gib deinen Code ein",
+    "intro": "Öffne deine Authenticator-App und gib die sechs Ziffern ein, die sie für diese Website anzeigt.",
+    "code": "Code aus der App",
+    "which": "Welche Authenticator-App hast du zur Hand?",
+    "unnamed": "Authenticator-App",
+    "continue": "Weiter",
+    "tryAgain": "Noch einmal versuchen",
+    "logOut": "Ausloggen",
+    "lost": "Kein Zugriff auf deine App? Verwende eine andere Authenticator-App, falls du eine hinzugefügt hast. Wende dich sonst an die Person, die diese Website betreibt.",
+    "setupTitle": "Anmeldung in zwei Schritten einrichten",
+    "setupIntro": "Deine Rolle auf dieser Website erfordert beim Einloggen einen Code aus einer Authenticator-App. Das Einrichten dauert eine Minute und ist nur einmal nötig.",
+    "errorLength": "Der Code hat sechs Ziffern.",
+    "errorWrongCode": "Der Code stimmt nicht. Er ändert sich alle 30 Sekunden, also versuch es mit dem, der jetzt angezeigt wird.",
+    "errorExpired": "Es hat zu lange gedauert. Gib einen neuen Code ein.",
+    "errorTooMany": "Zu viele Versuche. Warte eine Weile und versuch es noch einmal.",
+    "errorNameTaken": "Du hast schon eine Authenticator-App mit diesem Namen.",
+    "errorOff": "Die Anmeldung in zwei Schritten ist im Login-Dienst dieser Website ausgeschaltet.",
+    "errorGeneral": "Etwas ist schiefgelaufen. Versuch es noch einmal."
+  }
 }

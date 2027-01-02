@@ -130,6 +130,9 @@
     "retry": "Erneut versuchen"
   },
   "functionErrors": {
+    "two_step_own_reset": "Deine eigenen Authenticator-Apps änderst du unter „Mein Profil“.",
+    "two_step_nothing": "Diese Person hat keine Authenticator-App, die zurückgesetzt werden kann.",
+    "login_code_needed": "Logg dich aus und wieder ein und gib den Code aus deiner Authenticator-App ein.",
     "session_expired": "Deine Sitzung ist abgelaufen. Logge dich aus und wieder ein.",
     "forbidden": "Du hast keine Berechtigung dafür.",
     "bad_request": "Angaben fehlen oder sind falsch. Lade die Seite neu und versuch es noch einmal.",

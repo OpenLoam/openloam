@@ -387,6 +387,13 @@
     "trailer": "Bande-annonce du cours (URL)",
     "trailerPlaceholder": "Lien Bunny, Vimeo ou YouTube, ou URL directe de la vidéo",
     "trailerHint": "Affichée sur la page du cours. Prend en charge les liens Bunny, Vimeo et YouTube et les fichiers vidéo directs (mp4, etc.). Si l’on parle dans le film, il lui faut des sous-titres : ajoutez-les ci-dessous pour un fichier vidéo, sinon dans le service vidéo.",
+    "captions": "Sous-titres",
+    "captionsChoose": "Choisir un fichier .vtt",
+    "captionsReplace": "Remplacer le fichier",
+    "captionsRemove": "Supprimer les sous-titres",
+    "captionsLanguage": "Langue des sous-titres",
+    "captionsHint": "Un fichier WebVTT contenant le texte parlé. La plupart des services qui créent des sous-titres peuvent en enregistrer un.",
+    "captionsInvalid": "Ce fichier de sous-titres ne peut pas être utilisé. Il faut un fichier .vtt qui commence par WEBVTT et compte au maximum 200 000 caractères.",
     "language": "Langue du cours",
     "languageHint": "Le cours n’est affiché qu’aux visiteurs qui utilisent l’interface dans cette langue.",
     "free": "Cours gratuit",
@@ -1013,6 +1020,44 @@
       "subject": "Objet ({{language}})",
       "message": "Message ({{language}})"
     }
+  },
+  "twoStep": {
+    "title": "Connexion en deux étapes",
+    "intro": "Après le mot de passe, la personne saisit aussi un code fourni par une application d’authentification.",
+    "own": "Activez-la pour vous-même sous Mon profil.",
+    "roles": {
+      "admin": "Administrateurs",
+      "instructor": "Formateurs",
+      "participant": "Participants"
+    },
+    "role": {
+      "admin": "administrateur",
+      "instructor": "formateur"
+    },
+    "levels": {
+      "off": "Désactivée",
+      "optional": "Facultative",
+      "required": "Obligatoire"
+    },
+    "hint": "Une personne qui a plusieurs rôles suit le plus strict. « Désactivée » empêche seulement les nouvelles activations : ceux qui l’utilisent déjà la gardent. Quand elle est obligatoire, chacun la configure la prochaine fois qu’il ouvre une page qui demande une connexion.",
+    "missing": "Pas encore configurée, et obligatoire avec ce choix : {{names}}. Ces personnes ne pourront pas utiliser leur rôle avant de l’avoir configurée.",
+    "save": "Enregistrer",
+    "saved": "Enregistré",
+    "ownFirst": "Activez d’abord la connexion en deux étapes pour vous-même et connectez-vous avec un code. Sinon, vous perdriez votre propre accès.",
+    "loadFailed": "Les réglages de la connexion en deux étapes n’ont pas pu être chargés. Rechargez la page et réessayez.",
+    "people": "Qui l’utilise",
+    "on_one": "Activée, {{count}} application d’authentification",
+    "on_other": "Activée, {{count}} applications d’authentification",
+    "off": "Pas activée",
+    "lastReset": "Réinitialisée le {{date}}",
+    "lastResetBy": "Réinitialisée le {{date}} par {{name}}",
+    "reset": "Réinitialiser",
+    "cancel": "Annuler",
+    "resetTitle": "Réinitialiser la connexion en deux étapes de {{name}} ?",
+    "resetText": "Faites-le quand quelqu’un a perdu son application d’authentification. Assurez-vous d’abord que la demande vient bien de cette personne, par exemple en l’appelant. Elle est déconnectée partout, peut se connecter avec son seul mot de passe et en est informée par e-mail.",
+    "resetDone": "La connexion en deux étapes a été réinitialisée. {{name}} en a été informé par e-mail.",
+    "resetNoMail": "La connexion en deux étapes a été réinitialisée, mais l’e-mail à {{email}} n’a pas pu être envoyé. Prévenez {{name}} vous-même.",
+    "resetFailed": "La réinitialisation a échoué. Réessayez."
   },
   "settings": {
     "oldData": {
@@ -1875,6 +1920,16 @@
     "layout": "Mise en page",
     "sectionSpacing": "Espacement des sections",
     "contentWidth": "Largeur du contenu",
+    "motion": {
+      "title": "Mouvement",
+      "desc": "L’ampleur des mouvements sur les pages publiques quand les visiteurs font défiler ou pointent. Ceux qui ont demandé moins de mouvement sur leur appareil n’en voient jamais.",
+      "levels": {
+        "none": "Aucun",
+        "calm": "Calme",
+        "lively": "Vif"
+      },
+      "replay": "Lancer dans l’aperçu"
+    },
     "header": "En-tête",
     "headerDesc": "L’apparence de la barre de menu en haut.",
     "headerHints": {
@@ -1985,9 +2040,20 @@
     "questionN": "Question {{n}}",
     "questionPlaceholder": "Écrivez votre question ici…",
     "optionsLabel": "Réponses possibles — cliquez sur ✓ pour indiquer la bonne réponse",
+    "correctNotRemovable": "C’est la bonne réponse. Marquez-en d’abord une autre pour pouvoir la supprimer.",
+    "incomplete": "Les réponses vides et les questions sans réponse ne sont pas affichées aux participants.",
+    "correctEmpty": "La réponse marquée comme bonne est vide.",
     "markCorrect": "Marquer comme bonne réponse",
     "optionN": "Réponse {{n}}",
     "addOption": "Ajouter une réponse",
+    "showCount": "Nombre de réponses affichées",
+    "showAll": "Toutes",
+    "shuffle": "Afficher dans un ordre aléatoire",
+    "showsSome_one": "Affiche {{shown}} réponses sur {{of}} : la bonne et {{count}} autre au hasard.",
+    "showsSome_other": "Affiche {{shown}} réponses sur {{of}} : la bonne et {{count}} autres au hasard.",
+    "showsAll": "Affiche les {{of}} réponses, dans l’ordre où vous les avez écrites.",
+    "showsAllRandom": "Affiche les {{of}} réponses dans un ordre aléatoire.",
+    "randomHint": "Évitez les réponses qui dépendent des autres, comme « Aucune de ces réponses ».",
     "explanation": "Explication (affichée après la réponse, facultatif)",
     "explanationPlaceholder": "p. ex. La bonne réponse est B car…",
     "addQuestion": "Ajouter une question"
@@ -2082,6 +2148,7 @@
       "invalidUrl": "Doit être une URL http(s)",
       "invalidSlug": "Slug non valide",
       "invalidDate": "Date non valide",
+      "invalidCaptions": "Sous-titres non valides",
       "correctIndex": "correctIndex en dehors des options",
       "missing": "manquant",
       "invalidJson": "n’est pas un JSON valide",
@@ -2124,6 +2191,7 @@
     "keptAsLinks": "{{count}} fichiers multimédias n’ont pas pu être inclus et restent des liens vers ce site.",
     "exportFailed": "L’exportation a échoué. Consultez la console pour plus de détails.",
     "imported": "Cours « {{title}} » importé comme brouillon non publié.",
+    "captionsLeftOut": "Les sous-titres de la bande-annonce ont été laissés de côté, car la base de données du site doit être mise à jour. Ajoutez-les à nouveau ensuite.",
     "importFailed": "L’importation a échoué et rien n’a été enregistré. Consultez la console pour plus de détails.",
     "dialogTitle": "Importer un cours",
     "dialogDesc": "Vérifiez le contenu avant la création du cours.",
@@ -2534,6 +2602,7 @@
     "moduleOff": "désactivé",
     "moduleOffHint": "Le module est désactivé — l’élément est masqué sur le site jusqu’à son activation.",
     "missingTarget": "n’existe plus",
+    "pageHiddenHint": "Les visiteurs ne peuvent pas ouvrir cette page, l’élément est donc masqué sur le site. Il réapparaît quand la page est publiée.",
     "untitled": "Nouvel élément",
     "moveUp": "Monter",
     "moveDown": "Descendre",
@@ -3000,6 +3069,7 @@
     "intro": "S’applique à toute l’installation : prix, paiement et affichage. Il n’y a pas de moteur fiscal ; les cas avancés (autoliquidation, taux différents selon les pays) ne sont pas pris en charge.",
     "country": "Pays du vendeur",
     "countryHint": "Code à deux lettres, p. ex. SE, DE, US.",
+    "nameIn": "Nom de la taxe ({{language}})",
     "nameHint": "P. ex. TVA, moms, VAT ou sales tax.",
     "rate": "Taux normal (%)",
     "rateHint": "0-100. Un taux de 0 n’ajoute aucune taxe.",

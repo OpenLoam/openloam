@@ -387,6 +387,13 @@
     "trailer": "Kurstrailer (URL)",
     "trailerPlaceholder": "Link von Bunny, Vimeo oder YouTube oder direkte Video-URL",
     "trailerHint": "Wird auf der Seite des Kurses angezeigt. Unterstützt Links von Bunny, Vimeo und YouTube sowie direkte Videodateien (mp4 usw.). Wird im Film gesprochen, braucht er Untertitel: Füge sie bei einer Videodatei unten hinzu, sonst beim Videodienst.",
+    "captions": "Untertitel",
+    "captionsChoose": ".vtt-Datei auswählen",
+    "captionsReplace": "Datei ersetzen",
+    "captionsRemove": "Untertitel entfernen",
+    "captionsLanguage": "Sprache der Untertitel",
+    "captionsHint": "Eine WebVTT-Datei mit dem gesprochenen Text. Die meisten Dienste, die Untertitel erstellen, können eine speichern.",
+    "captionsInvalid": "Diese Datei kann nicht als Untertitel verwendet werden. Es muss eine .vtt-Datei sein, die mit WEBVTT beginnt und höchstens 200.000 Zeichen hat.",
     "language": "Kurssprache",
     "languageHint": "Der Kurs wird nur Besuchern angezeigt, die diese Sprache der Oberfläche verwenden.",
     "free": "Kostenloser Kurs",
@@ -1013,6 +1020,44 @@
       "subject": "Betreff ({{language}})",
       "message": "Nachricht ({{language}})"
     }
+  },
+  "twoStep": {
+    "title": "Anmeldung in zwei Schritten",
+    "intro": "Nach dem Passwort gibt die Person auch einen Code aus einer Authenticator-App ein.",
+    "own": "Für dich selbst schaltest du sie unter „Mein Profil“ ein.",
+    "roles": {
+      "admin": "Admins",
+      "instructor": "Kursleitungen",
+      "participant": "Teilnehmende"
+    },
+    "role": {
+      "admin": "Admin",
+      "instructor": "Kursleitung"
+    },
+    "levels": {
+      "off": "Aus",
+      "optional": "Optional",
+      "required": "Erforderlich"
+    },
+    "hint": "Für Personen mit mehreren Rollen gilt die strengste. „Aus“ verhindert nur neue Einrichtungen: Wer sie schon verwendet, behält sie. Ist sie erforderlich, richtet man sie ein, sobald man das nächste Mal eine Seite öffnet, für die man eingeloggt sein muss.",
+    "missing": "Noch nicht eingerichtet, aber mit dieser Auswahl erforderlich: {{names}}. Sie können ihre Rolle erst nutzen, wenn sie sie eingerichtet haben.",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "ownFirst": "Schalte die Anmeldung in zwei Schritten zuerst für dich selbst ein und logg dich mit einem Code ein. Sonst würdest du dich selbst aussperren.",
+    "loadFailed": "Die Einstellungen für die Anmeldung in zwei Schritten konnten nicht geladen werden. Lade die Seite neu und versuch es noch einmal.",
+    "people": "Wer sie verwendet",
+    "on_one": "Ein, {{count}} Authenticator-App",
+    "on_other": "Ein, {{count}} Authenticator-Apps",
+    "off": "Nicht eingeschaltet",
+    "lastReset": "Zurückgesetzt am {{date}}",
+    "lastResetBy": "Zurückgesetzt am {{date}} von {{name}}",
+    "reset": "Zurücksetzen",
+    "cancel": "Abbrechen",
+    "resetTitle": "Anmeldung in zwei Schritten für {{name}} zurücksetzen?",
+    "resetText": "Mach das, wenn jemand die eigene Authenticator-App verloren hat. Vergewissere dich zuerst, dass die Anfrage wirklich von dieser Person kommt, zum Beispiel mit einem Anruf. Die Person wird überall ausgeloggt, kann sich nur mit dem Passwort einloggen und bekommt eine E-Mail darüber.",
+    "resetDone": "Die Anmeldung in zwei Schritten wurde zurückgesetzt. {{name}} wurde per E-Mail informiert.",
+    "resetNoMail": "Die Anmeldung in zwei Schritten wurde zurückgesetzt, aber die E-Mail an {{email}} konnte nicht gesendet werden. Informiere {{name}} selbst.",
+    "resetFailed": "Das Zurücksetzen hat nicht geklappt. Versuch es noch einmal."
   },
   "settings": {
     "oldData": {
@@ -1875,6 +1920,16 @@
     "layout": "Layout",
     "sectionSpacing": "Abstand der Abschnitte",
     "contentWidth": "Inhaltsbreite",
+    "motion": {
+      "title": "Bewegung",
+      "desc": "Wie stark sich die öffentlichen Seiten beim Scrollen und Zeigen bewegen. Wer auf dem eigenen Gerät weniger Bewegung eingestellt hat, sieht sie nie.",
+      "levels": {
+        "none": "Keine",
+        "calm": "Ruhig",
+        "lively": "Lebhaft"
+      },
+      "replay": "In der Vorschau abspielen"
+    },
     "header": "Kopfzeile",
     "headerDesc": "Das Aussehen der Menüleiste ganz oben.",
     "headerHints": {
@@ -1985,9 +2040,20 @@
     "questionN": "Frage {{n}}",
     "questionPlaceholder": "Schreib deine Frage hier …",
     "optionsLabel": "Antwortmöglichkeiten – klicke auf ✓, um die richtige Antwort zu markieren",
+    "correctNotRemovable": "Das ist die richtige Antwort. Markiere zuerst eine andere, um sie zu entfernen.",
+    "incomplete": "Leere Antworten und Fragen ohne Antworten werden den Teilnehmenden nicht angezeigt.",
+    "correctEmpty": "Die als richtig markierte Antwort ist leer.",
     "markCorrect": "Als richtige Antwort markieren",
     "optionN": "Antwort {{n}}",
     "addOption": "Antwort hinzufügen",
+    "showCount": "Anzahl der angezeigten Antworten",
+    "showAll": "Alle",
+    "shuffle": "In zufälliger Reihenfolge anzeigen",
+    "showsSome_one": "Zeigt {{shown}} von {{of}}: die richtige Antwort und {{count}} weitere, zufällig ausgewählt.",
+    "showsSome_other": "Zeigt {{shown}} von {{of}}: die richtige Antwort und {{count}} weitere, zufällig ausgewählt.",
+    "showsAll": "Zeigt alle {{of}} in der Reihenfolge, in der du sie geschrieben hast.",
+    "showsAllRandom": "Zeigt alle {{of}} in zufälliger Reihenfolge.",
+    "randomHint": "Vermeide Antworten, die sich auf die anderen beziehen, zum Beispiel „Keine der genannten“.",
     "explanation": "Erklärung (erscheint nach dem Antworten, optional)",
     "explanationPlaceholder": "z. B. Die richtige Antwort ist B, weil …",
     "addQuestion": "Frage hinzufügen"
@@ -2082,6 +2148,7 @@
       "invalidUrl": "Muss eine http(s)-URL sein",
       "invalidSlug": "Ungültiger Slug",
       "invalidDate": "Ungültiges Datum",
+      "invalidCaptions": "Ungültige Untertitel",
       "correctIndex": "correctIndex liegt außerhalb der Antworten",
       "missing": "fehlt",
       "invalidJson": "ist kein gültiges JSON",
@@ -2124,6 +2191,7 @@
     "keptAsLinks": "{{count}} Mediendateien konnten nicht gepackt werden und bleiben Links zu dieser Website.",
     "exportFailed": "Export fehlgeschlagen. Details stehen in der Konsole.",
     "imported": "Kurs „{{title}}“ als unveröffentlichter Entwurf importiert.",
+    "captionsLeftOut": "Die Untertitel des Trailers wurden ausgelassen, weil die Datenbank der Website aktualisiert werden muss. Füge sie danach wieder hinzu.",
     "importFailed": "Import fehlgeschlagen, es wurde nichts gespeichert. Details stehen in der Konsole.",
     "dialogTitle": "Kurs importieren",
     "dialogDesc": "Prüfe den Inhalt, bevor der Kurs erstellt wird.",
@@ -2534,6 +2602,7 @@
     "moduleOff": "ausgeschaltet",
     "moduleOffHint": "Das Modul ist ausgeschaltet – der Menüpunkt ist auf der Website ausgeblendet, bis du es einschaltest.",
     "missingTarget": "existiert nicht mehr",
+    "pageHiddenHint": "Besucher können diese Seite nicht öffnen, daher ist der Menüpunkt auf der Website ausgeblendet. Er erscheint wieder, wenn die Seite veröffentlicht ist.",
     "untitled": "Neuer Menüpunkt",
     "moveUp": "Nach oben",
     "moveDown": "Nach unten",
@@ -3000,6 +3069,7 @@
     "intro": "Gilt für die ganze Installation: Preise, Kasse und Anzeige. Eine eigene Steuerberechnung gibt es nicht; Sonderfälle (Reverse Charge, verschiedene Sätze pro Land) werden nicht abgedeckt.",
     "country": "Land des Verkäufers",
     "countryHint": "Zweistelliger Code, z. B. SE, DE, US.",
+    "nameIn": "Name der Steuer ({{language}})",
     "nameHint": "z. B. MwSt., moms, VAT oder IVA.",
     "rate": "Standardsatz (%)",
     "rateHint": "0–100. Bei einem Satz von 0 kommt keine Steuer hinzu.",

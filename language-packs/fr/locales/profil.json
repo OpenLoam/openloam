@@ -81,5 +81,30 @@
   "instructorPageDeleteDesc": "Le texte, les liens et la photo sont supprimés. Cette action est irréversible.",
   "instructorPageDeleted": "Votre page de formateur est supprimée.",
   "instructorPageDeleteFailed": "La page n’a pas pu être supprimée. Réessayez dans un instant.",
-  "vatInfo": "À propos des prix et de {{tax}}"
+  "vatInfo": "À propos des prix et de {{tax}}",
+  "twoStep": {
+    "title": "Connexion en deux étapes",
+    "intro": "Après votre mot de passe, vous saisissez aussi un code fourni par une application sur votre téléphone ou votre ordinateur. Cela protège votre compte si quelqu’un obtient votre mot de passe.",
+    "turnOn": "Activer la connexion en deux étapes",
+    "addAnother": "Ajouter une autre application d’authentification",
+    "addSpare": "Ajoutez une deuxième application d’authentification, par exemple sur un autre appareil. Elle vous permettra de vous connecter si vous perdez la première.",
+    "addSpareRequired": "Ajoutez une deuxième application d’authentification, par exemple sur un autre appareil. Elle vous permettra de vous connecter si vous perdez la première. Votre rôle exige la connexion en deux étapes, vous ne pourrez donc supprimer celle-ci qu’après en avoir ajouté une autre.",
+    "name": "Nom de cette application d’authentification",
+    "namePlaceholder": "Par exemple : Mon téléphone",
+    "nameMissing": "Donnez-lui un nom pour la reconnaître à la connexion.",
+    "scan": "Scannez le code avec une application d’authentification, par exemple celle de votre gestionnaire de mots de passe. Saisissez ensuite les six chiffres qu’elle affiche.",
+    "qrAlt": "Code QR pour votre application d’authentification. La clé ci-dessous donne le même résultat.",
+    "manual": "Impossible de le scanner ? Saisissez cette clé dans l’application :",
+    "confirm": "Confirmer",
+    "cancel": "Annuler",
+    "turnedOn": "La connexion en deux étapes est activée. Les autres appareils ont été déconnectés.",
+    "added": "L’application d’authentification a été ajoutée.",
+    "addedOn": "Ajoutée le {{date}}",
+    "remove": "Supprimer",
+    "removed": "L’application d’authentification a été supprimée.",
+    "removeTitle": "Supprimer {{name}} ?",
+    "removeLast": "C’est votre seule application d’authentification. La connexion en deux étapes sera désactivée et votre mot de passe suffira pour vous connecter.",
+    "removeOne": "Vous ne pourrez plus vous connecter avec ses codes. Vos autres applications d’authentification fonctionnent toujours.",
+    "loadFailed": "Vos applications d’authentification n’ont pas pu être chargées. Rechargez la page pour réessayer."
+  }
 }

@@ -54,6 +54,17 @@
     "emailSettings": "E-Mail-Einstellungen",
     "fallbackName": "und vielen Dank"
   },
+  "twoStepReset": {
+    "subject": "Anmeldung in zwei Schritten zurückgesetzt – {{site}}",
+    "heading": "Die Anmeldung in zwei Schritten wurde zurückgesetzt",
+    "hi": "Hallo {{name}},",
+    "hiNoName": "Hallo,",
+    "what": "Ein Admin von {{site}} hat die Authenticator-Apps aus deinem Konto entfernt und dich überall ausgeloggt. Bis du eine neue einrichtest, reicht dein Passwort zum Einloggen.",
+    "next": "Logg dich ein und richte die Anmeldung in zwei Schritten wieder ein, unter „Mein Profil“ oder wenn du dazu aufgefordert wirst.",
+    "link": "Zu „Mein Profil“",
+    "notYou": "Hast du nicht darum gebeten? Ändere sofort dein Passwort.",
+    "contact": "Schreib dann an {{mailLink}}."
+  },
   "freebie": {
     "greetingNamed": "Hallo {{name}}!",
     "greeting": "Hallo!",

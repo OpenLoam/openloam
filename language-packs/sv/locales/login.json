@@ -8,5 +8,25 @@
   "forgotPassword": "Glömt lösenord?",
   "logIn": "Logga in",
   "noAccount": "Inget konto?",
-  "createFreeAccount": "Skapa ett gratis konto"
+  "createFreeAccount": "Skapa ett gratis konto",
+  "twoStep": {
+    "title": "Skriv in din kod",
+    "intro": "Öppna din autentiseringsapp och skriv in de sex siffror som den visar för den här sajten.",
+    "code": "Kod från appen",
+    "which": "Vilken autentiseringsapp har du med dig?",
+    "unnamed": "Autentiseringsapp",
+    "continue": "Fortsätt",
+    "tryAgain": "Försök igen",
+    "logOut": "Logga ut",
+    "lost": "Kommer du inte åt din app? Använd en annan autentiseringsapp om du har lagt till en. Kontakta annars den som driver sajten.",
+    "setupTitle": "Ställ in tvåstegsinloggning",
+    "setupIntro": "Din roll på den här sajten kräver en kod från en autentiseringsapp när du loggar in. Det tar en minut att ställa in och du gör det bara en gång.",
+    "errorLength": "Koden har sex siffror.",
+    "errorWrongCode": "Koden stämmer inte. Koden byts var 30:e sekund, så prova den som visas nu.",
+    "errorExpired": "Det tog för lång tid. Skriv in en ny kod.",
+    "errorTooMany": "För många försök. Vänta en stund och försök igen.",
+    "errorNameTaken": "Du har redan en autentiseringsapp med det namnet.",
+    "errorOff": "Tvåstegsinloggning är avstängt i sajtens inloggningstjänst.",
+    "errorGeneral": "Något gick fel. Försök igen."
+  }
 }

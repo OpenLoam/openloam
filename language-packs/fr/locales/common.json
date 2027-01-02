@@ -130,6 +130,9 @@
     "retry": "Réessayer"
   },
   "functionErrors": {
+    "two_step_own_reset": "Vos propres applications d’authentification se modifient sous Mon profil.",
+    "two_step_nothing": "Cette personne n’a aucune application d’authentification à réinitialiser.",
+    "login_code_needed": "Déconnectez-vous, reconnectez-vous et saisissez le code de votre application d’authentification.",
     "session_expired": "Votre session a expiré. Déconnectez-vous, puis reconnectez-vous.",
     "forbidden": "Vous n’avez pas l’autorisation de faire cela.",
     "bad_request": "Des informations manquent ou sont incorrectes. Rechargez la page et réessayez.",
