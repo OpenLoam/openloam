@@ -81,5 +81,29 @@
   "instructorPageDeleteDesc": "The text, the links and the photo are deleted. This cannot be undone.",
   "instructorPageDeleted": "Your instructor page is deleted.",
   "instructorPageDeleteFailed": "The page could not be deleted. Try again in a moment.",
-  "vatInfo": "About prices and {{tax}}"
+  "vatInfo": "About prices and {{tax}}",
+  "twoStep": {
+    "title": "Two-step login",
+    "intro": "After your password you also enter a code from an app on your phone or computer. Someone who gets hold of your password still cannot reach the admin.",
+    "turnOn": "Turn on two-step login",
+    "addAnother": "Add another authenticator",
+    "addSpare": "Add a second authenticator, for example on another device. It is your way back in if you lose the first one.",
+    "name": "Name of this authenticator",
+    "namePlaceholder": "For example: My phone",
+    "nameMissing": "Give it a name, so that you recognise it when you log in.",
+    "scan": "Scan the code with an authenticator app, such as the one in your password manager. Then enter the six digits the app shows.",
+    "qrAlt": "QR code for your authenticator app. The key below gives the same result.",
+    "manual": "Can't scan it? Enter this key in the app:",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "turnedOn": "Two-step login is on. Other devices have been logged out.",
+    "added": "The authenticator has been added.",
+    "addedOn": "Added {{date}}",
+    "remove": "Remove",
+    "removed": "The authenticator has been removed.",
+    "removeTitle": "Remove {{name}}?",
+    "removeLast": "This is your only authenticator. Two-step login is turned off, and your password alone is enough to log in.",
+    "removeOne": "You can no longer log in with codes from it. Your other authenticators still work.",
+    "loadFailed": "Your authenticators could not be loaded. Reload the page to try again."
+  }
 }

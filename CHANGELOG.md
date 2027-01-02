@@ -13,6 +13,11 @@ What counts as a breaking change for this project is described in
 - The source of the project site, in `website/`. The help pages will be at
   `https://openloam.org/help` once the site is open; that is the value for
   `VITE_HELP_BASE_URL`.
+- Two-step login for admins and instructors, turned on by each person under My
+  profile: after the password they also enter a code from an authenticator app. Once
+  it is on, the database gives the account no admin or instructor rights until the
+  code has been entered. Needs a database migration. `docs/self-hosting.md` says what
+  to do when somebody has lost their authenticator.
 - The lesson editors and the help page say that anyone who has the link to an
   attached file can open it.
 - `npm run setup -- --lang <code>` installs a site in one language only.

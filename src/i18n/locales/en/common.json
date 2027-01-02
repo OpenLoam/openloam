@@ -130,6 +130,7 @@
     "retry": "Try again"
   },
   "functionErrors": {
+    "login_code_needed": "Log out and in again, and enter the code from your authenticator app.",
     "session_expired": "Your session has expired. Please log out and in again.",
     "forbidden": "You do not have permission to do this.",
     "bad_request": "Some information is missing or wrong. Reload the page and try again.",

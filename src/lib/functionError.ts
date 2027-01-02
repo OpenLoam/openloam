@@ -8,6 +8,7 @@ export const FUNCTION_ERROR_KEYS: Record<string, string> = {
   unauthorized: 'common:functionErrors.session_expired',
   session_expired: 'common:functionErrors.session_expired',
   forbidden: 'common:functionErrors.forbidden',
+  login_code_needed: 'common:functionErrors.login_code_needed',
   bad_request: 'common:functionErrors.bad_request',
   internal_error: 'common:functionErrors.internal_error',
   integration_not_configured: 'common:integrationNotConfigured',

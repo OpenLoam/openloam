@@ -13,10 +13,13 @@ import { supabase } from '@/integrations/supabase/client';
 import { StatusMessage } from '@/components/StatusMessage';
 import { fieldErrorProps, useErrorFocus } from '@/hooks/useErrorFocus';
 import { PageTitle } from '@/components/PageTitle';
+import { LoginCodePage } from '@/components/LoginCodePage';
+import { useAuth } from '@/hooks/useAuth';
 
 export default function NewPassword() {
   const { t } = useTranslation('nyttlosenord');
   const navigate = useNavigate();
+  const { loading: authLoading, codeNeeded } = useAuth();
   const [ready, setReady] = useState(false);
   const [invalid, setInvalid] = useState(false);
   const [password, setPassword] = useState('');
@@ -133,7 +136,7 @@ export default function NewPassword() {
   }
 
   // Loading (waiting for the hash check)
-  if (!ready) {
+  if (!ready || authLoading) {
     return (
       <div className="min-h-screen bg-background">
         <PageTitle title={t('title')} />
@@ -144,6 +147,9 @@ export default function NewPassword() {
       </div>
     );
   }
+
+  // The link in the email is not enough to change the password of an account with two-step login.
+  if (codeNeeded) return <LoginCodePage />;
 
   // Form for a new password
   return (

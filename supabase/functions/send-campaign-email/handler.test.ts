@@ -26,6 +26,7 @@ async function call(authorization: string | undefined, body: unknown = {}) {
       const u = TOKENS[(new Headers(init?.headers).get('Authorization') ?? '').replace('Bearer ', '')];
       return u ? json({ id: u.id }) : json({ msg: 'invalid JWT' }, 401);
     }
+    if (url.pathname === '/rest/v1/rpc/my_access') return json({ code: 'PGRST202' }, 404);
     if (url.pathname === '/rest/v1/profiles') {
       const id = url.searchParams.get('id')?.replace(/^eq\./, '');
       const u = Object.values(TOKENS).find((t) => t.id === id);

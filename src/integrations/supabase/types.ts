@@ -3269,6 +3269,7 @@ export type Database = {
         Args: { p_invoice_number?: string; p_purchase_id: string; p_sent_at?: string };
         Returns: undefined;
       };
+      my_access: { Args: Record<PropertyKey, never>; Returns: Json };
       my_cohort_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
       my_course_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
       owns_course: { Args: { p_course: string }; Returns: boolean };
