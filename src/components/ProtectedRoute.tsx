@@ -2,6 +2,7 @@ import { ReactNode, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { LoginCodePage } from '@/components/LoginCodePage';
+import { LoginSetupPage } from '@/components/LoginSetupPage';
 import { PageLoading } from '@/components/PageLoading';
 
 interface ProtectedRouteProps {
@@ -12,7 +13,7 @@ interface ProtectedRouteProps {
 }
 
 export function ProtectedRoute({ children, requireAdmin = false, requireCourseManager = false }: ProtectedRouteProps) {
-  const { user, loading, codeNeeded, isAdmin, canManageCourses, signedOutByChoice } = useAuth();
+  const { user, loading, codeNeeded, setupNeeded, isAdmin, canManageCourses, signedOutByChoice } = useAuth();
   const [hadUser, setHadUser] = useState(false);
   if (user && !hadUser) setHadUser(true);
 
@@ -28,6 +29,7 @@ export function ProtectedRoute({ children, requireAdmin = false, requireCourseMa
 
   // Before the roles, which are missing until the code has been entered.
   if (codeNeeded) return <LoginCodePage />;
+  if (setupNeeded) return <LoginSetupPage />;
 
   if ((requireAdmin && !isAdmin) || (requireCourseManager && !canManageCourses)) {
     return <Navigate to="/app" replace />;

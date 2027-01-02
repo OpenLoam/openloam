@@ -988,6 +988,44 @@
       "message": "Message ({{language}})"
     }
   },
+  "twoStep": {
+    "title": "Two-step login",
+    "intro": "After the password, a person also enters a code from an authenticator app.",
+    "own": "Turn it on for yourself under My profile.",
+    "roles": {
+      "admin": "Admins",
+      "instructor": "Instructors",
+      "participant": "Participants"
+    },
+    "role": {
+      "admin": "admin",
+      "instructor": "instructor"
+    },
+    "levels": {
+      "off": "Off",
+      "optional": "Optional",
+      "required": "Required"
+    },
+    "hint": "Somebody with several roles follows the strictest one. Off only stops new ones: those who already use it keep it. When it is required, people set it up the next time they open a page that needs login.",
+    "missing": "Not set up yet, and required with this choice: {{names}}. They cannot use their role until they have set it up.",
+    "save": "Save",
+    "saved": "Saved",
+    "ownFirst": "Turn on two-step login for yourself first and log in with a code. Otherwise you would lock yourself out.",
+    "loadFailed": "The settings for two-step login could not be loaded. Reload the page and try again.",
+    "people": "Who uses it",
+    "on_one": "On, {{count}} authenticator",
+    "on_other": "On, {{count}} authenticators",
+    "off": "Not on",
+    "lastReset": "Reset {{date}}",
+    "lastResetBy": "Reset {{date}} by {{name}}",
+    "reset": "Reset",
+    "cancel": "Cancel",
+    "resetTitle": "Reset two-step login for {{name}}?",
+    "resetText": "Do this when somebody has lost their authenticator. First make sure that it really is them who asks, for example by calling them. They are logged out everywhere, can log in with only their password, and get an email about it.",
+    "resetDone": "Two-step login has been reset. {{name}} has been told by email.",
+    "resetNoMail": "Two-step login has been reset, but the email to {{email}} could not be sent. Tell {{name}} yourself.",
+    "resetFailed": "It could not be reset. Please try again."
+  },
   "settings": {
     "oldData": {"title": "Old data", "intro": "What is deleted automatically, and after how long."},
     "notify": {

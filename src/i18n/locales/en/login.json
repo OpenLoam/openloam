@@ -19,6 +19,8 @@
     "tryAgain": "Try again",
     "logOut": "Log out",
     "lost": "No access to your app? Use another authenticator if you have added one. Otherwise contact whoever runs this site.",
+    "setupTitle": "Set up two-step login",
+    "setupIntro": "Your role on this site requires a code from an authenticator app when you log in. It takes a minute, and you only do it once.",
     "errorLength": "The code has six digits.",
     "errorWrongCode": "That code is not right. Codes change every 30 seconds, so try the one shown now.",
     "errorExpired": "It took too long. Enter a new code.",

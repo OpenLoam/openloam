@@ -13,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { ModuleSettings } from '@/components/admin/ModuleSettings';
 import { BusinessInfoWarning } from '@/components/admin/BusinessInfoWarning';
 import { TeamModeSettings } from '@/components/admin/TeamModeSettings';
+import { TwoStepSettings } from '@/components/admin/TwoStepSettings';
 import { PurchaseRetentionSettings } from '@/components/admin/PurchaseRetentionSettings';
 import { RetentionSettings } from '@/components/admin/RetentionSettings';
 import { DefaultLanguageSettings } from '@/components/admin/DefaultLanguageSettings';
@@ -25,7 +26,7 @@ import { Check, ChevronRight, Loader2, Palette } from 'lucide-react';
 const CARD = 'bg-card border border-border rounded-xl card-shadow p-6';
 
 /**
- * Admin → Settings, four cards: site and company, notifications, modules with team mode, and old data.
+ * Admin → Settings, five cards: site and company, notifications, modules with team mode, two-step login, and old data.
  * Connections to other services are under Connections, logo and images under Design, certificates under Courses,
  * tax and Stripe under Payments, the instructor fee under Fees.
  */
@@ -35,6 +36,7 @@ export function SettingsTab({ onGoToDesign }: { onGoToDesign: () => void }) {
     <div className="max-w-lg space-y-6">
       <GeneralSettings onGoToDesign={onGoToDesign} />
       <ModuleSettings><TeamModeSettings /></ModuleSettings>
+      <TwoStepSettings />
       <div className={`${CARD} space-y-6`}>
         <div>
           <h3 className="font-semibold text-foreground mb-0.5">{t('settings.oldData.title')}</h3>

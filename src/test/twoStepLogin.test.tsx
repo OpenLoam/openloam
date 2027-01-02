@@ -34,7 +34,7 @@ vi.mock('@/components/PoweredBy', () => ({ PoweredBy: () => null }));
 vi.mock('@/hooks/useSiteName', () => ({ useSiteName: () => ({ siteName: 'My site', siteTagline: '' }) }));
 vi.mock('@/hooks/useLanguage', () => ({ useLanguage: () => ({ language: 'en' }) }));
 
-const access = (is_admin: boolean, is_instructor: boolean, code_needed: boolean): Answer => ({ data: { is_admin, is_instructor, code_needed }, error: null });
+const access = (is_admin: boolean, is_instructor: boolean, code_needed: boolean, more: Record<string, boolean> = {}): Answer => ({ data: { is_admin, is_instructor, code_needed, ...more }, error: null });
 const factor = (id: string, name: string, status = 'verified') => ({ id, friendly_name: name, factor_type: 'totp', status, created_at: `2027-01-0${id.length}T00:00:00Z` });
 const factors = (...all: ReturnType<typeof factor>[]) => server.mfa.listFactors.mockResolvedValue({ data: { all, totp: all.filter((f) => f.status === 'verified') }, error: null });
 const session = (...verified: ReturnType<typeof factor>[]) => ({ user: { id: 'u1', email: 'a@example.com', factors: verified } });
@@ -125,7 +125,7 @@ describe('what the session may do', () => {
   it('before the migration the roles in the profile decide, and two-step login is not offered', async () => {
     server.rpc.mockResolvedValue({ data: null, error: { code: 'PGRST202' } });
     server.single.mockResolvedValue({ data: { is_admin: true, is_instructor: false } });
-    expect(await fetchAccess('u1')).toEqual({ isAdmin: true, isInstructor: false, codeNeeded: false, twoStepAvailable: false });
+    expect(await fetchAccess('u1')).toEqual({ isAdmin: true, isInstructor: false, codeNeeded: false, setupNeeded: false, twoStepRequired: false, twoStepAvailable: false });
   });
   it('any other error gives no rights', async () => {
     server.rpc.mockResolvedValue({ data: null, error: { code: '500' } });
@@ -134,7 +134,48 @@ describe('what the session may do', () => {
   });
 });
 
+describe('when the role requires it', () => {
+  it('somebody without an authenticator sets one up before the page is shown', async () => {
+    server.rpc.mockResolvedValue(access(false, false, false, { setup_needed: true, required: true, can_set_up: true }));
+    server.mfa.enroll.mockResolvedValue({ data: { id: 'new', totp: { qr_code: 'data:image/svg+xml;utf-8,<svg/>', secret: 'ABCD' } }, error: null });
+    server.mfa.challengeAndVerify.mockImplementation(async () => {
+      server.rpc.mockResolvedValue(access(true, false, false, { required: true, can_set_up: true }));
+      server.listener!('MFA_CHALLENGE_VERIFIED', session());
+      return { error: null };
+    });
+    show(<ProtectedRoute requireAdmin><p>Secret</p></ProtectedRoute>);
+    await screen.findByRole('heading', { name: 'Set up two-step login' });
+    expect(screen.queryByText('Secret')).toBeNull();
+    type('Name of this authenticator', 'Phone');
+    press('Continue');
+    await screen.findByText('ABCD');
+    type('Code from the app', '123456');
+    press('Confirm');
+    await screen.findByText('Secret');
+  });
+
+  it('the last authenticator cannot be removed', async () => {
+    server.rpc.mockResolvedValue(access(true, false, false, { required: true, can_set_up: true }));
+    factors(factor('a', 'Phone'));
+    show(<TwoStepLogin />);
+    expect(await screen.findByRole('button', { name: 'Remove: Phone' })).toBeDisabled();
+    expect(screen.getByText(/only remove this one after/)).toBeInTheDocument();
+  });
+});
+
 describe('in the profile', () => {
+  it('a role that is off is not offered it, one that is optional is', async () => {
+    server.rpc.mockResolvedValue(access(false, true, false, { can_set_up: false }));
+    const first = show(<TwoStepLogin />);
+    await waitFor(() => expect(server.rpc).toHaveBeenCalled());
+    await act(async () => {});
+    expect(screen.queryByText('Two-step login')).toBeNull();
+    first.unmount();
+    server.rpc.mockResolvedValue(access(false, false, false, { can_set_up: true }));
+    show(<TwoStepLogin />);
+    await screen.findByRole('button', { name: 'Turn on two-step login' });
+  });
+
   it('is not offered to participants', async () => {
     server.rpc.mockResolvedValue(access(false, false, false));
     show(<><TwoStepLogin /><p>Ready</p></>);

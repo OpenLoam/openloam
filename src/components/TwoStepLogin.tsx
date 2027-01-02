@@ -3,94 +3,55 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { Loader2, ShieldCheck, Trash2 } from 'lucide-react';
 import type { AuthError } from '@supabase/supabase-js';
-import { AuthenticatorCodeField } from '@/components/AuthenticatorCodeField';
+import { AuthenticatorSetup } from '@/components/AuthenticatorSetup';
 import { StatusMessage } from '@/components/StatusMessage';
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter,
   AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { useAuth } from '@/hooks/useAuth';
-import { fieldErrorProps, useErrorFocus } from '@/hooks/useErrorFocus';
 import { useLanguage } from '@/hooks/useLanguage';
-import { useSiteName } from '@/hooks/useSiteName';
 import { formatDate } from '@/lib/formatDate';
-import {
-  CODE_LENGTH, MAX_AUTHENTICATORS, confirmCode, fetchAuthenticators, removeAuthenticator, startAuthenticator, twoStepErrorKey,
-  type NewAuthenticator,
-} from '@/lib/twoStepLogin';
+import { MAX_AUTHENTICATORS, fetchAuthenticators, removeAuthenticator, twoStepErrorKey } from '@/lib/twoStepLogin';
 
 /**
- * In the profile: turn on two-step login and look after the authenticators. Offered to admins and instructors,
- * and shown to anyone else who already has one, so that it can be removed.
+ * In the profile: turn on two-step login and look after the authenticators. Offered to the roles that may use
+ * it, and shown to anyone else who already has one, so that it can be removed.
  */
 export function TwoStepLogin() {
   const { t } = useTranslation(['profil', 'login']);
-  const { user, canManageCourses, twoStepAvailable } = useAuth();
+  const { user, twoStepAvailable, twoStepRequired } = useAuth();
   const { language } = useLanguage();
-  const { siteName } = useSiteName();
   const queryClient = useQueryClient();
-  const [naming, setNaming] = useState(false);
-  const [name, setName] = useState('');
-  const [setup, setSetup] = useState<NewAuthenticator | null>(null);
-  const [code, setCode] = useState('');
+  const [adding, setAdding] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<{ text: string; field: boolean } | null>(null);
+  const [error, setError] = useState('');
   const [done, setDone] = useState('');
-  const { formRef, focusFirstError } = useErrorFocus();
 
   const has = !!user?.factors?.some((f) => f.status === 'verified');
-  const shown = twoStepAvailable && (canManageCourses || has);
+  const shown = twoStepAvailable || has;
   const queryKey = ['authenticators', user?.id];
   const { data: authenticators, isError } = useQuery({ queryKey, queryFn: fetchAuthenticators, enabled: shown });
   if (!shown) return null;
 
-  const fail = (text: string, field: boolean) => {
-    setError({ text, field });
-    if (field) focusFirstError();
-  };
-  const run = async (action: () => Promise<void>) => {
+  const remove = async (id: string) => {
     setBusy(true);
-    setError(null);
+    setError('');
     setDone('');
     try {
-      await action();
+      await removeAuthenticator(id);
+      setDone(t('twoStep.removed'));
+      await queryClient.invalidateQueries({ queryKey });
     } catch (err) {
-      const { code: reason } = err as AuthError;
-      fail(t(twoStepErrorKey(err as AuthError)), reason === 'mfa_verification_failed' || reason === 'mfa_factor_name_conflict');
+      setError(t(twoStepErrorKey(err as AuthError)));
     } finally {
       setBusy(false);
     }
   };
-  const close = () => { setNaming(false); setSetup(null); setCode(''); setName(''); setError(null); };
-
-  const start = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name.trim()) { fail(t('twoStep.nameMissing'), true); return; }
-    void run(async () => { setSetup(await startAuthenticator(name.trim(), siteName)); setNaming(false); });
-  };
-  const confirm = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!setup) return;
-    if (code.length !== CODE_LENGTH) { fail(t('login:twoStep.errorLength'), true); return; }
-    const first = !authenticators?.length;
-    void run(async () => {
-      await confirmCode(setup.id, code);
-      close();
-      setDone(t(first ? 'twoStep.turnedOn' : 'twoStep.added'));
-      await queryClient.invalidateQueries({ queryKey });
-    });
-  };
-  const remove = (id: string) => void run(async () => {
-    await removeAuthenticator(id);
-    setDone(t('twoStep.removed'));
-    await queryClient.invalidateQueries({ queryKey });
-  });
 
   const count = authenticators?.length ?? 0;
-  const errorText = error && <StatusMessage kind="error" id="two-step-error" className="text-sm">{error.text}</StatusMessage>;
+  const locked = twoStepRequired && count === 1;
 
   return (
     <section className="bg-card rounded-xl border border-border p-6 card-shadow mb-5">
@@ -113,7 +74,7 @@ export function TwoStepLogin() {
                 </div>
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
-                    <Button variant="ghost" size="icon" disabled={busy} aria-label={`${t('twoStep.remove')}: ${label}`}>
+                    <Button variant="ghost" size="icon" disabled={busy || locked} aria-label={`${t('twoStep.remove')}: ${label}`}>
                       <Trash2 className="w-4 h-4" />
                     </Button>
                   </AlertDialogTrigger>
@@ -134,45 +95,19 @@ export function TwoStepLogin() {
         </ul>
       )}
       {done && <StatusMessage kind="status" className="text-sm text-success mb-3">{done}</StatusMessage>}
-      {count === 1 && !setup && !naming && <p className="text-sm text-foreground mb-3">{t('twoStep.addSpare')}</p>}
+      {count === 1 && !adding && <p className="text-sm text-foreground mb-3">{t(locked ? 'twoStep.addSpareRequired' : 'twoStep.addSpare')}</p>}
 
-      {setup ? (
-        <form key="confirm" ref={formRef} onSubmit={confirm} noValidate data-nothing-to-save className="space-y-4">
-          <p className="text-sm text-foreground">{t('twoStep.scan')}</p>
-          <img src={setup.qrCode} alt={t('twoStep.qrAlt')} width={192} height={192} className="bg-white p-2 rounded-lg border border-border" />
-          <div className="text-sm">
-            <p className="text-muted-foreground">{t('twoStep.manual')}</p>
-            <code className="select-all break-all text-foreground">{setup.secret}</code>
-          </div>
-          <AuthenticatorCodeField id="setup-code" value={code} onChange={setCode} invalid={!!error?.field} errorId="two-step-error" />
-          {errorText}
-          <div className="flex gap-2">
-            <Button type="submit" size="sm" disabled={busy}>
-              {busy && <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" aria-hidden="true" />}{t('twoStep.confirm')}
-            </Button>
-            <Button type="button" size="sm" variant="outline" disabled={busy} onClick={close}>{t('twoStep.cancel')}</Button>
-          </div>
-        </form>
-      ) : naming ? (
-        <form key="name" ref={formRef} onSubmit={start} noValidate data-nothing-to-save className="space-y-3">
-          <div className="space-y-1.5">
-            <Label htmlFor="authenticator-name">{t('twoStep.name')}</Label>
-            <Input id="authenticator-name" value={name} maxLength={40} autoFocus onChange={(e) => setName(e.target.value)}
-              placeholder={t('twoStep.namePlaceholder')} {...fieldErrorProps(!!error?.field, 'two-step-error')} />
-          </div>
-          {errorText}
-          <div className="flex gap-2">
-            <Button type="submit" size="sm" disabled={busy}>
-              {busy && <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" aria-hidden="true" />}{t('login:twoStep.continue')}
-            </Button>
-            <Button type="button" size="sm" variant="outline" disabled={busy} onClick={close}>{t('twoStep.cancel')}</Button>
-          </div>
-        </form>
+      {adding ? (
+        <AuthenticatorSetup onCancel={() => setAdding(false)} onDone={async () => {
+          setAdding(false);
+          setDone(t(count ? 'twoStep.added' : 'twoStep.turnedOn'));
+          await queryClient.invalidateQueries({ queryKey });
+        }} />
       ) : (
         <>
-          {errorText}
+          {error && <StatusMessage kind="error" className="text-sm mb-3">{error}</StatusMessage>}
           {authenticators && count < MAX_AUTHENTICATORS && (
-            <Button size="sm" variant={count ? 'outline' : 'default'} disabled={busy} onClick={() => { setDone(''); setError(null); setNaming(true); }}>
+            <Button size="sm" variant={count ? 'outline' : 'default'} disabled={busy} onClick={() => { setDone(''); setError(''); setAdding(true); }}>
               {t(count ? 'twoStep.addAnother' : 'twoStep.turnOn')}
             </Button>
           )}
