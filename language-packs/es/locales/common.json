@@ -130,6 +130,9 @@
     "retry": "Volver a intentarlo"
   },
   "functionErrors": {
+    "two_step_own_reset": "Tus propias aplicaciones de autenticación se cambian en Mi perfil.",
+    "two_step_nothing": "Esta persona no tiene ninguna aplicación de autenticación que restablecer.",
+    "login_code_needed": "Cierra la sesión, vuelve a iniciarla e introduce el código de tu aplicación de autenticación.",
     "session_expired": "Tu sesión ha caducado. Cierra la sesión y vuelve a iniciarla.",
     "forbidden": "No tienes permiso para hacer esto.",
     "bad_request": "Falta información o hay algo incorrecto. Vuelve a cargar la página e inténtalo de nuevo.",

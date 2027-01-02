@@ -81,5 +81,30 @@
   "instructorPageDeleteDesc": "Der Text, die Links und das Foto werden gelöscht. Das kann nicht rückgängig gemacht werden.",
   "instructorPageDeleted": "Deine Kursleitungsseite ist gelöscht.",
   "instructorPageDeleteFailed": "Die Seite konnte nicht gelöscht werden. Versuch es gleich noch einmal.",
-  "vatInfo": "Über Preise und {{tax}}"
+  "vatInfo": "Über Preise und {{tax}}",
+  "twoStep": {
+    "title": "Anmeldung in zwei Schritten",
+    "intro": "Nach dem Passwort gibst du auch einen Code aus einer App auf deinem Handy oder Computer ein. Das schützt dein Konto, falls jemand an dein Passwort kommt.",
+    "turnOn": "Anmeldung in zwei Schritten einschalten",
+    "addAnother": "Weitere Authenticator-App hinzufügen",
+    "addSpare": "Füge eine zweite Authenticator-App hinzu, zum Beispiel auf einem anderen Gerät. Damit kommst du wieder in dein Konto, wenn du die erste verlierst.",
+    "addSpareRequired": "Füge eine zweite Authenticator-App hinzu, zum Beispiel auf einem anderen Gerät. Damit kommst du wieder in dein Konto, wenn du die erste verlierst. Deine Rolle erfordert die Anmeldung in zwei Schritten, daher kannst du diese erst entfernen, wenn du eine weitere hinzugefügt hast.",
+    "name": "Name dieser Authenticator-App",
+    "namePlaceholder": "Zum Beispiel: Mein Handy",
+    "nameMissing": "Gib ihr einen Namen, damit du sie beim Einloggen wiedererkennst.",
+    "scan": "Scanne den Code mit einer Authenticator-App, zum Beispiel der in deinem Passwortmanager. Gib dann die sechs Ziffern ein, die die App anzeigt.",
+    "qrAlt": "QR-Code für deine Authenticator-App. Der Schlüssel darunter führt zum selben Ergebnis.",
+    "manual": "Scannen geht nicht? Gib diesen Schlüssel in der App ein:",
+    "confirm": "Bestätigen",
+    "cancel": "Abbrechen",
+    "turnedOn": "Die Anmeldung in zwei Schritten ist eingeschaltet. Andere Geräte wurden ausgeloggt.",
+    "added": "Die Authenticator-App wurde hinzugefügt.",
+    "addedOn": "Hinzugefügt am {{date}}",
+    "remove": "Entfernen",
+    "removed": "Die Authenticator-App wurde entfernt.",
+    "removeTitle": "{{name}} entfernen?",
+    "removeLast": "Das ist deine einzige Authenticator-App. Die Anmeldung in zwei Schritten wird ausgeschaltet, und zum Einloggen reicht dein Passwort.",
+    "removeOne": "Du kannst dich nicht mehr mit Codes aus dieser App einloggen. Deine anderen Authenticator-Apps funktionieren weiterhin.",
+    "loadFailed": "Deine Authenticator-Apps konnten nicht geladen werden. Lade die Seite neu, um es noch einmal zu versuchen."
+  }
 }

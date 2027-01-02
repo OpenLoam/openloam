@@ -130,6 +130,9 @@
     "retry": "Försök igen"
   },
   "functionErrors": {
+    "two_step_own_reset": "Dina egna autentiseringsappar ändrar du under Min profil.",
+    "two_step_nothing": "Personen har ingen autentiseringsapp att återställa.",
+    "login_code_needed": "Logga ut och in igen och skriv in koden från din autentiseringsapp.",
     "session_expired": "Din session har gått ut. Logga ut och in igen.",
     "forbidden": "Du har inte behörighet att göra det här.",
     "bad_request": "Någon uppgift saknas eller är fel. Ladda om sidan och försök igen.",

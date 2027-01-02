@@ -81,5 +81,30 @@
   "instructorPageDeleteDesc": "Texten, länkarna och fotot raderas. Det går inte att ångra.",
   "instructorPageDeleted": "Din utbildarsida är raderad.",
   "instructorPageDeleteFailed": "Sidan gick inte att radera. Försök igen om en stund.",
-  "vatInfo": "Om priser och {{tax}}"
+  "vatInfo": "Om priser och {{tax}}",
+  "twoStep": {
+    "title": "Tvåstegsinloggning",
+    "intro": "Efter lösenordet skriver du också in en kod från en app i mobilen eller datorn. Det skyddar ditt konto om någon får tag på ditt lösenord.",
+    "turnOn": "Slå på tvåstegsinloggning",
+    "addAnother": "Lägg till en autentiseringsapp till",
+    "addSpare": "Lägg till en andra autentiseringsapp, till exempel på en annan enhet. Med den kommer du in om du förlorar den första.",
+    "addSpareRequired": "Lägg till en andra autentiseringsapp, till exempel på en annan enhet. Med den kommer du in om du förlorar den första. Din roll kräver tvåstegsinloggning, så du kan bara ta bort den här när du har lagt till en till.",
+    "name": "Namn på autentiseringsappen",
+    "namePlaceholder": "Till exempel: Min mobil",
+    "nameMissing": "Ge den ett namn, så att du känner igen den när du loggar in.",
+    "scan": "Skanna koden med en autentiseringsapp, till exempel den i din lösenordshanterare. Skriv sedan in de sex siffror som appen visar.",
+    "qrAlt": "QR-kod till din autentiseringsapp. Nyckeln nedanför ger samma resultat.",
+    "manual": "Går det inte att skanna? Skriv in den här nyckeln i appen:",
+    "confirm": "Bekräfta",
+    "cancel": "Avbryt",
+    "turnedOn": "Tvåstegsinloggning är på. Andra enheter har loggats ut.",
+    "added": "Autentiseringsappen är tillagd.",
+    "addedOn": "Tillagd {{date}}",
+    "remove": "Ta bort",
+    "removed": "Autentiseringsappen är borttagen.",
+    "removeTitle": "Ta bort {{name}}?",
+    "removeLast": "Det här är din enda autentiseringsapp. Tvåstegsinloggningen stängs av och det räcker med lösenordet för att logga in.",
+    "removeOne": "Du kan inte längre logga in med koder från den. Dina andra autentiseringsappar fungerar fortfarande.",
+    "loadFailed": "Dina autentiseringsappar kunde inte hämtas. Ladda om sidan och försök igen."
+  }
 }

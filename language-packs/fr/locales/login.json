@@ -8,5 +8,25 @@
   "forgotPassword": "Mot de passe oublié ?",
   "logIn": "Se connecter",
   "noAccount": "Pas de compte ?",
-  "createFreeAccount": "Créer un compte gratuit"
+  "createFreeAccount": "Créer un compte gratuit",
+  "twoStep": {
+    "title": "Saisissez votre code",
+    "intro": "Ouvrez votre application d’authentification et saisissez les six chiffres qu’elle affiche pour ce site.",
+    "code": "Code de l’application",
+    "which": "Quelle application d’authentification avez-vous sous la main ?",
+    "unnamed": "Application d’authentification",
+    "continue": "Continuer",
+    "tryAgain": "Réessayer",
+    "logOut": "Se déconnecter",
+    "lost": "Vous n’avez pas accès à votre application ? Utilisez une autre application d’authentification si vous en avez ajouté une. Sinon, contactez la personne qui gère ce site.",
+    "setupTitle": "Configurez la connexion en deux étapes",
+    "setupIntro": "Votre rôle sur ce site demande un code d’une application d’authentification à la connexion. La configuration prend une minute et ne se fait qu’une fois.",
+    "errorLength": "Le code comporte six chiffres.",
+    "errorWrongCode": "Ce code n’est pas correct. Il change toutes les 30 secondes, essayez donc celui qui est affiché maintenant.",
+    "errorExpired": "Le délai est dépassé. Saisissez un nouveau code.",
+    "errorTooMany": "Trop de tentatives. Patientez un moment et réessayez.",
+    "errorNameTaken": "Vous avez déjà une application d’authentification de ce nom.",
+    "errorOff": "La connexion en deux étapes est désactivée dans le service de connexion de ce site.",
+    "errorGeneral": "Une erreur s’est produite. Réessayez."
+  }
 }

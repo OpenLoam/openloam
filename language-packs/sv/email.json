@@ -54,6 +54,17 @@
     "emailSettings": "E-postinställningar",
     "fallbackName": "där"
   },
+  "twoStepReset": {
+    "subject": "Tvåstegsinloggningen har återställts – {{site}}",
+    "heading": "Tvåstegsinloggningen har återställts",
+    "hi": "Hej {{name}},",
+    "hiNoName": "Hej,",
+    "what": "En administratör på {{site}} har tagit bort autentiseringsapparna från ditt konto och loggat ut dig överallt. Tills du har ställt in en ny räcker det med lösenordet för att logga in.",
+    "next": "Logga in och ställ in tvåstegsinloggning igen, under Min profil eller när du blir ombedd att göra det.",
+    "link": "Till Min profil",
+    "notYou": "Har du inte bett om det här? Byt lösenord genast.",
+    "contact": "Skriv sedan till {{mailLink}}."
+  },
   "freebie": {
     "greetingNamed": "Hej {{name}}!",
     "greeting": "Hej!",
