@@ -1,0 +1,20 @@
+{
+  "name": "openloam-website",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "pages": "node scripts/pages.mjs",
+    "dev": "npm run pages && astro dev",
+    "build": "npm run pages && astro build && node scripts/check-links.mjs",
+    "preview": "astro preview",
+    "test": "node --test scripts/*.test.mjs"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.43.4",
+    "astro": "7.5.5"
+  }
+}

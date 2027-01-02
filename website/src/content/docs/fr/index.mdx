@@ -1,0 +1,60 @@
+---
+title: Là où poussent les bonnes choses
+description: OpenLoam est une plateforme personnelle pour les coachs et les formateurs, gratuite et open source. Site web, cours, services et communauté réunis en un seul endroit que vous gérez vous-même.
+template: splash
+hero:
+  tagline: OpenLoam est une plateforme web pour les coachs et les formateurs, y compris les équipes de formateurs. Elle se veut une solution bon marché et simple, mais complète, pour celles et ceux qui ont quelque chose d’important à partager. Vous pouvez y tenir un blog, proposer des cours en ligne et des programmes de coaching, vendre vos services et gérer les paiements, lancer des campagnes marketing, relier votre site à une communauté et même utiliser votre client IA pour créer ou relire du contenu via MCP. Le tout en un seul endroit que vous pouvez gérer vous-même. Gratuit et open source.
+  actions:
+    - text: Commencer
+      link: /fr/get-started/
+      icon: right-arrow
+    - text: Voir le code
+      link: https://github.com/OpenLoam/openloam
+      icon: external
+      variant: minimal
+---
+
+import { Image } from 'astro:assets';
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+import home from '../../../assets/generated/screenshot-home.png';
+import course from '../../../assets/generated/screenshot-course.png';
+import admin from '../../../assets/generated/screenshot-admin.png';
+
+<Image src={home} alt="La page d’accueil du site d’une personne qui enseigne le dessin, avec un menu, un titre sur un paysage dessiné et deux boutons" priority />
+
+<Aside type="caution" title="Version précoce">
+Peu de sites utilisent OpenLoam pour l’instant. Lisez [Known gaps](/fr/self-hosting/#known-gaps-and-what-does-not-work-yet) (les lacunes connues, en anglais) avant de vous appuyer dessus.
+</Aside>
+
+## Ce que vous obtenez
+
+<CardGrid>
+  <Card title="Cours" icon="open-book">Des leçons avec vidéo et pièces jointes, des groupes qui commencent ensemble ou avancent à leur rythme, la progression, des réflexions et des certificats.</Card>
+  <Card title="Votre propre site web" icon="laptop">Des pages faites de blocs, un blog et des thèmes dont vous changez les couleurs et les polices dans l’admin.</Card>
+  <Card title="Paiements" icon="approve-check-circle">Cours, services et événements via votre propre compte Stripe, avec codes promo, remboursements et factures pour les entreprises.</Card>
+  <Card title="E-mails et campagnes" icon="email">Newsletters, e-mails automatiques et pages de campagne, avec consentement et liens de désinscription.</Card>
+  <Card title="Communauté" icon="discord">Reliez un serveur Discord et ouvrez ses canaux module par module.</Card>
+  <Card title="Plusieurs langues" icon="translate">L’anglais est intégré. Le suédois, le français, l’espagnol et l’allemand s’installent en une commande (et d’autres langues suivront).</Card>
+</CardGrid>
+
+Tout est un module que l’on peut désactiver, et rien n’est réservé à une offre entreprise.
+
+<Image src={course} alt="Une page de cours avec le prix, les options d’achat, une image et la liste des modules et des leçons" />
+
+<Image src={admin} alt="L’onglet Design de l’admin, avec des thèmes prédéfinis et un aperçu en direct" />
+
+Le site des images est inventé.
+
+## Est-ce fait pour vous ?
+
+|  | OpenLoam, géré par vous | Une plateforme de cours hébergée |
+| --- | --- | --- |
+| **Logiciel** | Gratuit, et vous pouvez lire et modifier le code | En général, un abonnement |
+| **Frais de fonctionnement** | Payés directement aux services que vous choisissez, comme Supabase, Vercel et l’e-mail (offres gratuites disponibles pour les sites non commerciaux) | En général inclus |
+| **Vos données** | Dans votre propre base de données | Chez le fournisseur |
+| **Installation et mises à jour** | C’est vous qui les faites, ou une personne à qui vous le demandez | Le fournisseur s’en charge |
+| **En cas de panne** | Vous cherchez la cause, avec l’aide de la communauté | Vous contactez leur support |
+
+OpenLoam vous convient si vous voulez que votre site vous appartienne et qu’un peu de travail technique ne vous fait pas peur, ou si vous connaissez quelqu’un dans ce cas. Si vous ne voulez jamais penser à l’hébergement, une plateforme hébergée est un meilleur choix.
+
+[Commencez](/fr/get-started/) ou lisez le [guide d’auto-hébergement](/fr/self-hosting/) (en anglais). Si des services d’hébergement vous intéressent, écrivez à [admin@openloam.org](mailto:admin@openloam.org).

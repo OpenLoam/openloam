@@ -1,0 +1,60 @@
+---
+title: Where good things grow
+description: OpenLoam is a personal platform for coaches and educators, free and open source. Website, courses, services and community in one place that you run yourself.
+template: splash
+hero:
+  tagline: OpenLoam is a web platform for coaches and educators, even teams of educators, designed to provide a cheap and simple yet complete alternative for those who have something important to share. Where you can blog, host online courses and coaching programs, sell your services and manage payments, launch marketing campaigns, integrate your site with a community, even use your AI client to create or review content via MCP. All in one place that you can run yourself. Free and open source.
+  actions:
+    - text: Get started
+      link: /get-started/
+      icon: right-arrow
+    - text: See the code
+      link: https://github.com/OpenLoam/openloam
+      icon: external
+      variant: minimal
+---
+
+import { Image } from 'astro:assets';
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+import home from '../../assets/generated/screenshot-home.png';
+import course from '../../assets/generated/screenshot-course.png';
+import admin from '../../assets/generated/screenshot-admin.png';
+
+<Image src={home} alt="The start page of a drawing teacher's site, with a menu, a heading over a drawn landscape and two buttons" priority />
+
+<Aside type="caution" title="Early version">
+Few sites run OpenLoam so far. Read [Known gaps](/self-hosting/#known-gaps-and-what-does-not-work-yet) before you rely on it.
+</Aside>
+
+## What you get
+
+<CardGrid>
+  <Card title="Courses" icon="open-book">Lessons with video and attachments, groups that start together or study at their own pace, progress, reflections and certificates.</Card>
+  <Card title="Your own website" icon="laptop">Pages built from blocks, a blog, and themes with colours and fonts that you change in admin.</Card>
+  <Card title="Payments" icon="approve-check-circle">Courses, services and events through your own Stripe account, with coupons, refunds and invoices for companies.</Card>
+  <Card title="Email and campaigns" icon="email">Newsletters, automatic emails and campaign pages, with consent and unsubscribe links.</Card>
+  <Card title="Community" icon="discord">Connect a Discord server and open its channels module by module.</Card>
+  <Card title="Several languages" icon="translate">English is built in. Swedish, French, Spanish and German are installed with one command (and more languages to come).</Card>
+</CardGrid>
+
+Everything is a module that can be switched off, and nothing is locked behind an enterprise tier.
+
+<Image src={course} alt="A course page with price, buying options, a picture and the list of modules and lessons" />
+
+<Image src={admin} alt="The Design tab in admin, with theme presets and a live preview" />
+
+The site in the pictures is made up.
+
+## Is it right for you?
+
+|  | OpenLoam, run by you | A hosted course platform |
+| --- | --- | --- |
+| **Software** | Free, and you can read and change the code | Usually a subscription |
+| **Running costs** | Paid directly to the services you choose, such as Supabase, Vercel and email (free tiers available for non-commercial sites) | Usually included |
+| **Your data** | In your own database | With the provider |
+| **Installing and updating** | You do it, or someone you ask | The provider does it |
+| **When something breaks** | You find out why, with help from the community | You contact their support |
+
+OpenLoam suits you if you want to own your site and are comfortable with some technical work, or know someone who is. If you never want to think about hosting, a hosted platform is the better choice.
+
+[Get started](/get-started/) or read the [self-hosting guide](/self-hosting/). If you are interested in hosting services, contact [admin@openloam.org](mailto:admin@openloam.org).
